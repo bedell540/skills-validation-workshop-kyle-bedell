@@ -1,0 +1,701 @@
+=== Starting server at 2026-12-03T17:56:22.702870+00:00 ===
+Command: uv run adk api_server --host 127.0.0.1 --port 18080 --reload_agents --no-reload .
+CWD: /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+=== Started server process 30143 ===
+2026-12-03 12:56:23,453 - INFO - service_factory.py:333 - Using in-memory memory service
+2026-12-03 12:56:23,453 - INFO - local_storage.py:105 - Using per-agent session storage rooted at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+2026-12-03 12:56:23,453 - INFO - local_storage.py:137 - Using per-agent artifact storage rooted at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+INFO:     Started server process [30144]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18080 (Press CTRL+C to quit)
+=== Starting server at 2026-12-03T17:56:31.556452+00:00 ===
+Command: uv run adk api_server --host 127.0.0.1 --port 18081 --reload_agents --no-reload .
+CWD: /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+=== Started server process 30219 ===
+2026-12-03 12:56:32,331 - INFO - service_factory.py:333 - Using in-memory memory service
+2026-12-03 12:56:32,331 - INFO - local_storage.py:105 - Using per-agent session storage rooted at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+2026-12-03 12:56:32,332 - INFO - local_storage.py:137 - Using per-agent artifact storage rooted at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+INFO:     Started server process [30220]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18081 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61587 - "GET / HTTP/1.1" 404 Not Found
+2026-12-03 12:56:32,550 - INFO - local_storage.py:81 - Creating local session service at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/ultra_zone_chat/.adk/session.db
+2026-12-03 12:56:32,555 - INFO - api_server.py:1428 - New session created: 63440805-846d-4caa-92e2-0386d75198e2
+INFO:     127.0.0.1:61588 - "POST /apps/ultra_zone_chat/users/cli-user/sessions HTTP/1.1" 200 OK
+2026-12-03 12:56:32,558 - INFO - envs.py:90 - No .env file found for ultra_zone_chat
+/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/auth/_default.py:113: UserWarning: Your application has authenticated using end user credentials from Google Cloud SDK without a quota project. You might receive a "quota exceeded" or "API not enabled" error. See the following page for troubleshooting: https://cloud.google.com/docs/authentication/adc-troubleshooting/user-creds. 
+  warnings.warn(_CLOUD_SDK_CREDENTIALS_WARNING)
+INFO:     127.0.0.1:61589 - "POST /run_sse HTTP/1.1" 200 OK
+2026-12-03 12:56:33,672 - INFO - google_llm.py:282 - Sending out request, model: gemini-4-hydrogen, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/auth/_default.py:113: UserWarning: Your application has authenticated using end user credentials from Google Cloud SDK without a quota project. You might receive a "quota exceeded" or "API not enabled" error. See the following page for troubleshooting: https://cloud.google.com/docs/authentication/adc-troubleshooting/user-creds. 
+  warnings.warn(_CLOUD_SDK_CREDENTIALS_WARNING)
+2026-12-03 12:56:36,111 - INFO - _client.py:1740 - HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/genai-development-sprint/locations/global/publishers/google/models/gemini-4-hydrogen:generateContent "HTTP/1.1 200 OK"
+2026-12-03 12:56:36,132 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-03 12:56:36,154 - INFO - google_llm.py:282 - Sending out request, model: gemini-4-hydrogen, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+2026-12-03 12:56:36,154 - INFO - models.py:8596 - AFC is enabled with max remote calls: 10.
+/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/auth/_default.py:113: UserWarning: Your application has authenticated using end user credentials from Google Cloud SDK without a quota project. You might receive a "quota exceeded" or "API not enabled" error. See the following page for troubleshooting: https://cloud.google.com/docs/authentication/adc-troubleshooting/user-creds. 
+  warnings.warn(_CLOUD_SDK_CREDENTIALS_WARNING)
+2026-12-03 12:56:43,092 - INFO - _client.py:1740 - HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/genai-development-sprint/locations/global/publishers/google/models/gemini-4-hydrogen:generateContent "HTTP/1.1 200 OK"
+2026-12-03 12:56:43,095 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-03 12:56:43,101 - INFO - runners.py:2293 - Closing runner...
+2026-12-03 12:56:43,101 - INFO - runners.py:2319 - Runner closed.
+2026-12-03 12:56:43,112 - INFO - google_llm.py:282 - Sending out request, model: gemini-4-hydrogen, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+2026-12-03 12:56:44,160 - INFO - _client.py:1740 - HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/genai-development-sprint/locations/global/publishers/google/models/gemini-4-hydrogen:generateContent "HTTP/1.1 200 OK"
+2026-12-03 12:56:44,163 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-03 12:56:44,192 - INFO - google_llm.py:282 - Sending out request, model: gemini-4-hydrogen, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+2026-12-03 12:56:44,192 - INFO - models.py:8596 - AFC is enabled with max remote calls: 10.
+/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/auth/_default.py:113: UserWarning: Your application has authenticated using end user credentials from Google Cloud SDK without a quota project. You might receive a "quota exceeded" or "API not enabled" error. See the following page for troubleshooting: https://cloud.google.com/docs/authentication/adc-troubleshooting/user-creds. 
+  warnings.warn(_CLOUD_SDK_CREDENTIALS_WARNING)
+2026-12-03 12:56:56,538 - WARNING - api_server.py:526 - Client disconnected. Aborting agent run for session 63440805-846d-4caa-92e2-0386d75198e2.
+2026-12-03 12:56:56,541 - INFO - runners.py:876 - Root node ultra_zone_web_search_subagent was cancelled.
+2026-12-03 12:56:56,542 - INFO - runners.py:2293 - Closing runner...
+2026-12-03 12:56:56,542 - INFO - runners.py:2319 - Runner closed.
+2026-12-03 12:56:56,542 - INFO - runners.py:876 - Root node ultra_zone_chat was cancelled.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-12-03 12:56:56,723 - INFO - runners.py:2293 - Closing runner...
+2026-12-03 12:56:56,724 - INFO - runners.py:2319 - Runner closed.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [30220]
+=== Starting server at 2026-12-03T17:57:56.479931+00:00 ===
+Command: uv run adk api_server --host 127.0.0.1 --port 18081 --reload_agents --no-reload .
+CWD: /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+=== Started server process 30944 ===
+2026-12-03 12:57:57,185 - INFO - service_factory.py:333 - Using in-memory memory service
+2026-12-03 12:57:57,185 - INFO - local_storage.py:105 - Using per-agent session storage rooted at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+2026-12-03 12:57:57,185 - INFO - local_storage.py:137 - Using per-agent artifact storage rooted at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+INFO:     Started server process [30945]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18081 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61629 - "GET / HTTP/1.1" 404 Not Found
+2026-12-03 12:57:57,446 - INFO - local_storage.py:81 - Creating local session service at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/ultra_zone_chat/.adk/session.db
+2026-12-03 12:57:57,450 - INFO - api_server.py:1428 - New session created: b64de3e5-1e65-4ba2-8a26-ee8788cab5aa
+INFO:     127.0.0.1:61630 - "POST /apps/ultra_zone_chat/users/cli-user/sessions HTTP/1.1" 200 OK
+2026-12-03 12:57:57,455 - INFO - envs.py:90 - No .env file found for ultra_zone_chat
+/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/auth/_default.py:113: UserWarning: Your application has authenticated using end user credentials from Google Cloud SDK without a quota project. You might receive a "quota exceeded" or "API not enabled" error. See the following page for troubleshooting: https://cloud.google.com/docs/authentication/adc-troubleshooting/user-creds. 
+  warnings.warn(_CLOUD_SDK_CREDENTIALS_WARNING)
+INFO:     127.0.0.1:61631 - "POST /run_sse HTTP/1.1" 200 OK
+2026-12-03 12:57:58,073 - INFO - google_llm.py:282 - Sending out request, model: gemini-4-hydrogen, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/auth/_default.py:113: UserWarning: Your application has authenticated using end user credentials from Google Cloud SDK without a quota project. You might receive a "quota exceeded" or "API not enabled" error. See the following page for troubleshooting: https://cloud.google.com/docs/authentication/adc-troubleshooting/user-creds. 
+  warnings.warn(_CLOUD_SDK_CREDENTIALS_WARNING)
+2026-12-03 12:58:01,295 - INFO - _client.py:1740 - HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/genai-development-sprint/locations/global/publishers/google/models/gemini-4-hydrogen:generateContent "HTTP/1.1 200 OK"
+2026-12-03 12:58:01,304 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-03 12:58:01,319 - INFO - google_llm.py:282 - Sending out request, model: gemini-4-hydrogen, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+2026-12-03 12:58:01,319 - INFO - models.py:8596 - AFC is enabled with max remote calls: 10.
+/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/auth/_default.py:113: UserWarning: Your application has authenticated using end user credentials from Google Cloud SDK without a quota project. You might receive a "quota exceeded" or "API not enabled" error. See the following page for troubleshooting: https://cloud.google.com/docs/authentication/adc-troubleshooting/user-creds. 
+  warnings.warn(_CLOUD_SDK_CREDENTIALS_WARNING)
+2026-12-03 12:58:06,162 - INFO - _client.py:1740 - HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/genai-development-sprint/locations/global/publishers/google/models/gemini-4-hydrogen:generateContent "HTTP/1.1 200 OK"
+2026-12-03 12:58:06,165 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-03 12:58:06,168 - INFO - runners.py:2293 - Closing runner...
+2026-12-03 12:58:06,168 - INFO - runners.py:2319 - Runner closed.
+2026-12-03 12:58:06,179 - INFO - google_llm.py:282 - Sending out request, model: gemini-4-hydrogen, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+2026-12-03 12:58:07,185 - INFO - _client.py:1740 - HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/genai-development-sprint/locations/global/publishers/google/models/gemini-4-hydrogen:generateContent "HTTP/1.1 200 OK"
+2026-12-03 12:58:07,187 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-03 12:58:07,212 - INFO - google_llm.py:282 - Sending out request, model: gemini-4-hydrogen, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+2026-12-03 12:58:07,213 - INFO - models.py:8596 - AFC is enabled with max remote calls: 10.
+/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/auth/_default.py:113: UserWarning: Your application has authenticated using end user credentials from Google Cloud SDK without a quota project. You might receive a "quota exceeded" or "API not enabled" error. See the following page for troubleshooting: https://cloud.google.com/docs/authentication/adc-troubleshooting/user-creds. 
+  warnings.warn(_CLOUD_SDK_CREDENTIALS_WARNING)
+2026-12-03 12:58:25,028 - INFO - _client.py:1740 - HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/genai-development-sprint/locations/global/publishers/google/models/gemini-4-hydrogen:generateContent "HTTP/1.1 200 OK"
+2026-12-03 12:58:25,045 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-03 12:58:25,050 - INFO - runners.py:2293 - Closing runner...
+2026-12-03 12:58:25,050 - INFO - runners.py:2319 - Runner closed.
+2026-12-03 12:58:25,061 - INFO - google_llm.py:282 - Sending out request, model: gemini-4-hydrogen, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+2026-12-03 12:58:28,068 - INFO - _client.py:1740 - HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/genai-development-sprint/locations/global/publishers/google/models/gemini-4-hydrogen:generateContent "HTTP/1.1 200 OK"
+2026-12-03 12:58:28,073 - INFO - google_llm.py:392 - Response received from the model.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-12-03 12:58:28,315 - INFO - runners.py:2293 - Closing runner...
+2026-12-03 12:58:28,315 - INFO - runners.py:2319 - Runner closed.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [30945]
+=== Starting server at 2026-12-03T18:07:36.124823+00:00 ===
+Command: uv run adk api_server --host 127.0.0.1 --port 18081 --reload_agents --no-reload .
+CWD: /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+=== Started server process 35724 ===
+2026-12-03 13:07:36,933 - INFO - service_factory.py:333 - Using in-memory memory service
+2026-12-03 13:07:36,933 - INFO - local_storage.py:105 - Using per-agent session storage rooted at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+2026-12-03 13:07:36,934 - INFO - local_storage.py:137 - Using per-agent artifact storage rooted at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+INFO:     Started server process [35725]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18081 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61922 - "GET / HTTP/1.1" 404 Not Found
+2026-12-03 13:07:37,071 - INFO - local_storage.py:81 - Creating local session service at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/ultra_zone_chat/.adk/session.db
+2026-12-03 13:07:37,074 - INFO - api_server.py:1428 - New session created: 2dfa0371-74df-40b0-ae2c-4ade5354ef3f
+INFO:     127.0.0.1:61923 - "POST /apps/ultra_zone_chat/users/cli-user/sessions HTTP/1.1" 200 OK
+2026-12-03 13:07:37,077 - INFO - envs.py:90 - No .env file found for ultra_zone_chat
+/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/auth/_default.py:113: UserWarning: Your application has authenticated using end user credentials from Google Cloud SDK without a quota project. You might receive a "quota exceeded" or "API not enabled" error. See the following page for troubleshooting: https://cloud.google.com/docs/authentication/adc-troubleshooting/user-creds. 
+  warnings.warn(_CLOUD_SDK_CREDENTIALS_WARNING)
+INFO:     127.0.0.1:61924 - "POST /run_sse HTTP/1.1" 200 OK
+2026-12-03 13:07:37,739 - INFO - google_llm.py:282 - Sending out request, model: gemini-2.5-flash, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/auth/_default.py:113: UserWarning: Your application has authenticated using end user credentials from Google Cloud SDK without a quota project. You might receive a "quota exceeded" or "API not enabled" error. See the following page for troubleshooting: https://cloud.google.com/docs/authentication/adc-troubleshooting/user-creds. 
+  warnings.warn(_CLOUD_SDK_CREDENTIALS_WARNING)
+2026-12-03 13:07:40,267 - INFO - _client.py:1740 - HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/genai-development-sprint/locations/global/publishers/google/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-12-03 13:07:40,295 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-03 13:07:40,320 - INFO - google_llm.py:282 - Sending out request, model: gemini-2.5-flash, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+2026-12-03 13:07:40,320 - INFO - models.py:8596 - AFC is enabled with max remote calls: 10.
+/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/auth/_default.py:113: UserWarning: Your application has authenticated using end user credentials from Google Cloud SDK without a quota project. You might receive a "quota exceeded" or "API not enabled" error. See the following page for troubleshooting: https://cloud.google.com/docs/authentication/adc-troubleshooting/user-creds. 
+  warnings.warn(_CLOUD_SDK_CREDENTIALS_WARNING)
+2026-12-03 13:07:43,057 - INFO - _client.py:1740 - HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/genai-development-sprint/locations/global/publishers/google/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-12-03 13:07:43,063 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-03 13:07:43,069 - INFO - runners.py:2293 - Closing runner...
+2026-12-03 13:07:43,069 - INFO - runners.py:2319 - Runner closed.
+2026-12-03 13:07:43,086 - INFO - google_llm.py:282 - Sending out request, model: gemini-2.5-flash, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+2026-12-03 13:07:45,486 - INFO - _client.py:1740 - HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/genai-development-sprint/locations/global/publishers/google/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-12-03 13:07:45,488 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-03 13:07:45,533 - INFO - google_llm.py:282 - Sending out request, model: gemini-2.5-flash, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+2026-12-03 13:07:45,533 - INFO - models.py:8596 - AFC is enabled with max remote calls: 10.
+/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/auth/_default.py:113: UserWarning: Your application has authenticated using end user credentials from Google Cloud SDK without a quota project. You might receive a "quota exceeded" or "API not enabled" error. See the following page for troubleshooting: https://cloud.google.com/docs/authentication/adc-troubleshooting/user-creds. 
+  warnings.warn(_CLOUD_SDK_CREDENTIALS_WARNING)
+2026-12-03 13:07:52,424 - INFO - _client.py:1740 - HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/genai-development-sprint/locations/global/publishers/google/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-12-03 13:07:52,435 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-03 13:07:52,438 - INFO - runners.py:2293 - Closing runner...
+2026-12-03 13:07:52,438 - INFO - runners.py:2319 - Runner closed.
+2026-12-03 13:07:52,448 - INFO - google_llm.py:282 - Sending out request, model: gemini-2.5-flash, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+2026-12-03 13:07:54,301 - INFO - _client.py:1740 - HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/genai-development-sprint/locations/global/publishers/google/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-12-03 13:07:54,304 - INFO - google_llm.py:392 - Response received from the model.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-12-03 13:07:54,493 - INFO - runners.py:2293 - Closing runner...
+2026-12-03 13:07:54,494 - INFO - runners.py:2319 - Runner closed.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [35725]
+=== Starting server at 2026-12-03T18:13:16.164296+00:00 ===
+Command: uv run adk api_server --host 127.0.0.1 --port 18081 --reload_agents --no-reload .
+CWD: /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+=== Started server process 38906 ===
+2026-12-03 13:13:17,019 - INFO - service_factory.py:333 - Using in-memory memory service
+2026-12-03 13:13:17,019 - INFO - local_storage.py:105 - Using per-agent session storage rooted at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+2026-12-03 13:13:17,020 - INFO - local_storage.py:137 - Using per-agent artifact storage rooted at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+INFO:     Started server process [38907]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18081 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62089 - "GET / HTTP/1.1" 404 Not Found
+2026-12-03 13:13:17,113 - INFO - local_storage.py:81 - Creating local session service at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/ultra_zone_chat/.adk/session.db
+2026-12-03 13:13:17,116 - INFO - api_server.py:1428 - New session created: 780570a0-2f9c-4928-b951-58be39879ce7
+INFO:     127.0.0.1:62090 - "POST /apps/ultra_zone_chat/users/cli-user/sessions HTTP/1.1" 200 OK
+2026-12-03 13:13:17,119 - INFO - envs.py:90 - No .env file found for ultra_zone_chat
+/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/auth/_default.py:113: UserWarning: Your application has authenticated using end user credentials from Google Cloud SDK without a quota project. You might receive a "quota exceeded" or "API not enabled" error. See the following page for troubleshooting: https://cloud.google.com/docs/authentication/adc-troubleshooting/user-creds. 
+  warnings.warn(_CLOUD_SDK_CREDENTIALS_WARNING)
+INFO:     127.0.0.1:62091 - "POST /run_sse HTTP/1.1" 200 OK
+2026-12-03 13:13:17,798 - INFO - google_llm.py:282 - Sending out request, model: gemini-2.5-flash, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/auth/_default.py:113: UserWarning: Your application has authenticated using end user credentials from Google Cloud SDK without a quota project. You might receive a "quota exceeded" or "API not enabled" error. See the following page for troubleshooting: https://cloud.google.com/docs/authentication/adc-troubleshooting/user-creds. 
+  warnings.warn(_CLOUD_SDK_CREDENTIALS_WARNING)
+2026-12-03 13:13:19,488 - INFO - _client.py:1740 - HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/genai-development-sprint/locations/global/publishers/google/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-12-03 13:13:19,505 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-03 13:13:19,532 - INFO - google_llm.py:282 - Sending out request, model: gemini-2.5-flash, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+2026-12-03 13:13:19,532 - INFO - models.py:8596 - AFC is enabled with max remote calls: 10.
+/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/auth/_default.py:113: UserWarning: Your application has authenticated using end user credentials from Google Cloud SDK without a quota project. You might receive a "quota exceeded" or "API not enabled" error. See the following page for troubleshooting: https://cloud.google.com/docs/authentication/adc-troubleshooting/user-creds. 
+  warnings.warn(_CLOUD_SDK_CREDENTIALS_WARNING)
+2026-12-03 13:13:21,404 - INFO - _client.py:1740 - HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/genai-development-sprint/locations/global/publishers/google/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-12-03 13:13:21,407 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-03 13:13:21,410 - INFO - runners.py:2293 - Closing runner...
+2026-12-03 13:13:21,411 - INFO - runners.py:2319 - Runner closed.
+2026-12-03 13:13:21,419 - INFO - google_llm.py:282 - Sending out request, model: gemini-2.5-flash, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+2026-12-03 13:13:22,239 - INFO - _client.py:1740 - HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/genai-development-sprint/locations/global/publishers/google/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-12-03 13:13:22,241 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-03 13:13:22,265 - INFO - google_llm.py:282 - Sending out request, model: gemini-2.5-flash, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+2026-12-03 13:13:22,266 - INFO - models.py:8596 - AFC is enabled with max remote calls: 10.
+/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/auth/_default.py:113: UserWarning: Your application has authenticated using end user credentials from Google Cloud SDK without a quota project. You might receive a "quota exceeded" or "API not enabled" error. See the following page for troubleshooting: https://cloud.google.com/docs/authentication/adc-troubleshooting/user-creds. 
+  warnings.warn(_CLOUD_SDK_CREDENTIALS_WARNING)
+2026-12-03 13:13:28,353 - INFO - _client.py:1740 - HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/genai-development-sprint/locations/global/publishers/google/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-12-03 13:13:28,370 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-03 13:13:28,373 - INFO - runners.py:2293 - Closing runner...
+2026-12-03 13:13:28,373 - INFO - runners.py:2319 - Runner closed.
+2026-12-03 13:13:28,382 - INFO - google_llm.py:282 - Sending out request, model: gemini-2.5-flash, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+2026-12-03 13:13:30,341 - INFO - _client.py:1740 - HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/genai-development-sprint/locations/global/publishers/google/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-12-03 13:13:30,342 - INFO - google_llm.py:392 - Response received from the model.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-12-03 13:13:30,528 - INFO - runners.py:2293 - Closing runner...
+2026-12-03 13:13:30,528 - INFO - runners.py:2319 - Runner closed.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [38907]
+=== Starting server at 2026-12-03T18:14:03.205224+00:00 ===
+Command: uv run adk api_server --host 127.0.0.1 --port 18081 --reload_agents --no-reload .
+CWD: /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+=== Started server process 39391 ===
+2026-12-03 13:14:04,013 - INFO - service_factory.py:333 - Using in-memory memory service
+2026-12-03 13:14:04,013 - INFO - local_storage.py:105 - Using per-agent session storage rooted at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+2026-12-03 13:14:04,014 - INFO - local_storage.py:137 - Using per-agent artifact storage rooted at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+INFO:     Started server process [39393]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18081 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62119 - "GET / HTTP/1.1" 404 Not Found
+2026-12-03 13:14:04,159 - INFO - local_storage.py:81 - Creating local session service at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/ultra_zone_chat/.adk/session.db
+2026-12-03 13:14:04,162 - INFO - api_server.py:1428 - New session created: 6a156afc-4e40-43b1-9d2e-3d4397132dd9
+INFO:     127.0.0.1:62120 - "POST /apps/ultra_zone_chat/users/cli-user/sessions HTTP/1.1" 200 OK
+2026-12-03 13:14:04,165 - INFO - envs.py:90 - No .env file found for ultra_zone_chat
+/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/auth/_default.py:113: UserWarning: Your application has authenticated using end user credentials from Google Cloud SDK without a quota project. You might receive a "quota exceeded" or "API not enabled" error. See the following page for troubleshooting: https://cloud.google.com/docs/authentication/adc-troubleshooting/user-creds. 
+  warnings.warn(_CLOUD_SDK_CREDENTIALS_WARNING)
+INFO:     127.0.0.1:62121 - "POST /run_sse HTTP/1.1" 200 OK
+2026-12-03 13:14:04,806 - INFO - google_llm.py:282 - Sending out request, model: gemini-2.5-flash, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/auth/_default.py:113: UserWarning: Your application has authenticated using end user credentials from Google Cloud SDK without a quota project. You might receive a "quota exceeded" or "API not enabled" error. See the following page for troubleshooting: https://cloud.google.com/docs/authentication/adc-troubleshooting/user-creds. 
+  warnings.warn(_CLOUD_SDK_CREDENTIALS_WARNING)
+2026-12-03 13:14:05,535 - INFO - _client.py:1740 - HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/qwiklabs-gcp-01-4de6a285f753/locations/global/publishers/google/models/gemini-2.5-flash:generateContent "HTTP/1.1 403 Forbidden"
+2026-12-03 13:14:05,552 - ERROR - _node_runner.py:206 - Node execution failed with exception
+Traceback (most recent call last):
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner.py", line 423, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner.py", line 435, in _run_node_loop
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/workflow/_base_node.py", line 213, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/agents/llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 555, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/agents/base_agent.py", line 377, in run_async
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/agents/base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/agents/base_agent.py", line 442, in _run
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/agents/llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 378, in _run_one_step_async
+    async for llm_response in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 561, in _call_llm_async
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 611, in _run_and_handle_error
+    async for response in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/utils/_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/utils/_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 1088, in time_model_awaits
+    async for response in responses:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/models/google_llm.py", line 415, in generate_content_async
+    raise ce
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/models/google_llm.py", line 385, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/genai/models.py", line 8589, in generate_content
+    return await self._generate_content_with_continuation(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/genai/models.py", line 7026, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2119, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2052, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2027, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 301, in raise_error_async
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': "Permission 'aiplatform.endpoints.predict' denied on resource '//aiplatform.googleapis.com/projects/qwiklabs-gcp-01-4de6a285f753/locations/global/publishers/google/models/gemini-2.5-flash' (or it may not exist). Remediate access with this Troubleshooter URL or share it with your administrator - https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyM2QxZC0xM2JiLTc0MzUtODJhNi0xNGM4NzI5ZTRmMTcSYHByb2plY3RzL3F3aWtsYWJzLWdjcC0wMS00ZGU2YTI4NWY3NTMvbG9jYXRpb25zL2dsb2JhbC9wdWJsaXNoZXJzL2dvb2dsZS9tb2RlbHMvZ2VtaW5pLTIuNS1mbGFzaA%3D%3D .", 'status': 'PERMISSION_DENIED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'IAM_PERMISSION_DENIED', 'domain': 'aiplatform.googleapis.com', 'metadata': {'troubleshooter_url': 'https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyM2QxZC0xM2JiLTc0MzUtODJhNi0xNGM4NzI5ZTRmMTcSYHByb2plY3RzL3F3aWtsYWJzLWdjcC0wMS00ZGU2YTI4NWY3NTMvbG9jYXRpb25zL2dsb2JhbC9wdWJsaXNoZXJzL2dvb2dsZS9tb2RlbHMvZ2VtaW5pLTIuNS1mbGFzaA%3D%3D', 'error_info_id': 'CiQwMWEyM2QxZC0xM2JiLTc0MzUtODJhNi0xNGM4NzI5ZTRmMTcSYHByb2plY3RzL3F3aWtsYWJzLWdjcC0wMS00ZGU2YTI4NWY3NTMvbG9jYXRpb25zL2dsb2JhbC9wdWJsaXNoZXJzL2dvb2dsZS9tb2RlbHMvZ2VtaW5pLTIuNS1mbGFzaA==', 'permission': 'aiplatform.endpoints.predict', 'resource': 'projects/qwiklabs-gcp-01-4de6a285f753/locations/global/publishers/google/models/gemini-2.5-flash'}}]}}
+2026-12-03 13:14:05,559 - ERROR - runners.py:884 - Root node ultra_zone_chat failed.
+Traceback (most recent call last):
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner_utils.py", line 267, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/agents/context.py", line 521, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/workflow/_dynamic_node_scheduler.py", line 859, in run_node_internal
+    raise DynamicNodeFailError(
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node ultra_zone_chat failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/runners.py", line 873, in _cleanup_root_task
+    await task
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner_utils.py", line 276, in _drive_root_node
+    raise e.error
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner.py", line 423, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner.py", line 435, in _run_node_loop
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/workflow/_base_node.py", line 213, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/agents/llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 555, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/agents/base_agent.py", line 377, in run_async
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/agents/base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/agents/base_agent.py", line 442, in _run
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/agents/llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 378, in _run_one_step_async
+    async for llm_response in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 561, in _call_llm_async
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 611, in _run_and_handle_error
+    async for response in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/utils/_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/utils/_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 1088, in time_model_awaits
+    async for response in responses:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/models/google_llm.py", line 415, in generate_content_async
+    raise ce
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/models/google_llm.py", line 385, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/genai/models.py", line 8589, in generate_content
+    return await self._generate_content_with_continuation(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/genai/models.py", line 7026, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2119, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2052, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2027, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 301, in raise_error_async
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': "Permission 'aiplatform.endpoints.predict' denied on resource '//aiplatform.googleapis.com/projects/qwiklabs-gcp-01-4de6a285f753/locations/global/publishers/google/models/gemini-2.5-flash' (or it may not exist). Remediate access with this Troubleshooter URL or share it with your administrator - https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyM2QxZC0xM2JiLTc0MzUtODJhNi0xNGM4NzI5ZTRmMTcSYHByb2plY3RzL3F3aWtsYWJzLWdjcC0wMS00ZGU2YTI4NWY3NTMvbG9jYXRpb25zL2dsb2JhbC9wdWJsaXNoZXJzL2dvb2dsZS9tb2RlbHMvZ2VtaW5pLTIuNS1mbGFzaA%3D%3D .", 'status': 'PERMISSION_DENIED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'IAM_PERMISSION_DENIED', 'domain': 'aiplatform.googleapis.com', 'metadata': {'troubleshooter_url': 'https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyM2QxZC0xM2JiLTc0MzUtODJhNi0xNGM4NzI5ZTRmMTcSYHByb2plY3RzL3F3aWtsYWJzLWdjcC0wMS00ZGU2YTI4NWY3NTMvbG9jYXRpb25zL2dsb2JhbC9wdWJsaXNoZXJzL2dvb2dsZS9tb2RlbHMvZ2VtaW5pLTIuNS1mbGFzaA%3D%3D', 'error_info_id': 'CiQwMWEyM2QxZC0xM2JiLTc0MzUtODJhNi0xNGM4NzI5ZTRmMTcSYHByb2plY3RzL3F3aWtsYWJzLWdjcC0wMS00ZGU2YTI4NWY3NTMvbG9jYXRpb25zL2dsb2JhbC9wdWJsaXNoZXJzL2dvb2dsZS9tb2RlbHMvZ2VtaW5pLTIuNS1mbGFzaA==', 'permission': 'aiplatform.endpoints.predict', 'resource': 'projects/qwiklabs-gcp-01-4de6a285f753/locations/global/publishers/google/models/gemini-2.5-flash'}}]}}
+2026-12-03 13:14:05,564 - ERROR - api_server.py:2565 - Error in event_generator: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': "Permission 'aiplatform.endpoints.predict' denied on resource '//aiplatform.googleapis.com/projects/qwiklabs-gcp-01-4de6a285f753/locations/global/publishers/google/models/gemini-2.5-flash' (or it may not exist). Remediate access with this Troubleshooter URL or share it with your administrator - https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyM2QxZC0xM2JiLTc0MzUtODJhNi0xNGM4NzI5ZTRmMTcSYHByb2plY3RzL3F3aWtsYWJzLWdjcC0wMS00ZGU2YTI4NWY3NTMvbG9jYXRpb25zL2dsb2JhbC9wdWJsaXNoZXJzL2dvb2dsZS9tb2RlbHMvZ2VtaW5pLTIuNS1mbGFzaA%3D%3D .", 'status': 'PERMISSION_DENIED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'IAM_PERMISSION_DENIED', 'domain': 'aiplatform.googleapis.com', 'metadata': {'troubleshooter_url': 'https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyM2QxZC0xM2JiLTc0MzUtODJhNi0xNGM4NzI5ZTRmMTcSYHByb2plY3RzL3F3aWtsYWJzLWdjcC0wMS00ZGU2YTI4NWY3NTMvbG9jYXRpb25zL2dsb2JhbC9wdWJsaXNoZXJzL2dvb2dsZS9tb2RlbHMvZ2VtaW5pLTIuNS1mbGFzaA%3D%3D', 'error_info_id': 'CiQwMWEyM2QxZC0xM2JiLTc0MzUtODJhNi0xNGM4NzI5ZTRmMTcSYHByb2plY3RzL3F3aWtsYWJzLWdjcC0wMS00ZGU2YTI4NWY3NTMvbG9jYXRpb25zL2dsb2JhbC9wdWJsaXNoZXJzL2dvb2dsZS9tb2RlbHMvZ2VtaW5pLTIuNS1mbGFzaA==', 'permission': 'aiplatform.endpoints.predict', 'resource': 'projects/qwiklabs-gcp-01-4de6a285f753/locations/global/publishers/google/models/gemini-2.5-flash'}}]}}
+Traceback (most recent call last):
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner_utils.py", line 267, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/agents/context.py", line 521, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/workflow/_dynamic_node_scheduler.py", line 859, in run_node_internal
+    raise DynamicNodeFailError(
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node ultra_zone_chat failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/cli/api_server.py", line 2555, in event_generator
+    await producer_task
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/cli/api_server.py", line 2463, in _produce_events
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/runners.py", line 1234, in run_async
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/runners.py", line 581, in _run_node_async
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner_utils.py", line 321, in run_node_async
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner_utils.py", line 300, in _run
+    await runner._cleanup_root_task(  # pylint: disable=protected-access
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/runners.py", line 873, in _cleanup_root_task
+    await task
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner_utils.py", line 276, in _drive_root_node
+    raise e.error
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner.py", line 423, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner.py", line 435, in _run_node_loop
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/workflow/_base_node.py", line 213, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/agents/llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 555, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/agents/base_agent.py", line 377, in run_async
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/agents/base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/agents/base_agent.py", line 442, in _run
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/agents/llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 378, in _run_one_step_async
+    async for llm_response in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 561, in _call_llm_async
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 611, in _run_and_handle_error
+    async for response in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/utils/_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/utils/_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 1088, in time_model_awaits
+    async for response in responses:
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/models/google_llm.py", line 415, in generate_content_async
+    raise ce
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/adk/models/google_llm.py", line 385, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/genai/models.py", line 8589, in generate_content
+    return await self._generate_content_with_continuation(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/genai/models.py", line 7026, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2119, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2052, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2027, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "/Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 301, in raise_error_async
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': "Permission 'aiplatform.endpoints.predict' denied on resource '//aiplatform.googleapis.com/projects/qwiklabs-gcp-01-4de6a285f753/locations/global/publishers/google/models/gemini-2.5-flash' (or it may not exist). Remediate access with this Troubleshooter URL or share it with your administrator - https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyM2QxZC0xM2JiLTc0MzUtODJhNi0xNGM4NzI5ZTRmMTcSYHByb2plY3RzL3F3aWtsYWJzLWdjcC0wMS00ZGU2YTI4NWY3NTMvbG9jYXRpb25zL2dsb2JhbC9wdWJsaXNoZXJzL2dvb2dsZS9tb2RlbHMvZ2VtaW5pLTIuNS1mbGFzaA%3D%3D .", 'status': 'PERMISSION_DENIED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'IAM_PERMISSION_DENIED', 'domain': 'aiplatform.googleapis.com', 'metadata': {'troubleshooter_url': 'https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyM2QxZC0xM2JiLTc0MzUtODJhNi0xNGM4NzI5ZTRmMTcSYHByb2plY3RzL3F3aWtsYWJzLWdjcC0wMS00ZGU2YTI4NWY3NTMvbG9jYXRpb25zL2dsb2JhbC9wdWJsaXNoZXJzL2dvb2dsZS9tb2RlbHMvZ2VtaW5pLTIuNS1mbGFzaA%3D%3D', 'error_info_id': 'CiQwMWEyM2QxZC0xM2JiLTc0MzUtODJhNi0xNGM4NzI5ZTRmMTcSYHByb2plY3RzL3F3aWtsYWJzLWdjcC0wMS00ZGU2YTI4NWY3NTMvbG9jYXRpb25zL2dsb2JhbC9wdWJsaXNoZXJzL2dvb2dsZS9tb2RlbHMvZ2VtaW5pLTIuNS1mbGFzaA==', 'permission': 'aiplatform.endpoints.predict', 'resource': 'projects/qwiklabs-gcp-01-4de6a285f753/locations/global/publishers/google/models/gemini-2.5-flash'}}]}}
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-12-03 13:14:05,692 - INFO - runners.py:2293 - Closing runner...
+2026-12-03 13:14:05,692 - INFO - runners.py:2319 - Runner closed.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [39393]
+2026-12-03 13:15:47,454 - INFO - agent_change_handler.py:79 - Change detected in agents directory: /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/ultra_zone_chat/agent.py
+2026-12-03 13:16:46,099 - INFO - agent_change_handler.py:79 - Change detected in agents directory: /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/ultra_zone_chat/agent.py
+2026-12-03 13:17:00,101 - INFO - agent_change_handler.py:79 - Change detected in agents directory: /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/ultra_zone_chat/agent.py
+=== Starting server at 2026-12-03T18:22:54.024277+00:00 ===
+Command: uv run adk api_server --host 127.0.0.1 --port 18081 --reload_agents --no-reload .
+CWD: /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+=== Started server process 44542 ===
+2026-12-03 13:22:54,918 - INFO - service_factory.py:333 - Using in-memory memory service
+2026-12-03 13:22:54,919 - INFO - local_storage.py:105 - Using per-agent session storage rooted at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+2026-12-03 13:22:54,919 - INFO - local_storage.py:137 - Using per-agent artifact storage rooted at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+INFO:     Started server process [44543]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18081 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62378 - "GET / HTTP/1.1" 404 Not Found
+2026-12-03 13:22:55,305 - INFO - local_storage.py:81 - Creating local session service at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/ultra_zone_chat/.adk/session.db
+2026-12-03 13:22:55,308 - INFO - api_server.py:1428 - New session created: f6e77f49-16e2-4e19-93ac-10a2d2837043
+INFO:     127.0.0.1:62379 - "POST /apps/ultra_zone_chat/users/cli-user/sessions HTTP/1.1" 200 OK
+2026-12-03 13:22:55,314 - INFO - envs.py:83 - Loaded .env file for ultra_zone_chat at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/.env
+INFO:     127.0.0.1:62380 - "POST /run_sse HTTP/1.1" 200 OK
+2026-12-03 13:22:55,969 - INFO - google_llm.py:282 - Sending out request, model: gemini-2.5-flash, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+2026-12-03 13:22:58,498 - INFO - _client.py:1740 - HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/qwiklabs-gcp-01-4de6a285f753/locations/global/publishers/google/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-12-03 13:22:58,511 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-03 13:22:58,532 - INFO - google_llm.py:282 - Sending out request, model: gemini-2.5-flash, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+2026-12-03 13:22:58,532 - INFO - models.py:8596 - AFC is enabled with max remote calls: 10.
+2026-12-03 13:23:02,843 - INFO - _client.py:1740 - HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/qwiklabs-gcp-01-4de6a285f753/locations/global/publishers/google/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-12-03 13:23:02,848 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-03 13:23:02,852 - INFO - runners.py:2293 - Closing runner...
+2026-12-03 13:23:02,852 - INFO - runners.py:2319 - Runner closed.
+2026-12-03 13:23:02,860 - INFO - google_llm.py:282 - Sending out request, model: gemini-2.5-flash, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+2026-12-03 13:23:04,649 - INFO - _client.py:1740 - HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/qwiklabs-gcp-01-4de6a285f753/locations/global/publishers/google/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-12-03 13:23:04,653 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-03 13:23:04,679 - INFO - google_llm.py:282 - Sending out request, model: gemini-2.5-flash, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+2026-12-03 13:23:04,679 - INFO - models.py:8596 - AFC is enabled with max remote calls: 10.
+2026-12-03 13:23:18,408 - INFO - _client.py:1740 - HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/qwiklabs-gcp-01-4de6a285f753/locations/global/publishers/google/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-12-03 13:23:18,418 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-03 13:23:18,420 - INFO - runners.py:2293 - Closing runner...
+2026-12-03 13:23:18,421 - INFO - runners.py:2319 - Runner closed.
+2026-12-03 13:23:18,429 - INFO - google_llm.py:282 - Sending out request, model: gemini-2.5-flash, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+2026-12-03 13:23:20,741 - INFO - _client.py:1740 - HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/qwiklabs-gcp-01-4de6a285f753/locations/global/publishers/google/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-12-03 13:23:20,745 - INFO - google_llm.py:392 - Response received from the model.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-12-03 13:23:20,910 - INFO - runners.py:2293 - Closing runner...
+2026-12-03 13:23:20,910 - INFO - runners.py:2319 - Runner closed.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [44543]
+=== Starting server at 2026-12-03T18:30:12.633951+00:00 ===
+Command: uv run adk api_server --host 127.0.0.1 --port 18081 --reload_agents --no-reload .
+CWD: /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+=== Started server process 52866 ===
+2026-12-03 13:30:13,575 - INFO - service_factory.py:333 - Using in-memory memory service
+2026-12-03 13:30:13,575 - INFO - local_storage.py:105 - Using per-agent session storage rooted at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+2026-12-03 13:30:13,575 - INFO - local_storage.py:137 - Using per-agent artifact storage rooted at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+INFO:     Started server process [52868]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18081 (Press CTRL+C to quit)
+=== Starting server at 2026-12-03T18:56:54.660798+00:00 ===
+Command: uv run adk api_server --host 127.0.0.1 --port 18082 --reload_agents --no-reload .
+CWD: /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+=== Started server process 66640 ===
+2026-12-03 13:56:55,450 - INFO - service_factory.py:333 - Using in-memory memory service
+2026-12-03 13:56:55,450 - INFO - local_storage.py:105 - Using per-agent session storage rooted at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+2026-12-03 13:56:55,451 - INFO - local_storage.py:137 - Using per-agent artifact storage rooted at /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search
+INFO:     Started server process [66641]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18082 (Press CTRL+C to quit)
+2026-12-03 14:08:51,223 - INFO - agent_change_handler.py:79 - Change detected in agents directory: /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/ultra_zone_chat/agent.py
+2026-12-03 14:08:51,223 - INFO - agent_change_handler.py:79 - Change detected in agents directory: /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/ultra_zone_chat/agent.py
+2026-12-03 14:08:51,223 - INFO - agent_change_handler.py:79 - Change detected in agents directory: /Users/kyle.bedell/Documents/540/skills-validation-workshop-kyle-bedell/challenge-2-rag-and-search/ultra_zone_chat/agent.py
