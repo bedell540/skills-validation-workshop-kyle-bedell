@@ -34,7 +34,7 @@ This challenge is intentionally simple:
 - `tests/eval/eval_config.yaml`
 
 ## Prompt Modes
-The agent reads `POKEMON_PROMPT_STYLE` (or `CYMBAL_PROMPT_STYLE`):
+The agent reads `POKEMON_PROMPT_STYLE`:
 - `simple` = lightweight, friendly instructions.
 - `detailed` = stricter grounded behavior + explicit "what not to do" rules.
 

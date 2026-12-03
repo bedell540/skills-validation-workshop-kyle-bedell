@@ -22,7 +22,6 @@ def _load_agent_module(prompt_style: str | None = None):
 
     if prompt_style is None:
         os.environ.pop("POKEMON_PROMPT_STYLE", None)
-        os.environ.pop("CYMBAL_PROMPT_STYLE", None)
     else:
         os.environ["POKEMON_PROMPT_STYLE"] = prompt_style
 

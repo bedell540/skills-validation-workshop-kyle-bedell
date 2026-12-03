@@ -17,11 +17,7 @@ os.environ.setdefault("GOOGLE_CLOUD_LOCATION", "global")
 os.environ.setdefault("GOOGLE_GENAI_USE_VERTEXAI", "True")
 
 MODEL = os.getenv("CHALLENGE4_MODEL", "gemini-3.7-flash")
-PROMPT_STYLE = (
-    os.getenv("POKEMON_PROMPT_STYLE")
-    or os.getenv("CYMBAL_PROMPT_STYLE")
-    or "simple"
-).strip().lower()
+PROMPT_STYLE = os.getenv("POKEMON_PROMPT_STYLE", "simple").strip().lower()
 
 POKEMON_POLICIES = """
 Company: Pokemon Cards Unlimited (US only; online and brick-and-mortar)
