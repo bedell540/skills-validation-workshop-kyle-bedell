@@ -1,0 +1,14 @@
+[
+  {
+    "input": "What is the driving distance from Seattle to Portland and what is the weather like in Seattle?",
+    "expected_output": "The response should provide driving distance/route information between Seattle and Portland and weather conditions for Seattle."
+  },
+  {
+    "input": "Can you check the current weather in San Francisco?",
+    "expected_output": "The response should provide weather information for San Francisco."
+  },
+  {
+    "input": "What is the route between 47.6062, -122.3321 and 45.5152, -122.6784?",
+    "expected_output": "The response should compute and summarize the route between the specified coordinates."
+  }
+]
