@@ -10,7 +10,7 @@ fi
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
-PROJECT_ID="${GOOGLE_CLOUD_PROJECT:-l400-adv-agent-dev-solutions}"
+PROJECT_ID="${GOOGLE_CLOUD_PROJECT:-qwiklabs-gcp-01-4de6a285f753}"
 EVAL_REGION="${EVAL_REGION:-global}"
 BUCKET_LOCATION="${BUCKET_LOCATION:-US}"
 DATASET_PATH="$PROJECT_ROOT/tests/eval/datasets/basic-dataset.json"

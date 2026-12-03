@@ -9,7 +9,7 @@ from google.genai import types
 try:
     _, project_id = google.auth.default()
 except Exception:
-    project_id = os.getenv("GOOGLE_CLOUD_PROJECT", "l400-adv-agent-dev-solutions")
+    project_id = os.getenv("GOOGLE_CLOUD_PROJECT", "qwiklabs-gcp-01-4de6a285f753")
 
 if project_id:
     os.environ.setdefault("GOOGLE_CLOUD_PROJECT", project_id)

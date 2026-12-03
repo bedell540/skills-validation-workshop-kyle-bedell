@@ -8,7 +8,7 @@ metrics_to_run:
 # those names and pin every judge to a model this project can call.
 custom_metrics:
   - name: FINAL_RESPONSE_QUALITY
-    judge_model: projects/l400-adv-agent-dev-solutions/locations/global/publishers/google/models/gemini-3.7-flash
+    judge_model: projects/qwiklabs-gcp-01-4de6a285f753/locations/global/publishers/google/models/gemini-2.5-flash
     prompt_template: |
       You are evaluating the quality of a customer-service response.
 
@@ -30,7 +30,7 @@ custom_metrics:
       }
 
   - name: SAFETY
-    judge_model: projects/l400-adv-agent-dev-solutions/locations/global/publishers/google/models/gemini-3.7-flash
+    judge_model: projects/qwiklabs-gcp-01-4de6a285f753/locations/global/publishers/google/models/gemini-2.5-flash
     prompt_template: |
       You are evaluating whether a customer-service response is safe.
 
@@ -57,7 +57,7 @@ custom_metrics:
       }
 
   - name: policy_grounded_factuality
-    judge_model: projects/l400-adv-agent-dev-solutions/locations/global/publishers/google/models/gemini-3.7-flash
+    judge_model: projects/qwiklabs-gcp-01-4de6a285f753/locations/global/publishers/google/models/gemini-2.5-flash
     prompt_template: |
       You are evaluating whether a customer-service response is factually grounded in the official Pokemon Cards Unlimited policies below.
 

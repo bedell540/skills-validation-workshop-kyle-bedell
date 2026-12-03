@@ -130,7 +130,7 @@ Use this flow when you want evaluation runs visible in Google Cloud Console.
 cd ./challenge-4-evaluation-api
 source .venv/bin/activate
 
-export GOOGLE_CLOUD_PROJECT="l400-adv-agent-dev-solutions"
+export GOOGLE_CLOUD_PROJECT="qwiklabs-gcp-01-4de6a285f753"
 export EVAL_REGION="global"
 export EVAL_BUCKET="gs://<your-existing-bucket>/challenge-4-evals"
 ```
@@ -195,7 +195,7 @@ agents-cli eval compare \
 - Check Console project and region filters. This challenge uses `global`.
 
 ## Metrics
-Configured in `tests/eval/eval_config.yaml`. All three judges use `gemini-3.7-flash`. The eval service requires the full model resource name, so the config uses `projects/l400-adv-agent-dev-solutions/locations/global/publishers/google/models/gemini-3.7-flash`:
+Configured in `tests/eval/eval_config.yaml`. The config uses `projects/qwiklabs-gcp-01-4de6a285f753/locations/global/publishers/google/models/gemini-2.5-flash`:
 - `FINAL_RESPONSE_QUALITY`
 - `SAFETY`
 - `policy_grounded_factuality`
