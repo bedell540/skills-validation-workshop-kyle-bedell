@@ -1,6 +1,6 @@
 # Challenge 6: Department of Snow Multi-Agent System
 
-An intelligent winter operations, snow plow routing, and municipal policy assistant built with Google ADK (Agent Development Kit v2), custom Model Context Protocol (MCP) servers, and Vertex AI Search (Discovery Engine) RAG grounding.
+An intelligent winter operations, snow plow routing, municipal policy, and live weather conditions assistant built with Google ADK (Agent Development Kit v2), custom Model Context Protocol (MCP) servers, Vertex AI Search (Discovery Engine) RAG grounding, and Google Search.
 
 ---
 
@@ -12,27 +12,28 @@ The **Department of Snow** agent serves as a centralized operations coordinator 
 - **Snow Plow Availability**: Checks whether snow plows and winter fleet units are available in specific municipalities (e.g., Anchorage, Fairbanks) and retrieves city coordinates.
 - **OSRM Routing & Navigation**: Calculates driving routes, travel durations, multi-stop itineraries, and distance matrices between coordinate pairs using Open Source Routing Machine (OSRM).
 - **Policies & Procedures RAG Grounding**: Answers questions regarding snow removal priority classifications, storm activation levels, chemical de-icing guidelines, parking restrictions, driver shift limits, sidewalk obligations, and damage claim procedures.
+- **Live Weather & Storm Conditions**: Retrieves real-time weather forecasts, current temperatures, active winter storm warnings, blizzard advisories, and road weather conditions using Google Search.
 
 ---
 
 ## Agent Architecture
 
 ```
-                    ┌─────────────────────────────────────────┐
-                    │      Root Agent: dept_of_snow           │
-                    │  (Coordinates & routes user queries)    │
-                    └────────────────────┬────────────────────┘
-                                         │
-        ┌────────────────────────────────┼────────────────────────────────┐
-        ▼                                ▼                                ▼
-┌─────────────────────────┐  ┌─────────────────────────┐  ┌─────────────────────────────┐
-│  snow_plow_specialist   │  │ osrm_routing_specialist │  │dept_of_snow_policies_subagent│
-│                         │  │                         │  │                             │
-│ • Custom MCP Server:    │  │ • Custom MCP Server:    │  │ • Vertex AI Search Tool     │
-│   snow_plows_available  │  │   osrm_routing_mcp      │  │ • Discovery Engine Datastore│
-│ • Checks city plows     │  │ • Driving routes        │  │ • Grounded Policy RAG       │
-│ • Coordinates lookup    │  │ • Distance matrices     │  │ • 40 Policy & Procedure docs│
-└─────────────────────────┘  └─────────────────────────┘  └─────────────────────────────┘
+                                      ┌─────────────────────────────────────────┐
+                                      │      Root Agent: dept_of_snow           │
+                                      │  (Coordinates & routes user queries)    │
+                                      └────────────────────┬────────────────────┘
+                                                           │
+        ┌──────────────────────────────────┬───────────────┴───────────────┬──────────────────────────────────┐
+        ▼                                  ▼                               ▼                                  ▼
+┌─────────────────────────┐  ┌─────────────────────────┐  ┌─────────────────────────────┐  ┌─────────────────────────────┐
+│  snow_plow_specialist   │  │ osrm_routing_specialist │  │dept_of_snow_policies_subagent│  │   weather_search_subagent   │
+│                         │  │                         │  │                             │  │                             │
+│ • Custom MCP Server:    │  │ • Custom MCP Server:    │  │ • Vertex AI Search Tool     │  │ • Google Search Tool        │
+│   snow_plows_available  │  │   osrm_routing_mcp      │  │ • Discovery Engine Datastore│  │   (google_search)           │
+│ • Checks city plows     │  │ • Driving routes        │  │ • Grounded Policy RAG       │  │ • Live storm advisories     │
+│ • Coordinates lookup    │  │ • Distance matrices     │  │ • 40 Policy & Procedure docs│  │ • Current weather & temps   │
+└─────────────────────────┘  └─────────────────────────┘  └─────────────────────────────┘  └─────────────────────────────┘
 ```
 
 1. **Root Routing Agent (`dept_of_snow`)**:
@@ -40,6 +41,7 @@ The **Department of Snow** agent serves as a centralized operations coordinator 
    - Routes route, distance, and duration calculations to `osrm_routing_specialist`.
    - Routes multi-step requests (e.g., "Check plows in Anchorage and Fairbanks and get the driving route between them") by orchestrating both specialists.
    - Routes policy, procedure, parking, and regulatory questions to `dept_of_snow_policies_subagent`.
+   - Routes real-time weather forecasts, current temperatures, blizzard warnings, and road weather conditions to `weather_search_subagent`.
 
 2. **Specialist Sub-Agent 1 (`snow_plow_specialist`)**:
    - Communicates via stdio with the custom `snow_plows_available_mcp` server.
@@ -52,6 +54,10 @@ The **Department of Snow** agent serves as a centralized operations coordinator 
 4. **Specialist Sub-Agent 3 (`dept_of_snow_policies_subagent`)**:
    - Grounded via `VertexAiSearchTool` with the Department of Snow policies and procedures datastore.
    - Covers 40 structured policy and procedure documents stored in `rag-data-store/dept-of-snow-policies-and-procedures/`.
+
+5. **Specialist Sub-Agent 4 (`weather_search_subagent`)**:
+   - Grounded via `google_search` for live web search.
+   - Answers questions regarding real-time temperatures, winter storm warnings, blizzard alerts, and live road conditions.
 
 ---
 
@@ -218,3 +224,5 @@ agents-cli playground
 | **Policy Inquiries** | *"What is the priority system for snow plowing across municipal roads?"* | `dept_of_snow_policies_subagent` |
 | **Parking & Towing Rules** | *"What are the parking restrictions and towing rules during a declared snow emergency?"* | `dept_of_snow_policies_subagent` |
 | **Driver Shift Limits** | *"What are the maximum work hours and mandatory rest periods for snow plow drivers?"* | `dept_of_snow_policies_subagent` |
+| **Current Weather Conditions** | *"What is the current weather forecast and temperature in Anchorage, Alaska today?"* | `weather_search_subagent` |
+| **Winter Storm Warnings** | *"Are there any active winter storm or blizzard warnings in Fairbanks right now?"* | `weather_search_subagent` |

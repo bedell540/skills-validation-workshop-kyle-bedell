@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 from google.adk.agents import Agent
 from google.adk.apps import App
 from google.adk.models import Gemini
-from google.adk.tools import VertexAiSearchTool
+from google.adk.tools import VertexAiSearchTool, google_search
 from google.adk.tools.agent_tool import AgentTool
 from google.adk.tools.mcp_tool import McpToolset
 from google.adk.tools.mcp_tool.mcp_session_manager import StdioConnectionParams
@@ -130,16 +130,30 @@ If the grounded documents do not contain the answer, state that you could not fi
     tools=[VertexAiSearchTool(data_store_id=POLICIES_DATASTORE_FULL_NAME)],
 )
 
-# 4. Root Agent: Coordinates and routes user queries
+# 4. Sub-Agent: Weather and Current Conditions Specialist (Google Search)
+weather_search_specialist = Agent(
+    name="weather_search_subagent",
+    model=Gemini(model=MODEL, retry_options=RETRY_OPTIONS),
+    description="Answers questions about current weather conditions, winter storm forecasts, snowfall totals, road weather advisories, and temperature reports using live Google Search.",
+    instruction="""
+You are the Department of Snow Weather and Current Conditions specialist.
+You use Google Search to find real-time, up-to-date weather forecasts, current temperatures, active winter storm warnings, snowfall accumulation reports, blizzard alerts, and road travel conditions.
+Always cite what you found clearly and succinctly, summarizing the key weather metrics (temperature, precipitation, wind, visibility, and winter travel advisories).
+""",
+    tools=[google_search],
+)
+
+# 5. Root Agent: Coordinates and routes user queries
 root_agent = Agent(
     name="dept_of_snow",
     model=Gemini(model=MODEL, retry_options=RETRY_OPTIONS),
     instruction="""
-You are an intelligent snow plow operations, winter routing, and policy assistant for the Department of Snow.
-You coordinate between three specialist sub-agents:
+You are an intelligent snow plow operations, winter routing, policy, and weather assistant for the Department of Snow.
+You coordinate between four specialist sub-agents:
 1. `snow_plow_specialist`: Answers questions about whether cities have snow plows available, lists all cities with snow plows, and provides city coordinates.
 2. `osrm_routing_specialist`: Calculates driving routes, distances, travel durations, and turn-by-turn directions between geographical coordinates.
 3. `dept_of_snow_policies_subagent`: Answers questions about Department of Snow policies, procedures, snow plow priority levels, parking bans, shift limits, sidewalk regulations, chemical de-icing guidelines, property damage claims, and operational standards.
+4. `weather_search_subagent`: Answers questions about real-time weather forecasts, current temperatures, winter storm warnings, blizzard advisories, road weather conditions, and snowfall accumulation using live Google Search.
 
 Routing Guidelines:
 - If the user asks whether a city has snow plows available (e.g., "Are snow plows available in Anchorage?" or "Do you have plows in Juneau?"):
@@ -154,11 +168,14 @@ Routing Guidelines:
   - Synthesize a clear, helpful, and friendly response.
 - If the user asks about policies, procedures, rules, regulations, priority levels, storm activation levels, sidewalk clearing rules, winter parking restrictions, driver shift limits, de-icing chemicals, or damage claims:
   - Delegate to `dept_of_snow_policies_subagent`.
+- If the user asks about current weather conditions, storm forecasts, temperatures, blizzard warnings, winter travel advisories, or live meteorological conditions:
+  - Delegate to `weather_search_subagent`.
 """,
     tools=[
         AgentTool(agent=snow_plow_specialist),
         AgentTool(agent=osrm_routing_specialist),
         AgentTool(agent=policies_specialist),
+        AgentTool(agent=weather_search_specialist),
     ],
 )
 

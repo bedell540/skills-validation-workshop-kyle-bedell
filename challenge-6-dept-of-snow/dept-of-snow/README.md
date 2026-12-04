@@ -38,9 +38,11 @@ challenge-6-dept-of-snow/
   - Routes, distances, and travel times → `osrm_routing_specialist`
   - Multi-hop queries → Coordinates `snow_plow_specialist` and `osrm_routing_specialist`
   - Policy, parking ban, shift limits, de-icing rules, and damage claims → `dept_of_snow_policies_subagent`
+  - Live weather forecasts, current temperatures, blizzard warnings, and road weather conditions → `weather_search_subagent`
 - **Sub-Agent 1 (`snow_plow_specialist`)**: Connects to `snow_plows_available_mcp` to verify city plows and coordinates.
 - **Sub-Agent 2 (`osrm_routing_specialist`)**: Connects to `osrm_routing_mcp` for turn-by-turn routing and travel durations.
 - **Sub-Agent 3 (`dept_of_snow_policies_subagent`)**: Connected via `VertexAiSearchTool` to the grounded policies datastore.
+- **Sub-Agent 4 (`weather_search_subagent`)**: Connected via `google_search` for real-time weather and road condition reports.
 
 ---
 
@@ -212,6 +214,8 @@ agents-cli playground
 | **Emergency Parking Rules** | _"What are the parking restrictions and towing rules during a snow emergency?"_       | `dept_of_snow_policies_subagent` |
 | **Operator Shift Limits**   | _"What are the maximum work hours and mandatory rest periods for snow plow drivers?"_ | `dept_of_snow_policies_subagent` |
 | **Property Damage Claims**  | _"How do residents file a claim for mailbox damage caused by a snow plow?"_           | `dept_of_snow_policies_subagent` |
+| **Current Weather Conditions** | _"What is the current weather forecast and temperature in Anchorage today?"_        | `weather_search_subagent`        |
+| **Winter Storm Advisories**  | _"Are there any active winter storm warnings or blizzard alerts in Fairbanks?"_       | `weather_search_subagent`        |
 
 ---
 
