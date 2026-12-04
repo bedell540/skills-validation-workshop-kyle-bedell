@@ -271,21 +271,78 @@ agents-cli eval compare \
 
 ---
 
-## Deployment
+## Deployment & Gemini Enterprise Registration
 
-```bash
-gcloud config set project <your-project-id>
-agents-cli deploy
-```
+Follow these steps to deploy the Department of Snow agent to **Agent Runtime** (Gemini Enterprise Agent Platform) and register it in the Gemini Enterprise workspace (based on Challenge 5 workflow).
 
-To add CI/CD and Terraform:
-
-```bash
-agents-cli scaffold enhance
-```
+### Prerequisites
+- `uv` installed
+- `agents-cli` installed (`uv tool install google-agents-cli`)
+- `gcloud` installed and authenticated (`gcloud auth login` and `gcloud auth application-default login`)
+- Access to a Gemini Enterprise app in your Google Cloud project
 
 ---
 
-## Observability
+### Step 1: Deploy to Agent Runtime (Agent Platform Deployments)
 
-Built-in telemetry exports to Cloud Trace, BigQuery, and Cloud Logging.
+```bash
+cd challenge-6-dept-of-snow/dept-of-snow
+
+# Ensure the active GCP project is set
+gcloud config set project $(gcloud config get-value project)
+
+# Deploy to Agent Runtime
+agents-cli deploy --region us-central1 --no-confirm-project
+```
+
+> **Note:** This command packages the agent, provisions/updates the Agent Runtime deployment on Google Cloud, and outputs `deployment_metadata.json`.
+>
+> If you wish to check the status of a pending deployment:
+> ```bash
+> agents-cli deploy --status
+> ```
+
+---
+
+### Step 2: Register in Gemini Enterprise
+
+1. Identify or list your Gemini Enterprise App ID in the Cloud Console or CLI:
+   ```bash
+   agents-cli publish gemini-enterprise --list
+   ```
+   The App ID format is:
+   `projects/<PROJECT_NUMBER>/locations/global/collections/default_collection/engines/<APP_ID>`
+
+2. Register the deployed agent:
+   ```bash
+   agents-cli publish gemini-enterprise \
+     --gemini-enterprise-app-id "projects/<PROJECT_NUMBER>/locations/global/collections/default_collection/engines/<APP_ID>" \
+     --display-name "Department of Snow Operations Agent" \
+     --description "Municipal winter storm operations assistant with snow plow fleet tracking, OSRM driving navigation, grounded policy RAG search, and live weather conditions."
+   ```
+
+Because this is an Agent Runtime deployment, `agents-cli` auto-detects the deployment metadata from `deployment_metadata.json` and completes ADK registration automatically.
+
+---
+
+### Step 3: Verify in Gemini Enterprise Workspace
+
+1. Open your **Gemini Enterprise workspace** in the Google Cloud Console or Gemini portal.
+2. Select the **Department of Snow Operations Agent** from your app launcher / agent list.
+3. Verify end-to-end functionality across all capabilities:
+   - **Plow Availability**: *"Are snow plows available in Anchorage and Fairbanks?"*
+   - **Routing & Travel**: *"Calculate the driving route and travel time from Anchorage to Fairbanks."*
+   - **Policy RAG**: *"What are the parking restrictions during a snow emergency?"*
+   - **Live Weather**: *"What is the current winter storm forecast and temperature in Fairbanks?"*
+
+---
+
+## Observability & CI/CD
+
+Built-in OpenTelemetry instrumentation exports traces and metrics to Cloud Trace, BigQuery, and Cloud Logging:
+- **Cloud Trace**: View end-to-end agent execution traces and tool call spans.
+- **Logs**: Inspect detailed event logs in Google Cloud Logging.
+- **CI/CD & Terraform**: To enhance your project with automated CI/CD pipelines and Terraform infrastructure:
+  ```bash
+  agents-cli scaffold enhance
+  ```
