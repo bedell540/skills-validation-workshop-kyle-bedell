@@ -1,76 +1,219 @@
 # dept-of-snow
 
-Simple ReAct agent
-Agent generated with `agents-cli` version `1.8.0`
+Multi-agent winter operations, snow plow routing, and municipal policy assistant built with Google ADK (Agent Development Kit v2), custom MCP tools, and Vertex AI Search (Discovery Engine) grounding.
+
+Agent generated and managed with `agents-cli`.
+
+---
 
 ## Project Structure
 
 ```
-dept-of-snow/
-├── app/         # Core agent code
-│   ├── agent.py               # Main agent logic
-│   ├── fast_api_app.py        # FastAPI Backend server
-│   └── app_utils/             # App utilities and helpers
-├── tests/                     # Unit, integration, and load tests
-├── GEMINI.md                  # AI-assisted development guide
-└── pyproject.toml             # Project dependencies
+challenge-6-dept-of-snow/
+├── README.md                                # Workspace overview and setup guide
+├── dept-of-snow/                            # ADK Agent Application
+│   ├── app/
+│   │   ├── agent.py                         # Root agent & specialist sub-agents
+│   │   ├── fast_api_app.py                  # FastAPI / A2A Backend server
+│   │   └── app_utils/                       # App utilities and helpers
+│   ├── osrm_routing_mcp/                    # OSRM Driving & Navigation MCP Server
+│   │   └── server.py
+│   ├── snow_plows_available_mcp/            # Snow Plow Availability MCP Server
+│   │   └── server.py
+│   ├── tests/                               # Unit, integration, and load tests
+│   ├── .env                                 # Active environment variables
+│   ├── .env.example                         # Example environment variables
+│   ├── GEMINI.md                            # AI-assisted development guide
+│   └── pyproject.toml                       # Project dependencies
+└── rag-data-store/
+    └── dept-of-snow-policies-and-procedures/ # 40 Policy & Procedure text documents (policy-01.txt to policy-40.txt)
 ```
 
-> 💡 **Tip:** Use [Antigravity CLI](https://antigravity.google/) for AI-assisted development - project context is pre-configured in `GEMINI.md`.
+---
 
-## Requirements
+## Agent Architecture
+
+- **Root Coordinator (`dept_of_snow`)**: Intelligently routes queries across specialist sub-agents:
+  - Equipment availability → `snow_plow_specialist`
+  - Routes, distances, and travel times → `osrm_routing_specialist`
+  - Multi-hop queries → Coordinates `snow_plow_specialist` and `osrm_routing_specialist`
+  - Policy, parking ban, shift limits, de-icing rules, and damage claims → `dept_of_snow_policies_subagent`
+- **Sub-Agent 1 (`snow_plow_specialist`)**: Connects to `snow_plows_available_mcp` to verify city plows and coordinates.
+- **Sub-Agent 2 (`osrm_routing_specialist`)**: Connects to `osrm_routing_mcp` for turn-by-turn routing and travel durations.
+- **Sub-Agent 3 (`dept_of_snow_policies_subagent`)**: Connected via `VertexAiSearchTool` to the grounded policies datastore.
+
+---
+
+## Prerequisites
 
 Before you begin, ensure you have:
-- **uv**: Python package manager (used for all dependency management in this project) - [Install](https://docs.astral.sh/uv/getting-started/installation/) ([add packages](https://docs.astral.sh/uv/concepts/dependencies/) with `uv add <package>`)
-- **agents-cli**: Agents CLI - Install with `uv tool install google-agents-cli`
-- **Google Cloud SDK**: For GCP services - [Install](https://cloud.google.com/sdk/docs/install)
 
+- **uv**: Python package manager (`>=3.11,<3.14`) - [Install](https://docs.astral.sh/uv/getting-started/installation/)
+- **agents-cli**: Install with `uv tool install google-agents-cli`
+- **Google Cloud SDK**: [Install](https://cloud.google.com/sdk/docs/install)
+  ```bash
+  gcloud auth application-default login
+  gcloud config set project <YOUR_PROJECT_ID>
+  ```
+- **Enabled GCP APIs**:
+  ```bash
+  gcloud services enable discoveryengine.googleapis.com \
+                         storage.googleapis.com \
+                         aiplatform.googleapis.com
+  ```
 
-## Quick Start
+---
 
-Install `agents-cli` and its skills if not already installed:
+## Cloud Bucket & RAG Setup Instructions
+
+Follow these steps to set up your Google Cloud Storage (GCS) bucket and Vertex AI Search (Discovery Engine) Data Store:
+
+### Step 1: Create a Cloud Storage Bucket and Upload Policy Documents
+
+1. Set your environment variables:
+
+   ```bash
+   export PROJECT_ID=$(gcloud config get-value project)
+   export BUCKET_NAME="dept-of-snow-policies-${PROJECT_ID}"
+   export REGION="us-central1"
+   export DATA_STORE_ID="dept-of-snow-policies"
+   ```
+
+2. Create the Google Cloud Storage bucket with uniform bucket-level access:
+
+   ```bash
+   gcloud storage buckets create "gs://${BUCKET_NAME}" --location="${REGION}" --uniform-bucket-level-access
+   ```
+
+3. Upload the 40 Department of Snow policy and procedure documents into the bucket:
+
+   ```bash
+   # From the /
+   gcloud storage cp ./rag-data-store/dept-of-snow-policies-and-procedures/*.txt "gs://${BUCKET_NAME}/dept-of-snow-policies-and-procedures/"
+   ```
+
+   _(Or from the `challenge-6-dept-of-snow` directory):_
+
+   ```bash
+   gcloud storage cp rag-data-store/dept-of-snow-policies-and-procedures/*.txt "gs://${BUCKET_NAME}/dept-of-snow-policies-and-procedures/"
+   ```
+
+4. Verify that the files were uploaded:
+   ```bash
+   gcloud storage ls "gs://${BUCKET_NAME}/dept-of-snow-policies-and-procedures/"
+   ```
+
+---
+
+### Step 2: Create Vertex AI Search (Discovery Engine) Data Store
+
+#### Option A: Via Google Cloud Console (Recommended & Visual)
+
+1. Open [Vertex AI Search & Conversation (Agent Builder)](https://console.cloud.google.com/gen-app-builder/data-stores) in the Google Cloud Console.
+2. Click **New Data Store**.
+3. Select **Cloud Storage** as the data source.
+4. Set the source configuration:
+   - Folder URI: `gs://<YOUR_BUCKET_NAME>/dept-of-snow-policies-and-procedures/*`
+   - Document type: **Unstructured documents** (`text/plain`).
+5. Specify Data Store details:
+   - Data Store name / ID: `dept-of-snow-policies`
+   - Industry vertical: **Generic**
+6. Click **Create**.
+7. In the Data Store's **Data** tab, monitor the document import until all 40 documents show as imported and indexed.
+
+#### Option B: Via REST / gcloud API
+
+1. Create the generic unstructured data store:
+
+   ```bash
+   TOKEN=$(gcloud auth application-default print-access-token)
+
+   curl -X POST \
+     -H "Authorization: Bearer ${TOKEN}" \
+     -H "Content-Type: application/json" \
+     "https://discoveryengine.googleapis.com/v1/projects/${PROJECT_ID}/locations/global/collections/default_collection/dataStores?dataStoreId=${DATA_STORE_ID}" \
+     -d '{
+       "displayName": "Department of Snow Policies and Procedures",
+       "industryVertical": "GENERIC",
+       "contentConfig": "CONTENT_REQUIRED",
+       "solutionTypes": ["SOLUTION_TYPE_SEARCH"]
+     }'
+   ```
+
+2. Import the policy files from Cloud Storage into branch 0:
+   ```bash
+   curl -X POST \
+     -H "Authorization: Bearer ${TOKEN}" \
+     -H "Content-Type: application/json" \
+     "https://discoveryengine.googleapis.com/v1/projects/${PROJECT_ID}/locations/global/collections/default_collection/dataStores/${DATA_STORE_ID}/branches/0/documents:import" \
+     -d '{
+       "gcsSource": {
+         "inputUris": ["gs/'"${BUCKET_NAME}"'/dept-of-snow-policies-and-procedures/*.txt"],
+         "dataSchema": "content"
+       },
+       "reconciliationMode": "FULL"
+     }'
+   ```
+
+---
+
+### Step 3: Configure Environment Variables
+
+Edit `.env` (or copy from `.env.example`):
+
+```bash
+GOOGLE_GENAI_USE_VERTEXAI=true
+GOOGLE_CLOUD_PROJECT="qwiklabs-gcp-03-7011e763f448"
+GOOGLE_CLOUD_LOCATION="global"
+AGENT_MODEL="gemini-2.5-flash"
+POLICIES_DATASTORE_FULL_NAME="projects/qwiklabs-gcp-03-7011e763f448/locations/global/collections/default_collection/dataStores/dept-of-snow-policies"
+DISCOVERY_ENGINE_DATASTORE_FULL_NAME="projects/qwiklabs-gcp-03-7011e763f448/locations/global/collections/default_collection/dataStores/dept-of-snow-policies"
+```
+
+---
+
+## Quick Start & Commands
+
+Install `agents-cli` and setup skills:
 
 ```bash
 uvx google-agents-cli setup
 ```
 
-Install required packages:
+Install dependencies:
 
 ```bash
 agents-cli install
+# or:
+uv sync
 ```
 
-Test the agent with a local web server:
+Run unit and integration tests:
+
+```bash
+uv run pytest tests/unit tests/integration
+```
+
+Launch the interactive local web playground:
 
 ```bash
 agents-cli playground
 ```
 
-You can also use features from the [ADK](https://adk.dev/) CLI with `uv run adk`.
-
-## Commands
-
-| Command              | Description                                                                                 |
-| -------------------- | ------------------------------------------------------------------------------------------- |
-| `agents-cli install` | Install dependencies using uv                                                         |
-| `agents-cli playground` | Launch local development environment                                                  |
-| `agents-cli lint`    | Run code quality checks                                                               |
-| `agents-cli eval`    | Evaluate agent behavior (generate, grade, analyze, and more — see `agents-cli eval --help`) |
-| `uv run pytest tests/unit tests/integration` | Run unit and integration tests                                                        || [A2A Inspector](https://github.com/a2aproject/a2a-inspector) | Launch A2A Protocol Inspector                                                        |
-
-## 🛠️ Project Management
-
-| Command | What It Does |
-|---------|--------------|
-| `agents-cli scaffold enhance` | Add CI/CD pipelines and Terraform infrastructure |
-| `agents-cli infra cicd` | One-command setup of entire CI/CD pipeline + infrastructure |
-| `agents-cli scaffold upgrade` | Auto-upgrade to latest version while preserving customizations |
-
 ---
 
-## Development
+## Sample Queries
 
-Edit your agent logic in `app/agent.py` and test with `agents-cli playground` - it auto-reloads on save.
+| Query Type                  | Example Prompt                                                                        | Handled By                       |
+| :-------------------------- | :------------------------------------------------------------------------------------ | :------------------------------- |
+| **Plow Availability**       | _"Are snow plows available in Anchorage?"_                                            | `snow_plow_specialist`           |
+| **Routing / Navigation**    | _"Calculate the driving route and travel time from Anchorage to Fairbanks."_          | Root coordinates specialists     |
+| **Plowing Priority Levels** | _"What is the priority classification for plowing municipal roads?"_                  | `dept_of_snow_policies_subagent` |
+| **Emergency Parking Rules** | _"What are the parking restrictions and towing rules during a snow emergency?"_       | `dept_of_snow_policies_subagent` |
+| **Operator Shift Limits**   | _"What are the maximum work hours and mandatory rest periods for snow plow drivers?"_ | `dept_of_snow_policies_subagent` |
+| **Property Damage Claims**  | _"How do residents file a claim for mailbox damage caused by a snow plow?"_           | `dept_of_snow_policies_subagent` |
+
+---
 
 ## Deployment
 
@@ -79,14 +222,14 @@ gcloud config set project <your-project-id>
 agents-cli deploy
 ```
 
-To add CI/CD and Terraform, run `agents-cli scaffold enhance`.
-To set up your production infrastructure, run `agents-cli infra cicd`.
+To add CI/CD and Terraform:
+
+```bash
+agents-cli scaffold enhance
+```
+
+---
 
 ## Observability
 
 Built-in telemetry exports to Cloud Trace, BigQuery, and Cloud Logging.
-
-## A2A Inspector
-
-This agent supports the [A2A Protocol](https://a2a-protocol.org/). Use the [A2A Inspector](https://github.com/a2aproject/a2a-inspector) to test interoperability.
-See the [A2A Inspector docs](https://github.com/a2aproject/a2a-inspector) for details.

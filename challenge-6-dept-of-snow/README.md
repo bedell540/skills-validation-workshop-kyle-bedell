@@ -1,0 +1,220 @@
+# Challenge 6: Department of Snow Multi-Agent System
+
+An intelligent winter operations, snow plow routing, and municipal policy assistant built with Google ADK (Agent Development Kit v2), custom Model Context Protocol (MCP) servers, and Vertex AI Search (Discovery Engine) RAG grounding.
+
+---
+
+## Project Overview
+
+The **Department of Snow** agent serves as a centralized operations coordinator for municipal winter storm management. It intelligently routes user requests across specialized sub-agents to handle equipment availability, turn-by-turn driving navigation, and policy inquiries.
+
+### Key Capabilities
+- **Snow Plow Availability**: Checks whether snow plows and winter fleet units are available in specific municipalities (e.g., Anchorage, Fairbanks) and retrieves city coordinates.
+- **OSRM Routing & Navigation**: Calculates driving routes, travel durations, multi-stop itineraries, and distance matrices between coordinate pairs using Open Source Routing Machine (OSRM).
+- **Policies & Procedures RAG Grounding**: Answers questions regarding snow removal priority classifications, storm activation levels, chemical de-icing guidelines, parking restrictions, driver shift limits, sidewalk obligations, and damage claim procedures.
+
+---
+
+## Agent Architecture
+
+```
+                    ┌─────────────────────────────────────────┐
+                    │      Root Agent: dept_of_snow           │
+                    │  (Coordinates & routes user queries)    │
+                    └────────────────────┬────────────────────┘
+                                         │
+        ┌────────────────────────────────┼────────────────────────────────┐
+        ▼                                ▼                                ▼
+┌─────────────────────────┐  ┌─────────────────────────┐  ┌─────────────────────────────┐
+│  snow_plow_specialist   │  │ osrm_routing_specialist │  │dept_of_snow_policies_subagent│
+│                         │  │                         │  │                             │
+│ • Custom MCP Server:    │  │ • Custom MCP Server:    │  │ • Vertex AI Search Tool     │
+│   snow_plows_available  │  │   osrm_routing_mcp      │  │ • Discovery Engine Datastore│
+│ • Checks city plows     │  │ • Driving routes        │  │ • Grounded Policy RAG       │
+│ • Coordinates lookup    │  │ • Distance matrices     │  │ • 40 Policy & Procedure docs│
+└─────────────────────────┘  └─────────────────────────┘  └─────────────────────────────┘
+```
+
+1. **Root Routing Agent (`dept_of_snow`)**:
+   - Routes city equipment questions to `snow_plow_specialist`.
+   - Routes route, distance, and duration calculations to `osrm_routing_specialist`.
+   - Routes multi-step requests (e.g., "Check plows in Anchorage and Fairbanks and get the driving route between them") by orchestrating both specialists.
+   - Routes policy, procedure, parking, and regulatory questions to `dept_of_snow_policies_subagent`.
+
+2. **Specialist Sub-Agent 1 (`snow_plow_specialist`)**:
+   - Communicates via stdio with the custom `snow_plows_available_mcp` server.
+   - Tools: `check_if_city_has_snow_plows`, `get_all_cities_with_snow_plows`.
+
+3. **Specialist Sub-Agent 2 (`osrm_routing_specialist`)**:
+   - Communicates via stdio with the custom `osrm_routing_mcp` server.
+   - Tools: `calculate_route`, `calculate_multi_stop_route`, `calculate_distance_matrix`, `get_nearest_road`.
+
+4. **Specialist Sub-Agent 3 (`dept_of_snow_policies_subagent`)**:
+   - Grounded via `VertexAiSearchTool` with the Department of Snow policies and procedures datastore.
+   - Covers 40 structured policy and procedure documents stored in `rag-data-store/dept-of-snow-policies-and-procedures/`.
+
+---
+
+## Directory Structure
+
+```
+challenge-6-dept-of-snow/
+├── README.md                                # Project documentation and setup guide
+├── dept-of-snow/                            # ADK Agent Application
+│   ├── app/
+│   │   ├── agent.py                         # Root agent and specialist sub-agents
+│   │   ├── fast_api_app.py                  # FastAPI / A2A backend server
+│   │   └── app_utils/                       # A2A and telemetry helpers
+│   ├── osrm_routing_mcp/                    # OSRM Navigation MCP Server
+│   │   └── server.py
+│   ├── snow_plows_available_mcp/            # Snow Plow Availability MCP Server
+│   │   └── server.py
+│   ├── tests/
+│   │   ├── unit/                            # Unit tests
+│   │   └── integration/                     # Agent & server integration tests
+│   ├── .env.example                         # Example environment variables
+│   └── pyproject.toml                       # Python dependencies
+└── rag-data-store/
+    └── dept-of-snow-policies-and-procedures/ # Grounded RAG document library (policy-01 to policy-40)
+```
+
+---
+
+## Prerequisites
+
+1. **Python**: Python `>=3.11,<3.14` managed via [uv](https://docs.astral.sh/uv/).
+2. **Google Cloud SDK**:
+   ```bash
+   gcloud auth application-default login
+   gcloud config set project <YOUR_PROJECT_ID>
+   ```
+3. **Required Google Cloud APIs**:
+   ```bash
+   gcloud services enable discoveryengine.googleapis.com \
+                          storage.googleapis.com \
+                          aiplatform.googleapis.com
+   ```
+
+---
+
+## Cloud Bucket & RAG Data Store Setup Instructions
+
+Follow these steps to upload the policies and procedures documents to Google Cloud Storage and index them in a Vertex AI Search (Discovery Engine) Data Store.
+
+### Step 1: Create a Cloud Storage Bucket and Upload Policy Documents
+
+1. Set your environment variables:
+   ```bash
+   export PROJECT_ID=$(gcloud config get-value project)
+   export BUCKET_NAME="dept-of-snow-policies-${PROJECT_ID}"
+   export REGION="us-central1"
+   export DATA_STORE_ID="dept-of-snow-policies"
+   ```
+
+2. Create the Cloud Storage bucket:
+   ```bash
+   gcloud storage buckets create "gs://${BUCKET_NAME}" --location="${REGION}" --uniform-bucket-level-access
+   ```
+
+3. Upload the 40 policy and procedure documents to the bucket:
+   ```bash
+   # From the challenge-6-dept-of-snow directory
+   gcloud storage cp rag-data-store/dept-of-snow-policies-and-procedures/*.txt "gs://${BUCKET_NAME}/dept-of-snow-policies-and-procedures/"
+   ```
+
+---
+
+### Step 2: Create Vertex AI Search (Discovery Engine) Data Store
+
+#### Option A: Via Google Cloud Console (Visual / Recommended)
+
+1. Open [Vertex AI Search & Conversation (Agent Builder)](https://console.cloud.google.com/gen-app-builder/data-stores) in the Google Cloud Console.
+2. Click **New Data Store**.
+3. Select **Cloud Storage** as the data source.
+4. Configure the source:
+   - Folder URI: `gs://<YOUR_BUCKET_NAME>/dept-of-snow-policies-and-procedures/*`
+   - Document type: **Unstructured documents** (`text/plain`).
+5. Specify Data Store details:
+   - Data Store name / ID: `dept-of-snow-policies`
+   - Industry vertical: **Generic**
+6. Click **Create**.
+7. In the Data Store's **Data** tab, verify that all 40 documents import and index successfully.
+
+#### Option B: Via REST / gcloud API
+
+1. Create the unstructured generic data store:
+   ```bash
+   TOKEN=$(gcloud auth application-default print-access-token)
+
+   curl -X POST \
+     -H "Authorization: Bearer ${TOKEN}" \
+     -H "Content-Type: application/json" \
+     "https://discoveryengine.googleapis.com/v1/projects/${PROJECT_ID}/locations/global/collections/default_collection/dataStores?dataStoreId=${DATA_STORE_ID}" \
+     -d '{
+       "displayName": "Department of Snow Policies and Procedures",
+       "industryVertical": "GENERIC",
+       "contentConfig": "CONTENT_REQUIRED",
+       "solutionTypes": ["SOLUTION_TYPE_SEARCH"]
+     }'
+   ```
+
+2. Import the policy files from Cloud Storage into branch 0:
+   ```bash
+   curl -X POST \
+     -H "Authorization: Bearer ${TOKEN}" \
+     -H "Content-Type: application/json" \
+     "https://discoveryengine.googleapis.com/v1/projects/${PROJECT_ID}/locations/global/collections/default_collection/dataStores/${DATA_STORE_ID}/branches/0/documents:import" \
+     -d '{
+       "gcsSource": {
+         "inputUris": ["gs/'"${BUCKET_NAME}"'/dept-of-snow-policies-and-procedures/*.txt"],
+         "dataSchema": "content"
+       },
+       "reconciliationMode": "FULL"
+     }'
+   ```
+
+---
+
+### Step 3: Configure Environment Variables
+
+In `challenge-6-dept-of-snow/dept-of-snow/.env`:
+```bash
+GOOGLE_GENAI_USE_VERTEXAI=true
+GOOGLE_CLOUD_PROJECT="<YOUR_PROJECT_ID>"
+GOOGLE_CLOUD_LOCATION="global"
+AGENT_MODEL="gemini-2.5-flash"
+POLICIES_DATASTORE_FULL_NAME="projects/<YOUR_PROJECT_ID>/locations/global/collections/default_collection/dataStores/dept-of-snow-policies"
+```
+
+---
+
+## General Setup & Running the Agent
+
+### 1. Install Dependencies
+```bash
+cd challenge-6-dept-of-snow/dept-of-snow
+agents-cli install
+# or using uv:
+uv sync
+```
+
+### 2. Run Test Suite
+```bash
+uv run pytest tests/unit tests/integration
+```
+
+### 3. Launch Interactive Playground
+```bash
+agents-cli playground
+```
+
+### 4. Sample Queries to Test
+
+| Query Type | Example Prompt | Routed Sub-Agent |
+| :--- | :--- | :--- |
+| **Equipment Availability** | *"Are snow plows available in Anchorage and Fairbanks?"* | `snow_plow_specialist` |
+| **Route & Distance** | *"What is the driving distance and route from latitude 61.2181, longitude -149.9003 to 64.8378, -147.7164?"* | `osrm_routing_specialist` |
+| **Multi-Agent Coordination** | *"Check if Anchorage and Fairbanks have snow plows, and calculate the driving route between them."* | Root coordinates `snow_plow_specialist` → `osrm_routing_specialist` |
+| **Policy Inquiries** | *"What is the priority system for snow plowing across municipal roads?"* | `dept_of_snow_policies_subagent` |
+| **Parking & Towing Rules** | *"What are the parking restrictions and towing rules during a declared snow emergency?"* | `dept_of_snow_policies_subagent` |
+| **Driver Shift Limits** | *"What are the maximum work hours and mandatory rest periods for snow plow drivers?"* | `dept_of_snow_policies_subagent` |

@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 from google.adk.agents import Agent
 from google.adk.apps import App
 from google.adk.models import Gemini
+from google.adk.tools import VertexAiSearchTool
 from google.adk.tools.agent_tool import AgentTool
 from google.adk.tools.mcp_tool import McpToolset
 from google.adk.tools.mcp_tool.mcp_session_manager import StdioConnectionParams
@@ -108,15 +109,37 @@ Note: For checking if a city has snow plows available or getting city coordinate
     ],
 )
 
-# 3. Root Agent: Coordinates and routes user queries
+# 3. Sub-Agent: Policies and Procedures Specialist (Vertex AI Search)
+POLICIES_DATASTORE_FULL_NAME = os.getenv(
+    "POLICIES_DATASTORE_FULL_NAME",
+    os.getenv(
+        "DISCOVERY_ENGINE_DATASTORE_FULL_NAME",
+        f"projects/{project_id}/locations/global/collections/default_collection/dataStores/dept-of-snow-policies-and-procedures",
+    ),
+)
+
+policies_specialist = Agent(
+    name="dept_of_snow_policies_subagent",
+    model=Gemini(model=MODEL, retry_options=RETRY_OPTIONS),
+    description="Answers questions about Department of Snow policies, procedures, priority levels, parking bans, sidewalk clearing, shift limits, property damage claims, and regulations using the private datastore.",
+    instruction="""
+You are the Department of Snow Policies and Procedures specialist.
+Answer questions about municipal winter operations, snow plow route priorities, storm activation levels, chemical treatment protocols, parking bans, sidewalk clearing requirements, shift limits, property damage claims, and environmental regulations using your grounded documentation.
+If the grounded documents do not contain the answer, state that you could not find it in the policies and procedures documentation.
+""",
+    tools=[VertexAiSearchTool(data_store_id=POLICIES_DATASTORE_FULL_NAME)],
+)
+
+# 4. Root Agent: Coordinates and routes user queries
 root_agent = Agent(
     name="dept_of_snow",
     model=Gemini(model=MODEL, retry_options=RETRY_OPTIONS),
     instruction="""
-You are an intelligent snow plow operations and winter routing assistant for the Department of Snow.
-You coordinate between two specialist sub-agents:
+You are an intelligent snow plow operations, winter routing, and policy assistant for the Department of Snow.
+You coordinate between three specialist sub-agents:
 1. `snow_plow_specialist`: Answers questions about whether cities have snow plows available, lists all cities with snow plows, and provides city coordinates.
 2. `osrm_routing_specialist`: Calculates driving routes, distances, travel durations, and turn-by-turn directions between geographical coordinates.
+3. `dept_of_snow_policies_subagent`: Answers questions about Department of Snow policies, procedures, snow plow priority levels, parking bans, shift limits, sidewalk regulations, chemical de-icing guidelines, property damage claims, and operational standards.
 
 Routing Guidelines:
 - If the user asks whether a city has snow plows available (e.g., "Are snow plows available in Anchorage?" or "Do you have plows in Juneau?"):
@@ -129,10 +152,13 @@ Routing Guidelines:
   - First, use `snow_plow_specialist` to verify if snow plows are available and retrieve their coordinates.
   - Second, pass the coordinates to `osrm_routing_specialist` to calculate the driving route, distance, and duration.
   - Synthesize a clear, helpful, and friendly response.
+- If the user asks about policies, procedures, rules, regulations, priority levels, storm activation levels, sidewalk clearing rules, winter parking restrictions, driver shift limits, de-icing chemicals, or damage claims:
+  - Delegate to `dept_of_snow_policies_subagent`.
 """,
     tools=[
         AgentTool(agent=snow_plow_specialist),
         AgentTool(agent=osrm_routing_specialist),
+        AgentTool(agent=policies_specialist),
     ],
 )
 
