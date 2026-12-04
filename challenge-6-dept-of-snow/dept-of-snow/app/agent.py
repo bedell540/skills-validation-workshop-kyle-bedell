@@ -20,7 +20,7 @@ load_dotenv(PROJECT_ROOT / ".env", override=True)
 if _env_prompt_style:
     os.environ["PROMPT_STYLE"] = _env_prompt_style
 
-project_id = os.getenv("GOOGLE_CLOUD_PROJECT", "qwiklabs-gcp-03-7011e763f448")
+project_id = os.getenv("GOOGLE_CLOUD_PROJECT", "qwiklabs-gcp-00-8f841f266aab")
 os.environ["GOOGLE_CLOUD_PROJECT"] = project_id
 os.environ["GOOGLE_CLOUD_LOCATION"] = os.getenv("GOOGLE_CLOUD_LOCATION", "global")
 os.environ["GOOGLE_GENAI_USE_VERTEXAI"] = "True"
@@ -123,7 +123,7 @@ POLICIES_DATASTORE_FULL_NAME = os.getenv(
     "POLICIES_DATASTORE_FULL_NAME",
     os.getenv(
         "DISCOVERY_ENGINE_DATASTORE_FULL_NAME",
-        f"projects/{project_id}/locations/global/collections/default_collection/dataStores/dept-of-snow-policies_1796404481491",
+        f"projects/{project_id}/locations/global/collections/default_collection/dataStores/dept-of-snow-policies",
     ),
 )
 

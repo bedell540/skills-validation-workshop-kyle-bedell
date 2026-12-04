@@ -165,12 +165,12 @@ Edit `.env` (or copy from `.env.example`):
 
 ```bash
 GOOGLE_GENAI_USE_VERTEXAI=true
-GOOGLE_CLOUD_PROJECT="qwiklabs-gcp-03-7011e763f448"
+GOOGLE_CLOUD_PROJECT="qwiklabs-gcp-00-8f841f266aab"
 GOOGLE_CLOUD_LOCATION="global"
 AGENT_MODEL="gemini-2.5-flash"
 PROMPT_STYLE="simple" # Options: "simple" (baseline) or "detailed" (improved grounding)
-POLICIES_DATASTORE_FULL_NAME="projects/qwiklabs-gcp-03-7011e763f448/locations/global/collections/default_collection/dataStores/dept-of-snow-policies_1796404481491"
-DISCOVERY_ENGINE_DATASTORE_FULL_NAME="projects/qwiklabs-gcp-03-7011e763f448/locations/global/collections/default_collection/dataStores/dept-of-snow-policies"
+POLICIES_DATASTORE_FULL_NAME="projects/qwiklabs-gcp-00-8f841f266aab/locations/global/collections/default_collection/dataStores/dept-of-snow-policies_1796404481491"
+DISCOVERY_ENGINE_DATASTORE_FULL_NAME="projects/qwiklabs-gcp-00-8f841f266aab/locations/global/collections/default_collection/dataStores/dept-of-snow-policies"
 ```
 
 ---
