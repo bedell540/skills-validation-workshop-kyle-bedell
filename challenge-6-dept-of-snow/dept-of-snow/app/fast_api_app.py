@@ -65,6 +65,7 @@ app: FastAPI = get_fast_api_app(
     session_service_uri=services.SESSION_SERVICE_URI,
     otel_to_cloud=otel_to_cloud,
     lifespan=lifespan,
+    gemini_enterprise_app_name="app",
 )
 app.title = "dept-of-snow"
 app.description = "API for interacting with the Agent dept-of-snow"

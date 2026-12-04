@@ -316,6 +316,7 @@ agents-cli deploy --region us-central1 --no-confirm-project
 2. Register the deployed agent:
    ```bash
    agents-cli publish gemini-enterprise \
+     --registration-type adk \
      --gemini-enterprise-app-id "projects/<PROJECT_NUMBER>/locations/global/collections/default_collection/engines/<APP_ID>" \
      --display-name "Department of Snow Operations Agent" \
      --description "Municipal winter storm operations assistant with snow plow fleet tracking, OSRM driving navigation, grounded policy RAG search, and live weather conditions."
