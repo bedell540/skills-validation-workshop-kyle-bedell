@@ -30,15 +30,16 @@ PROMPT_STYLE = os.getenv("PROMPT_STYLE", "simple").strip().lower()
 
 # Configure exponential backoff and retry options for 429 and transient 5xx errors
 RETRY_OPTIONS = types.HttpRetryOptions(
-    attempts=5,
-    initial_delay=2.0,
-    max_delay=60.0,
+    attempts=10,
+    initial_delay=3.0,
+    max_delay=120.0,
     exp_base=2.0,
     jitter=0.5,
     http_status_codes=[429, 500, 502, 503, 504],
 )
 
 CLIENT_KWARGS = {
+    "location": "global",
     "http_options": types.HttpOptions(retry_options=RETRY_OPTIONS)
 }
 

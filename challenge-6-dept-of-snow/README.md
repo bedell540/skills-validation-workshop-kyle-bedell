@@ -358,13 +358,14 @@ agents-cli deploy --region us-central1 --no-confirm-project
    The App ID format is:
    `projects/<PROJECT_NUMBER>/locations/global/collections/default_collection/engines/<APP_ID>`
 
-2. Register the deployed agent:
+2. Register the deployed agent (ensure `--registration-type adk` and an explicit `--tool-description` are provided so Gemini Enterprise routes prompts correctly):
    ```bash
    agents-cli publish gemini-enterprise \
      --registration-type adk \
      --gemini-enterprise-app-id "projects/97320160477/locations/global/collections/default_collection/engines/gemini-enterprise-17963982_1796398242436" \
      --display-name "Department of Snow Operations Agent" \
-     --description "Municipal winter storm operations assistant with snow plow fleet tracking, OSRM driving navigation, grounded policy RAG search, and live weather conditions."
+     --description "Municipal winter storm operations assistant that answers questions about snow plow fleet availability, OSRM driving routes and distances between cities, municipal snow removal policies, priority road classifications, parking bans, sidewalk clearing, shift limits, property damage claims, and live weather conditions." \
+     --tool-description "Handles queries about municipal winter operations, snow plow availability in cities (Anchorage, Fairbanks), driving navigation and route distances between coordinates, snow removal policies, priority road tiers, parking restrictions, and current weather advisories."
    ```
 
 Because this is an Agent Runtime deployment, `agents-cli` auto-detects the deployment metadata from `deployment_metadata.json` and completes ADK registration automatically.
