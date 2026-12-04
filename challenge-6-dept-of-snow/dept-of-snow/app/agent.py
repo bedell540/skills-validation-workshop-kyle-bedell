@@ -1,75 +1,139 @@
-# ruff: noqa
-# Copyright 2026 Google LLC
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-#     https://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+import os
+import shlex
+import sys
+from pathlib import Path
 
-import datetime
-from zoneinfo import ZoneInfo
-
+from dotenv import load_dotenv
 from google.adk.agents import Agent
 from google.adk.apps import App
 from google.adk.models import Gemini
+from google.adk.tools.agent_tool import AgentTool
+from google.adk.tools.mcp_tool import McpToolset
+from google.adk.tools.mcp_tool.mcp_session_manager import StdioConnectionParams
 from google.genai import types
+from mcp import StdioServerParameters
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+load_dotenv(PROJECT_ROOT / ".env", override=True)
 
-MODEL = "gemini-3.8-flash"
+project_id = os.getenv("GOOGLE_CLOUD_PROJECT", "qwiklabs-gcp-03-7011e763f448")
+os.environ["GOOGLE_CLOUD_PROJECT"] = project_id
+os.environ["GOOGLE_CLOUD_LOCATION"] = os.getenv("GOOGLE_CLOUD_LOCATION", "global")
+os.environ["GOOGLE_GENAI_USE_VERTEXAI"] = "True"
 
+MODEL = os.getenv("AGENT_MODEL", "gemini-2.5-flash")
 
-def get_weather(query: str) -> str:
-    """Simulates a web search. Use it get information on weather.
+# Configure exponential backoff and retry options for 429 and transient 5xx errors
+RETRY_OPTIONS = types.HttpRetryOptions(
+    attempts=5,
+    initial_delay=1.0,
+    max_delay=30.0,
+    exp_base=2.0,
+    jitter=0.5,
+    http_status_codes=[429, 500, 502, 503, 504],
+)
 
-    Args:
-        query: A string containing the location to get weather information for.
+# Custom Snow Plows Available MCP server (local Python process).
+SNOW_PLOWS_MCP_COMMAND = os.getenv("SNOW_PLOWS_MCP_COMMAND", sys.executable)
+SNOW_PLOWS_MCP_ARGS = shlex.split(
+    os.getenv(
+        "SNOW_PLOWS_MCP_ARGS",
+        str(PROJECT_ROOT / "snow_plows_available_mcp" / "server.py"),
+    )
+)
 
-    Returns:
-        A string with the simulated weather information for the queried location.
-    """
-    if "sf" in query.lower() or "san francisco" in query.lower():
-        return "It's 60 degrees and foggy."
-    return "It's 90 degrees and sunny."
+# Custom OSRM Routing MCP server (local Python process).
+OSRM_MCP_COMMAND = os.getenv("OSRM_MCP_COMMAND", sys.executable)
+OSRM_MCP_ARGS = shlex.split(
+    os.getenv(
+        "OSRM_MCP_ARGS",
+        str(PROJECT_ROOT / "osrm_routing_mcp" / "server.py"),
+    )
+)
 
+# 1. Sub-Agent: Snow Plow Availability Specialist (MCP server)
+snow_plow_specialist = Agent(
+    name="snow_plow_specialist",
+    model=Gemini(model=MODEL, retry_options=RETRY_OPTIONS),
+    instruction="""
+You are the Snow Plow Availability specialist.
+You use the `snow_plows_available_mcp` tools to:
+1. Check whether snow plows are available in a specific city using `check_if_city_has_snow_plows`.
+2. List all the cities that have snow plows available using `get_all_cities_with_snow_plows`.
+3. Provide the geographical coordinates (latitude and longitude) of cities with snow plows.
 
-def get_current_time(query: str) -> str:
-    """Simulates getting the current time for a city.
+Cities with snow plows available:
+- Anchorage, AK
+- Fairbanks, AK
 
-    Args:
-        city: The name of the city to get the current time for.
+Always consult your MCP tools for city snow plow availability and coordinates.
+Note: For calculating driving routes, travel distances, and directions between cities, leave that to the OSRM routing specialist.
+""",
+    tools=[
+        McpToolset(
+            connection_params=StdioConnectionParams(
+                server_params=StdioServerParameters(
+                    command=SNOW_PLOWS_MCP_COMMAND,
+                    args=SNOW_PLOWS_MCP_ARGS,
+                )
+            )
+        )
+    ],
+)
 
-    Returns:
-        A string with the current time information.
-    """
-    if "sf" in query.lower() or "san francisco" in query.lower():
-        tz_identifier = "America/Los_Angeles"
-    else:
-        return f"Sorry, I don't have timezone information for query: {query}."
+# 2. Sub-Agent: OSRM Routing Specialist (MCP server)
+osrm_routing_specialist = Agent(
+    name="osrm_routing_specialist",
+    model=Gemini(model=MODEL, retry_options=RETRY_OPTIONS),
+    instruction="""
+You are an OSRM Routing and Navigation specialist.
+You use the `osrm_routing_mcp` tools to:
+1. Calculate driving routes, directions, distances, and travel times between coordinate pairs using `calculate_route`.
+2. Compute multi-stop route itineraries using `calculate_multi_stop_route`.
+3. Calculate distance and duration matrices between multiple locations using `calculate_distance_matrix`.
+4. Snap coordinates to the nearest road with `get_nearest_road`.
 
-    tz = ZoneInfo(tz_identifier)
-    now = datetime.datetime.now(tz)
-    return f"The current time for query {query} is {now.strftime('%Y-%m-%d %H:%M:%S %Z%z')}"
+You work with decimal latitude and longitude coordinates.
+Note: For checking if a city has snow plows available or getting city coordinates, those are provided by the Snow Plow specialist.
+""",
+    tools=[
+        McpToolset(
+            connection_params=StdioConnectionParams(
+                server_params=StdioServerParameters(
+                    command=OSRM_MCP_COMMAND,
+                    args=OSRM_MCP_ARGS,
+                )
+            )
+        )
+    ],
+)
 
-
+# 3. Root Agent: Coordinates and routes user queries
 root_agent = Agent(
-    # Keep in sync with agents-cli-manifest.yaml: agents-cli derives this name
-    # from the project `name:` recorded there, and telemetry reports it as
-    # gen_ai.agent.name. Renaming the agent only here makes the two disagree,
-    # and anything selecting traces by name stops finding this agent's.
     name="dept_of_snow",
-    model=Gemini(
-        model=MODEL,
-        retry_options=types.HttpRetryOptions(attempts=3),
-    ),
-    instruction="You are a helpful AI assistant designed to provide accurate and useful information.",
-    tools=[get_weather, get_current_time],
+    model=Gemini(model=MODEL, retry_options=RETRY_OPTIONS),
+    instruction="""
+You are an intelligent snow plow operations and winter routing assistant for the Department of Snow.
+You coordinate between two specialist sub-agents:
+1. `snow_plow_specialist`: Answers questions about whether cities have snow plows available, lists all cities with snow plows, and provides city coordinates.
+2. `osrm_routing_specialist`: Calculates driving routes, distances, travel durations, and turn-by-turn directions between geographical coordinates.
+
+Routing Guidelines:
+- If the user asks whether a city has snow plows available (e.g., "Are snow plows available in Anchorage?" or "Do you have plows in Juneau?"):
+  - Delegate to `snow_plow_specialist`.
+- If the user asks for a list of cities with snow plows available:
+  - Delegate to `snow_plow_specialist`.
+- If the user asks for routes/distances between coordinates:
+  - Delegate to `osrm_routing_specialist`.
+- If the user asks about traveling or routing between cities with snow plows (e.g. "What is the driving distance from Anchorage to Fairbanks, and are snow plows available in both?"):
+  - First, use `snow_plow_specialist` to verify if snow plows are available and retrieve their coordinates.
+  - Second, pass the coordinates to `osrm_routing_specialist` to calculate the driving route, distance, and duration.
+  - Synthesize a clear, helpful, and friendly response.
+""",
+    tools=[
+        AgentTool(agent=snow_plow_specialist),
+        AgentTool(agent=osrm_routing_specialist),
+    ],
 )
 
 app = App(
