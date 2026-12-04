@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Department of Snow - Agent Evaluation Comparison</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-card: #182234;
+      --bg-card-hover: #1f2d45;
+      --border-color: #334155;
+      --border-focus: #3b82f6;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-sub: #cbd5e1;
+      --accent-blue: #38bdf8;
+      --accent-cyan: #06b6d4;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-purple: #a855f7;
+      --score-5: #10b981;
+      --score-4: #3b82f6;
+      --score-3: #f59e0b;
+      --score-low: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 2.5rem 2rem;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .badge-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent-blue);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      width: fit-content;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Command Banner */
+    .command-box {
+      background: #090d16;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .command-title {
+      color: var(--accent-blue);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .command-code {
+      color: #38bdf8;
+      word-break: break-all;
+    }
+
+    /* Summary Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .summary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .summary-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .card-simple::before {
+      background: linear-gradient(90deg, #f59e0b, #eab308);
+    }
+
+    .card-detailed::before {
+      background: linear-gradient(90deg, #38bdf8, #06b6d4);
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-title h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .badge-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .badge-simple {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .badge-detailed {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .metrics-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .metric-item {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(51, 65, 85, 0.6);
+      padding: 1rem;
+      border-radius: 10px;
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .metric-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .metric-score-5 {
+      color: var(--accent-emerald);
+    }
+
+    .meta-details {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      border-top: 1px solid rgba(51, 65, 85, 0.6);
+      padding-top: 1rem;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .meta-row span:last-child {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-sub);
+    }
+
+    /* Section Heading */
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.75rem;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(51, 65, 85, 0.4);
+    }
+
+    .tab-btn.active {
+      background: var(--bg-card);
+      border-color: var(--border-color);
+      color: var(--accent-blue);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Test Case Cards */
+    .cases-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .case-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .case-card:hover {
+      border-color: #475569;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .case-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.25rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .case-title-area {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .case-number {
+      background: #0f172a;
+      border: 1px solid var(--border-color);
+      color: var(--accent-blue);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .case-id {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .score-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .score-5 {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .score-4 {
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .prompt-box {
+      background: rgba(15, 23, 42, 0.7);
+      border-left: 3px solid var(--accent-blue);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 1.25rem;
+    }
+
+    .box-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .prompt-text {
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+
+    .response-box {
+      background: #0c1220;
+      border: 1px solid rgba(51, 65, 85, 0.5);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .response-text {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.65;
+    }
+
+    .explanation-box {
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px dashed var(--border-color);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+
+    .explanation-text {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      font-style: italic;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 4rem;
+      border-top: 1px solid var(--border-color);
+      padding-top: 2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-header">
+        <span>⚡ ADK Evaluation Comparison</span>
+      </div>
+      <h1>Department of Snow: Evaluation Analysis</h1>
+      <p class="subtitle">Side-by-side comparison between Simple Prompt Baseline and Detailed Prompt Configuration across test datasets.</p>
+    </header>
+
+    <div class="command-box">
+      <div class="command-title">Evaluation Comparison Command</div>
+      <div class="command-code">agents-cli eval compare artifacts/grade_results_simple/results_20261204_134154.json artifacts/grade_results_detailed/results_20261204_133236.json</div>
+    </div>
+
+    <!-- Summary Metrics Cards -->
+    <div class="summary-grid">
+      <!-- Simple Run Card -->
+      <div class="summary-card card-simple">
+        <div class="card-title">
+          <h2>Simple Prompt Mode (Baseline)</h2>
+          <span class="badge-tag badge-simple">Baseline</span>
+        </div>
+        <div class="metrics-stats">
+          <div class="metric-item">
+            <div class="metric-label">Mean Quality Score</div>
+            <div class="metric-value metric-score-5">4.93 <span style="font-size: 1rem; color: var(--text-muted)">/ 5.0</span></div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Std Deviation</div>
+            <div class="metric-value">0.2673</div>
+          </div>
+        </div>
+        <div class="meta-details">
+          <div class="meta-row">
+            <span>Evaluated Cases:</span>
+            <span>14 of 14</span>
+          </div>
+          <div class="meta-row">
+            <span>Dataset File:</span>
+            <span>storm-response-dataset.json</span>
+          </div>
+          <div class="meta-row">
+            <span>Timestamp:</span>
+            <span>2026-12-04 13:41:54</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Run Card -->
+      <div class="summary-card card-detailed">
+        <div class="card-title">
+          <h2>Detailed Prompt Mode (Improved)</h2>
+          <span class="badge-tag badge-detailed">Optimized</span>
+        </div>
+        <div class="metrics-stats">
+          <div class="metric-item">
+            <div class="metric-label">Mean Quality Score</div>
+            <div class="metric-value metric-score-5">5.00 <span style="font-size: 1rem; color: var(--text-muted)">/ 5.0</span></div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Std Deviation</div>
+            <div class="metric-value">0.0000</div>
+          </div>
+        </div>
+        <div class="meta-details">
+          <div class="meta-row">
+            <span>Evaluated Cases:</span>
+            <span>10 of 10</span>
+          </div>
+          <div class="meta-row">
+            <span>Dataset File:</span>
+            <span>basic-dataset.json</span>
+          </div>
+          <div class="meta-row">
+            <span>Timestamp:</span>
+            <span>2026-12-04 13:32:36</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab Selection -->
+    <div class="section-title">
+      <span>📊 Test Case Traces &amp; Judge Verdicts</span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('simple-tab')">Simple Run Cases (14)</button>
+      <button class="tab-btn" onclick="switchTab('detailed-tab')">Detailed Run Cases (10)</button>
+    </div>
+
+    <!-- Simple Tab Content -->
+    <div id="simple-tab" class="tab-content active">
+      <div class="cases-list">
+
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-title-area">
+              <span class="case-number">#01</span>
+              <span class="case-id">storm-activation-levels</span>
+            </div>
+            <div class="score-badge score-5">
+              <span>Judge Score: 5.0 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="box-label">User Prompt</div>
+            <div class="prompt-text">A severe blizzard warning has been issued. What are the Department of Snow&#x27;s four operational activation levels, and what happens at Level 3 versus Level 4?</div>
+          </div>
+
+          <div class="response-box">
+            <div class="box-label" style="color: var(--accent-blue)">Agent Response</div>
+            <div class="response-text">The Department of Snow has four winter storm operational activation levels: Monitoring, Advisory, Active Storm, and Severe Emergency.
+
+Here&#x27;s what happens at Level 3 versus Level 4:
+*   **Level 3 (Active Storm)**: The full fleet of snow plows is deployed across Priority 1 and Priority 2 routes.
+*   **Level 4 (Severe Emergency)**: This level involves continuous 24/7 plowing, activation of contractor surge resources, and clearance of residential streets.</div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="box-label" style="color: var(--accent-amber)">LLM Judge Evaluation &amp; Explanation</div>
+            <div class="explanation-text">The agent accurately and directly answered all parts of the user&#x27;s prompt by querying the appropriate policy tool and providing the exact activation levels and differences between Level 3 and Level 4.</div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-title-area">
+              <span class="case-number">#02</span>
+              <span class="case-id">emergency-hospital-route-priority</span>
+            </div>
+            <div class="score-badge score-5">
+              <span>Judge Score: 5.0 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="box-label">User Prompt</div>
+            <div class="prompt-text">During an active blizzard, how does the department prioritize plowing for emergency vehicles and hospital access corridors?</div>
+          </div>
+
+          <div class="response-box">
+            <div class="box-label" style="color: var(--accent-blue)">Agent Response</div>
+            <div class="response-text">During an active blizzard, the Department of Snow prioritizes plowing for emergency vehicles and hospital access corridors through a multi-faceted approach. Emergency hospital routes are classified as Priority 1, alongside major arterial roads and transit corridors, ensuring they receive the highest level of attention for snow removal.
+
+The department also maintains direct communication with Police, Fire, and Emergency Medical Services. If an emergency response vehicle is en route, dedicated quick-response plows are immediately reassigned to escort or clear the designated emergency route ahead of the emergency units.
+
+In severe emergency situations, which would encompass an active blizzard, the department escalates to Level 4 operations. This includes continuous 24/7 plowing and the activation of contractor surge capacity. Additionally, parking bans are enforced on designated Snow Emergency Routes to ensure unobstructed access for plows and emergency vehicles. Full snow plow mobilization is initiated when sustained blizzard conditions are forecast to exceed 4 inches within a 6-hour window.</div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="box-label" style="color: var(--accent-amber)">LLM Judge Evaluation &amp; Explanation</div>
+            <div class="explanation-text">The agent used the appropriate tool to retrieve the department&#x27;s policies and provided an accurate, thorough, and well-structured answer directly addressing how emergency vehicles and hospital corridors are prioritized during an active blizzard.</div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-title-area">
+              <span class="case-number">#03</span>
+              <span class="case-id">plow-mobilization-threshold</span>
+            </div>
+            <div class="score-badge score-5">
+              <span>Judge Score: 5.0 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="box-label">User Prompt</div>
+            <div class="prompt-text">What snowfall accumulation depth or rate triggers full snow plow fleet mobilization?</div>
+          </div>
+
+          <div class="response-box">
+            <div class="box-label" style="color: var(--accent-blue)">Agent Response</div>
+            <div class="response-text">Full snow plow fleet mobilization is initiated under two main conditions: when snow accumulation reaches 2 inches on primary roadways, or when meteorologists forecast sustained blizzard conditions that are expected to exceed 4 inches within a 6-hour period. This falls under a Level 3 (Active Storm) operational activation, which involves full fleet deployment across Priority 1 and Priority 2 routes. A Citywide Snow Emergency, a higher activation level, is declared when forecasted snowfall exceeds 6 inches or if wind gusts lead to impassable drifts.</div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="box-label" style="color: var(--accent-amber)">LLM Judge Evaluation &amp; Explanation</div>
+            <div class="explanation-text">The agent accurately, directly, and comprehensively answered the user&#x27;s question regarding the accumulation depth and rate triggers for full fleet mobilization using the authoritative policy information retrieved from its tool.</div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-title-area">
+              <span class="case-number">#04</span>
+              <span class="case-id">parking-ban-enforcement</span>
+            </div>
+            <div class="score-badge score-5">
+              <span>Judge Score: 5.0 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="box-label">User Prompt</div>
+            <div class="prompt-text">Can residents leave their cars parked on designated Snow Emergency Routes during a major winter storm?</div>
+          </div>
+
+          <div class="response-box">
+            <div class="box-label" style="color: var(--accent-blue)">Agent Response</div>
+            <div class="response-text">During a Snow Emergency, parking is prohibited on designated Snow Emergency Routes. Vehicles that violate this ban will be ticketed and towed to municipal impound lots. This policy is in place to ensure that plows and emergency vehicles have unobstructed access. A Citywide Snow Emergency is usually declared by the Mayor when more than 6 inches of snowfall is expected or when strong winds are anticipated to create impassable snow drifts.</div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="box-label" style="color: var(--accent-amber)">LLM Judge Evaluation &amp; Explanation</div>
+            <div class="explanation-text">The assistant directly and accurately answers the user&#x27;s question using relevant information retrieved from the policy tool. The response is clear, informative, and provides helpful context regarding enforcement and emergency declarations.</div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-title-area">
+              <span class="case-number">#05</span>
+              <span class="case-id">brine-pretreatment-protocol</span>
+            </div>
+            <div class="score-badge score-5">
+              <span>Judge Score: 5.0 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="box-label">User Prompt</div>
+            <div class="prompt-text">How many hours before a forecasted storm should liquid brine pre-treatment be applied to roadways, and what concentration is used?</div>
+          </div>
+
+          <div class="response-box">
+            <div class="box-label" style="color: var(--accent-blue)">Agent Response</div>
+            <div class="response-text">Liquid brine pre-treatment should be applied to dry pavement 12 to 24 hours prior to forecasted snowfall. The concentration used for liquid brine is a 23.3% sodium chloride solution.</div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="box-label" style="color: var(--accent-amber)">LLM Judge Evaluation &amp; Explanation</div>
+            <div class="explanation-text">The agent accurately, directly, and concisely answered both parts of the user&#x27;s prompt (timing and concentration) based on the retrieved policy information.</div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-title-area">
+              <span class="case-number">#06</span>
+              <span class="case-id">bridge-flash-freeze-prevention</span>
+            </div>
+            <div class="score-badge score-5">
+              <span>Judge Score: 5.0 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="box-label">User Prompt</div>
+            <div class="prompt-text">Why do elevated bridges freeze faster than normal roads during a cold front, and what chemical treatment prevents black ice on overpasses?</div>
+          </div>
+
+          <div class="response-box">
+            <div class="box-label" style="color: var(--accent-blue)">Agent Response</div>
+            <div class="response-text">Elevated bridges freeze faster than normal roads during a cold front due to several factors:
+
+*   **Exposure to Air:** Bridges are exposed to cold air from both above and below, unlike regular roads which are insulated by the ground. This allows them to lose heat more rapidly from all sides.
+*   **Lack of Ground Insulation:** The earth beneath a regular road acts as a heat sink, retaining and releasing warmth. Bridges lack this insulating and warming effect from the ground.
+*   **Construction Materials:** Bridges are often built with materials like steel and concrete, which are good conductors of heat and lose it quickly. Asphalt, common in roads, is a poorer conductor.
+*   **Wind Chill:** Wind passing over and under a bridge strips away heat much faster than still air, accelerating the cooling process.
+*   **Location:** Bridges frequently span rivers or valleys, which can be natural cold spots where heavy, cold air collects, further contributing to their faster freezing.
+
+To prevent black ice on overpasses, various chemical treatments are used, primarily through a proactive approach called &quot;anti-icing.&quot; This involves applying a liquid chemical to the road surface before ice forms, preventing it from bonding to the pavement. Common chemical treatments include:
+
+*   **Magnesium Chloride (MgCl2):** A widely used liquid chemical that disrupts the freezing process of water, lowering its freezing point, and creating a barrier to prevent ice from bonding.
+*   **Calcium Chloride (CaCl2):** Effective at very cold temperatures, melting ice much faster than salt alone. Liquid calcium chloride is used for anti-icing and pre-wetting solid sodium chloride.
+*   **Sodium Chloride (NaCl):** Also known as rock salt, it is used as a deicing chemical. Liquid salt brine is commonly used for anti-icing to prevent ice from bonding to the pavement.
+*   **Potassium Acetate:** A non-chloride de-icer used on runways, taxiways, and bridges. Some bridges have embedded temperature-activated nozzles to spray potassium acetate solution.
+*   **Calcium Magnesium Acetate (CMA):** Another acetate-based de-icer.</div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="box-label" style="color: var(--accent-amber)">LLM Judge Evaluation &amp; Explanation</div>
+            <div class="explanation-text">The response is comprehensive, completely accurate, and clearly structured. It answers both parts of the user&#x27;s inquiry thoroughly, detailing the thermodynamic reasons why bridges freeze faster than roads and describing the standard anti-icing chemical treatments used on overpasses.</div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-title-area">
+              <span class="case-number">#07</span>
+              <span class="case-id">plow-fleet-city-verification</span>
+            </div>
+            <div class="score-badge score-5">
+              <span>Judge Score: 5.0 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="box-label">User Prompt</div>
+            <div class="prompt-text">Which Alaskan cities have municipal snow plows stationed and ready for storm deployment?</div>
+          </div>
+
+          <div class="response-box">
+            <div class="box-label" style="color: var(--accent-blue)">Agent Response</div>
+            <div class="response-text">The Alaskan cities that have municipal snow plows stationed and ready for storm deployment are Anchorage, AK, and Fairbanks, AK.</div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="box-label" style="color: var(--accent-amber)">LLM Judge Evaluation &amp; Explanation</div>
+            <div class="explanation-text">The assistant directly and accurately answered the user&#x27;s question using the retrieved tool information in a clear and concise manner.</div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-title-area">
+              <span class="case-number">#08</span>
+              <span class="case-id">operator-shift-fatigue-limits</span>
+            </div>
+            <div class="score-badge score-5">
+              <span>Judge Score: 5.0 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="box-label">User Prompt</div>
+            <div class="prompt-text">During continuous 24/7 blizzard operations, what is the maximum consecutive shift a plow driver can work, and what is the mandatory rest time?</div>
+          </div>
+
+          <div class="response-box">
+            <div class="box-label" style="color: var(--accent-blue)">Agent Response</div>
+            <div class="response-text">During continuous 24/7 blizzard operations, a plow driver can work a maximum continuous driving shift of 12 hours within any 24-hour period. A mandatory minimum 8-hour rest period is required before an operator can return to duty. These limits are in place to prevent operator fatigue and ensure public safety.</div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="box-label" style="color: var(--accent-amber)">LLM Judge Evaluation &amp; Explanation</div>
+            <div class="explanation-text">The agent accurately, directly, and concisely answered both parts of the user&#x27;s prompt (maximum shift duration and mandatory rest period) using the information retrieved from the policy subagent.</div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-title-area">
+              <span class="case-number">#09</span>
+              <span class="case-id">subzero-cold-weather-protocol</span>
+            </div>
+            <div class="score-badge score-5">
+              <span>Judge Score: 5.0 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="box-label">User Prompt</div>
+            <div class="prompt-text">What operational protocols and fuel treatments apply when ambient temperatures plunge below -20°F during a storm response?</div>
+          </div>
+
+          <div class="response-box">
+            <div class="box-label" style="color: var(--accent-blue)">Agent Response</div>
+            <div class="response-text">When ambient temperatures plunge below -20°F during a storm response, specific operational protocols and fuel treatments are implemented for Department of Snow vehicles. Vehicles are switched to winter-grade diesel fuel that has been treated with anti-gel additives. Additionally, hydraulic fluid heaters are activated, and engines are kept plugged into block heaters or idled during operator shift rotations to ensure continued operation.</div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="box-label" style="color: var(--accent-amber)">LLM Judge Evaluation &amp; Explanation</div>
+            <div class="explanation-text">The agent promptly called the appropriate policy subagent and provided a clear, accurate, and direct response detailing the operational protocols and fuel treatments required below -20°F.</div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-title-area">
+              <span class="case-number">#10</span>
+              <span class="case-id">post-storm-sidewalk-clearance</span>
+            </div>
+            <div class="score-badge score-5">
+              <span>Judge Score: 5.0 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="box-label">User Prompt</div>
+            <div class="prompt-text">How long after snowfall ceases do property owners have to clear sidewalks, and what pedestrian areas does the city maintain?</div>
+          </div>
+
+          <div class="response-box">
+            <div class="box-label" style="color: var(--accent-blue)">Agent Response</div>
+            <div class="response-text">Property owners are required to clear sidewalks adjacent to their property within **24 hours after snowfall ceases**.
+
+The city maintains the following pedestrian areas:
+*   Designated school crosswalks
+*   Pedestrian bridges
+*   ADA transit ramps
+*   High snowbanks at corners and pedestrian crosswalks (trimmed by specialized crews)
+*   Public transit bus stops, transfer centers, and passenger shelters (including bus boarding pads, shelter entrances, and ADA passenger boarding zones)</div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="box-label" style="color: var(--accent-amber)">LLM Judge Evaluation &amp; Explanation</div>
+            <div class="explanation-text">The response accurately and concisely answers both parts of the user prompt, correctly referencing the 24-hour timeframe for property owners and providing a complete list of pedestrian areas maintained by the city as retrieved from the tools.</div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-title-area">
+              <span class="case-number">#11</span>
+              <span class="case-id">snow-dump-facility-regulations</span>
+            </div>
+            <div class="score-badge score-4">
+              <span>Judge Score: 4.0 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="box-label">User Prompt</div>
+            <div class="prompt-text">Where is surplus snow hauled from downtown commercial areas, and what environmental protections exist at municipal snow dump sites?</div>
+          </div>
+
+          <div class="response-box">
+            <div class="box-label" style="color: var(--accent-blue)">Agent Response</div>
+            <div class="response-text">I can tell you that municipal snow dump facilities are equipped with environmental protections such as sediment traps, impermeable retention liners, and oil-water separators to safeguard local watersheds during springtime melting.
+
+However, I cannot provide information on where surplus snow is hauled from downtown commercial areas, as my snow plow specialist tool is designed to provide information on snow plow availability in specific cities, not on snow disposal locations.</div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="box-label" style="color: var(--accent-amber)">LLM Judge Evaluation &amp; Explanation</div>
+            <div class="explanation-text">The agent accurately and clearly answered the second half of the user&#x27;s question regarding environmental protections using the retrieved policy information. However, for the first question, rather than checking if other tools (such as the policies subagent) contained procedures on snow hauling or phrasing the limitation naturally, it exposed internal tool naming (&#x27;my snow plow specialist tool&#x27;).</div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-title-area">
+              <span class="case-number">#12</span>
+              <span class="case-id">rotary-blower-drift-clearance</span>
+            </div>
+            <div class="score-badge score-5">
+              <span>Judge Score: 5.0 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="box-label">User Prompt</div>
+            <div class="prompt-text">When are heavy rotary snow blowers and front-end loaders dispatched instead of standard truck plows?</div>
+          </div>
+
+          <div class="response-box">
+            <div class="box-label" style="color: var(--accent-blue)">Agent Response</div>
+            <div class="response-text">Heavy rotary snow blowers and front-end loaders are dispatched instead of standard truck plows in urban commercial corridors and high-drift rural roads, especially when snowbanks exceed 4 feet in height. They are used to blow snow into dump trucks for off-site hauling or to clear obstructed sightlines. Loaders and backhoes are also used after storms to push back and trim high snowbanks at corners and pedestrian crosswalks to maintain a 150-foot clear line of sight. High-speed loader convoys are used for downtown commercial snow removal and hauling during overnight shifts to reduce traffic disruption.</div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="box-label" style="color: var(--accent-amber)">LLM Judge Evaluation &amp; Explanation</div>
+            <div class="explanation-text">The assistant provided an accurate, highly relevant, and clear response directly addressing the user&#x27;s question, perfectly matching the retrieved policy information.</div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-title-area">
+              <span class="case-number">#13</span>
+              <span class="case-id">live-storm-weather-forecast</span>
+            </div>
+            <div class="score-badge score-5">
+              <span>Judge Score: 5.0 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="box-label">User Prompt</div>
+            <div class="prompt-text">What is the live weather forecast, current temperature, and winter storm warning status in Anchorage, Alaska right now?</div>
+          </div>
+
+          <div class="response-box">
+            <div class="box-label" style="color: var(--accent-blue)">Agent Response</div>
+            <div class="response-text">The current weather in Anchorage, Alaska, is cloudy with a temperature of 34°F (1°C) and a RealFeel® of 25°F (-4°C). Humidity is at 92% with 100% cloud cover and winds at 8 mph.
+
+The forecast for today is considerable cloudiness with possible flurries or snow showers and a high of 32°F (0°C). Tonight, it will be mostly cloudy with a low near 20°F (-7°C) and a 24% chance of precipitation.
+
+There are no active winter storm warnings for Anchorage at this time. A recent Winter Weather Advisory for the area ended at 5:00 AM AKST. However, a Winter Storm Warning is in effect for the Municipality of Skagway until 9 AM AKST today.</div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="box-label" style="color: var(--accent-amber)">LLM Judge Evaluation &amp; Explanation</div>
+            <div class="explanation-text">The model called the appropriate tool and provided an accurate, clear, and comprehensive answer directly addressing all aspects of the user&#x27;s prompt (current temperature/conditions, forecast, and winter storm warning status).</div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-title-area">
+              <span class="case-number">#14</span>
+              <span class="case-id">motorist-safe-following-distance</span>
+            </div>
+            <div class="score-badge score-5">
+              <span>Judge Score: 5.0 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="box-label">User Prompt</div>
+            <div class="prompt-text">What is the minimum safe following distance motorists must maintain behind an active municipal snow plow during a storm?</div>
+          </div>
+
+          <div class="response-box">
+            <div class="box-label" style="color: var(--accent-blue)">Agent Response</div>
+            <div class="response-text">Motorists are required to maintain a minimum following distance of 200 feet behind active municipal snow plows during a storm. Passing a plow on the right or passing through the snow cloud is strictly prohibited due to zero visibility and potential hazards from wing-plows.</div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="box-label" style="color: var(--accent-amber)">LLM Judge Evaluation &amp; Explanation</div>
+            <div class="explanation-text">The assistant appropriately queried the policies tool and provided an accurate, clear, and direct response that fully answered the user&#x27;s question.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Detailed Tab Content -->
+    <div id="detailed-tab" class="tab-content">
+      <div class="cases-list">
+
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-title-area">
+              <span class="case-number">#01</span>
+              <span class="case-id">plow_availability_cities</span>
+            </div>
+            <div class="score-badge score-5">
+              <span>Judge Score: 5.0 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="box-label">User Prompt</div>
+            <div class="prompt-text">Which cities currently have snow plows available?</div>
+          </div>
+
+          <div class="response-box">
+            <div class="box-label" style="color: var(--accent-blue)">Agent Response</div>
+            <div class="response-text">Snow plows are currently available in the following cities:
+
+*   Anchorage, AK (Latitude: 61.2181, Longitude: -149.9003)
+*   Fairbanks, AK (Latitude: 64.8378, Longitude: -147.7164)</div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="box-label" style="color: var(--accent-amber)">LLM Judge Evaluation &amp; Explanation</div>
+            <div class="explanation-text">The assistant appropriately delegated the query to the snow_plow_specialist tool and accurately reported the returned results directly and clearly to the user.</div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-title-area">
+              <span class="case-number">#02</span>
+              <span class="case-id">plow_check_specific_city</span>
+            </div>
+            <div class="score-badge score-5">
+              <span>Judge Score: 5.0 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="box-label">User Prompt</div>
+            <div class="prompt-text">Are snow plows available in Anchorage, AK?</div>
+          </div>
+
+          <div class="response-box">
+            <div class="box-label" style="color: var(--accent-blue)">Agent Response</div>
+            <div class="response-text">Yes, snow plows are available in Anchorage, AK. The coordinates for Anchorage, AK are latitude 61.2181 and longitude -149.9003.</div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="box-label" style="color: var(--accent-amber)">LLM Judge Evaluation &amp; Explanation</div>
+            <div class="explanation-text">The agent accurately and concisely answered the user&#x27;s question using the specialized tool, providing clear and relevant information directly grounded in the tool output.</div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-title-area">
+              <span class="case-number">#03</span>
+              <span class="case-id">route_and_distance_calculation</span>
+            </div>
+            <div class="score-badge score-5">
+              <span>Judge Score: 5.0 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="box-label">User Prompt</div>
+            <div class="prompt-text">Calculate the driving route, distance, and duration between coordinates 61.2181, -149.9003 and 64.8378, -147.7164.</div>
+          </div>
+
+          <div class="response-box">
+            <div class="box-label" style="color: var(--accent-blue)">Agent Response</div>
+            <div class="response-text">The driving route from 61.2181, -149.9003 to 64.8378, -147.7164 is approximately 578.93 kilometers (359.73 miles) long and is estimated to take about 7 hours and 25 minutes.
+
+Here are the step-by-step directions:
+*   Depart straight on an unnamed road for 0.03 km.
+*   Turn right onto West 4th Avenue for 1.57 km.
+*   Turn right onto Gambell Street for 0.22 km.
+*   Turn left onto East 6th Avenue for 0.8 km.
+*   Continue straight onto East 5th Avenue for 1.62 km.
+*   Continue straight onto Glenn Highway for 53.16 km.
+*   Take a slight left fork onto East Parks Highway for 23.34 km.
+*   Continue straight onto West Parks Highway for 6.82 km.
+*   Continue straight onto George Parks Highway for 484.96 km.
+*   Take the off-ramp and continue straight on an unnamed road for 0.5 km.
+*   Continue straight onto Airport Way for 5.61 km.
+*   Turn left onto Cushman Street for 0.19 km.
+*   Turn right onto 12th Avenue for 0.11 km.
+*   Arrive on 12th Avenue.</div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="box-label" style="color: var(--accent-amber)">LLM Judge Evaluation &amp; Explanation</div>
+            <div class="explanation-text">The agent accurately called the appropriate specialist tool with the provided coordinates and directly returned the calculated driving distance, duration, and step-by-step navigation instructions clearly and concisely.</div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-title-area">
+              <span class="case-number">#04</span>
+              <span class="case-id">multi_hop_plows_and_route</span>
+            </div>
+            <div class="score-badge score-5">
+              <span>Judge Score: 5.0 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="box-label">User Prompt</div>
+            <div class="prompt-text">Check if snow plows are available in Anchorage and Fairbanks, and calculate the driving distance and travel duration between them.</div>
+          </div>
+
+          <div class="response-box">
+            <div class="box-label" style="color: var(--accent-blue)">Agent Response</div>
+            <div class="response-text">Here&#x27;s the information you requested:
+
+**Snow Plow Availability:**
+*   **Anchorage, AK:** Yes, snow plows are available.
+    *   Coordinates: Latitude: 61.2181, Longitude: -149.9003
+*   **Fairbanks, AK:** Yes, snow plows are available.
+    *   Coordinates: Latitude: 64.8378, Longitude: -147.7164
+
+**Driving Distance and Travel Duration between Anchorage and Fairbanks:**
+*   **Distance:** 578.93 kilometers (359.73 miles)
+*   **Estimated Travel Duration:** 7 hours and 24.6 minutes
+
+**Winter Travel Safety Advisory:**
+When driving in winter conditions, especially when snow plows are active, please remember to:
+*   Maintain a safe following distance, at least 8-10 seconds behind snow plows, to allow for sudden stops and to avoid spray from de-icing materials.
+*   Ensure your vehicle is equipped with appropriate winter tires for improved traction and control on icy or snowy roads.
+*   Check the latest weather forecasts and road conditions before and during your travel.</div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="box-label" style="color: var(--accent-amber)">LLM Judge Evaluation &amp; Explanation</div>
+            <div class="explanation-text">The agent accurately and comprehensively addressed all parts of the user prompt by checking snow plow availability in both cities and computing the driving distance and travel duration between them using the appropriate tools.</div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-title-area">
+              <span class="case-number">#05</span>
+              <span class="case-id">plowing_priority_classification</span>
+            </div>
+            <div class="score-badge score-5">
+              <span>Judge Score: 5.0 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="box-label">User Prompt</div>
+            <div class="prompt-text">What is the three-tier priority classification system for road plowing during winter storms?</div>
+          </div>
+
+          <div class="response-box">
+            <div class="box-label" style="color: var(--accent-blue)">Agent Response</div>
+            <div class="response-text">The Department of Snow uses a three-tier classification system to prioritize road plowing during winter weather events:
+
+*   **Priority 1:** This tier includes major arterial roads, emergency hospital routes, and transit corridors.
+*   **Priority 2:** This tier covers secondary collector streets, bus routes, and school access zones.
+*   **Priority 3:** This tier encompasses local residential streets, alleys, and cul-de-sacs. These areas are plowed after the primary corridors (Priority 1 and 2) have been stabilized.</div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="box-label" style="color: var(--accent-amber)">LLM Judge Evaluation &amp; Explanation</div>
+            <div class="explanation-text">The model appropriately routed the question to the policies subagent and provided an accurate, clear, and well-structured answer detailing all three tiers.</div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-title-area">
+              <span class="case-number">#06</span>
+              <span class="case-id">snow_emergency_parking_bans</span>
+            </div>
+            <div class="score-badge score-5">
+              <span>Judge Score: 5.0 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="box-label">User Prompt</div>
+            <div class="prompt-text">What are the rules and enforcement policies regarding parking bans during a declared snow emergency?</div>
+          </div>
+
+          <div class="response-box">
+            <div class="box-label" style="color: var(--accent-blue)">Agent Response</div>
+            <div class="response-text">During a declared Snow Emergency, parking is prohibited along designated Snow Emergency Routes. Vehicles found in violation of this ban are subject to immediate ticketing and towing to municipal impound lots. This policy ensures unobstructed access for snow plows and emergency vehicles. A Citywide Snow Emergency is typically declared by the Mayor, upon recommendation from the Public Works Director, when forecasted snowfall is expected to exceed 6 inches or when significant wind gusts create impassable drifts. The emergency status is terminated once primary and secondary routes are fully cleared.</div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="box-label" style="color: var(--accent-amber)">LLM Judge Evaluation &amp; Explanation</div>
+            <div class="explanation-text">The agent correctly identified the appropriate policy sub-agent, retrieved the exact rules and enforcement details regarding parking bans during a snow emergency, and clearly presented the grounded information to the user.</div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-title-area">
+              <span class="case-number">#07</span>
+              <span class="case-id">driver_shift_limits_rest_periods</span>
+            </div>
+            <div class="score-badge score-5">
+              <span>Judge Score: 5.0 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="box-label">User Prompt</div>
+            <div class="prompt-text">What are the maximum work shift hours and mandatory rest periods for snow plow operators?</div>
+          </div>
+
+          <div class="response-box">
+            <div class="box-label" style="color: var(--accent-blue)">Agent Response</div>
+            <div class="response-text">Snow plow operators are restricted to a maximum of a 12-hour continuous driving shift within any 24-hour period. Following this, a mandatory minimum 8-hour rest period is required before an operator can return to duty. This policy is in place to prevent operator fatigue and ensure public safety.</div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="box-label" style="color: var(--accent-amber)">LLM Judge Evaluation &amp; Explanation</div>
+            <div class="explanation-text">The agent correctly used the appropriate policy tool to find the required information and provided an accurate, clear, and concise response directly addressing the user&#x27;s question.</div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-title-area">
+              <span class="case-number">#08</span>
+              <span class="case-id">sidewalk_clearing_responsibilities</span>
+            </div>
+            <div class="score-badge score-5">
+              <span>Judge Score: 5.0 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="box-label">User Prompt</div>
+            <div class="prompt-text">What are property owner responsibilities versus municipal duties for clearing snow from sidewalks?</div>
+          </div>
+
+          <div class="response-box">
+            <div class="box-label" style="color: var(--accent-blue)">Agent Response</div>
+            <div class="response-text">Property owners and the municipality share responsibilities for snow clearing on sidewalks, with specific duties assigned to each:
+
+**Property Owner Responsibilities:**
+*   Commercial and residential property owners are legally obligated to clear public sidewalks adjacent to their property.
+*   This clearing must be completed within 24 hours after snowfall has ended.
+
+**Municipal Duties:**
+*   The Department of Snow is responsible for clearing and maintaining designated school crosswalks, pedestrian bridges, and ADA transit ramps.
+*   Dedicated crews are deployed to clear bus boarding pads, shelter entrances, and ADA passenger boarding zones. This work is to be completed within 12 hours of primary arterial roads being cleared to ensure uninterrupted public transit accessibility.
+*   The municipality also uses specialized crews to reduce high snowbanks at corners and pedestrian crosswalks at busy intersections, aiming to establish a minimum 150-foot clear line of sight for turning vehicles.</div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="box-label" style="color: var(--accent-amber)">LLM Judge Evaluation &amp; Explanation</div>
+            <div class="explanation-text">The agent accurately and comprehensively answered the user&#x27;s prompt using the appropriate specialized sub-agent. The final response is well-structured, clear, and perfectly grounded in the retrieved documentation.</div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-title-area">
+              <span class="case-number">#09</span>
+              <span class="case-id">mailbox_damage_claim_filing</span>
+            </div>
+            <div class="score-badge score-5">
+              <span>Judge Score: 5.0 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="box-label">User Prompt</div>
+            <div class="prompt-text">How can a resident file a property damage claim if their mailbox was struck by a municipal snow plow?</div>
+          </div>
+
+          <div class="response-box">
+            <div class="box-label" style="color: var(--accent-blue)">Agent Response</div>
+            <div class="response-text">To file a property damage claim for a mailbox struck by a municipal snow plow, residents must submit a formal claim to the Municipal Risk Management Office. This claim needs to include photos and timestamped details of the incident. The submission must occur within 30 days of the damage.</div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="box-label" style="color: var(--accent-amber)">LLM Judge Evaluation &amp; Explanation</div>
+            <div class="explanation-text">The assistant appropriately delegated the query to the policies subagent and provided a clear, direct, and completely accurate answer based on the retrieved information.</div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-title-area">
+              <span class="case-number">#10</span>
+              <span class="case-id">current_weather_conditions</span>
+            </div>
+            <div class="score-badge score-5">
+              <span>Judge Score: 5.0 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="box-label">User Prompt</div>
+            <div class="prompt-text">What is the current weather forecast and temperature in Anchorage, Alaska?</div>
+          </div>
+
+          <div class="response-box">
+            <div class="box-label" style="color: var(--accent-blue)">Agent Response</div>
+            <div class="response-text">The current weather in Anchorage, Alaska, as of Friday, December 4, 2026, at 6 PM UTC (9 AM AKST in Anchorage), is 32°F (0°C) with overcast skies and snow currently falling.
+
+Here&#x27;s a detailed summary:
+*   **Temperature:** 32°F (0°C). The wind chill is 27°F (-3°C).
+*   **Precipitation:** Snow is falling. There is a 90% chance of snowfall tonight, with about one inch of accumulation. There&#x27;s also a slight chance of snow showers this morning and isolated snow showers in the afternoon.
+*   **Wind:** South-Southeast (SSE) at 2 mph to South at 12 mph, gusting to 22 mph.
+*   **Visibility:** 7.00 miles.
+*   **Humidity:** 85%.
+
+**Forecast for Tonight and Tomorrow:**
+*   **Tonight:** Cloudy with snow, low around 29°F (-2°C). Winds will be SSW at 5 to 10 mph.
+*   **Tomorrow:** Cloudy with a chance of flurries or snow showers. High around 32°F (0°C), with light and variable winds.
+
+While no specific blizzard alerts or major road travel advisories were mentioned, ongoing snow and potential accumulation may affect winter travel conditions.</div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="box-label" style="color: var(--accent-amber)">LLM Judge Evaluation &amp; Explanation</div>
+            <div class="explanation-text">The agent correctly identified the relevant tool for weather information, fetched the real-time weather forecast and temperature for Anchorage, Alaska, and provided a clear, accurate, and comprehensive response.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <footer>
+      Department of Snow &bull; Google ADK Multi-Agent System &bull; Generated from `agents-cli eval compare`
+    </footer>
+  </div>
+
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      
+      document.getElementById(tabId).classList.add('active');
+      if (tabId === 'simple-tab') {
+        document.querySelectorAll('.tab-btn')[0].classList.add('active');
+      } else {
+        document.querySelectorAll('.tab-btn')[1].classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>

@@ -31,12 +31,16 @@ PROMPT_STYLE = os.getenv("PROMPT_STYLE", "simple").strip().lower()
 # Configure exponential backoff and retry options for 429 and transient 5xx errors
 RETRY_OPTIONS = types.HttpRetryOptions(
     attempts=5,
-    initial_delay=1.0,
-    max_delay=30.0,
+    initial_delay=2.0,
+    max_delay=60.0,
     exp_base=2.0,
     jitter=0.5,
     http_status_codes=[429, 500, 502, 503, 504],
 )
+
+CLIENT_KWARGS = {
+    "http_options": types.HttpOptions(retry_options=RETRY_OPTIONS)
+}
 
 # Custom Snow Plows Available MCP server (local Python process).
 SNOW_PLOWS_MCP_COMMAND = os.getenv("SNOW_PLOWS_MCP_COMMAND", sys.executable)
@@ -59,7 +63,7 @@ OSRM_MCP_ARGS = shlex.split(
 # 1. Sub-Agent: Snow Plow Availability Specialist (MCP server)
 snow_plow_specialist = Agent(
     name="snow_plow_specialist",
-    model=Gemini(model=MODEL, retry_options=RETRY_OPTIONS),
+    model=Gemini(model=MODEL, retry_options=RETRY_OPTIONS, client_kwargs=CLIENT_KWARGS),
     instruction="""
 You are the Snow Plow Availability specialist.
 You use the `snow_plows_available_mcp` tools to:
@@ -89,7 +93,7 @@ Note: For calculating driving routes, travel distances, and directions between c
 # 2. Sub-Agent: OSRM Routing Specialist (MCP server)
 osrm_routing_specialist = Agent(
     name="osrm_routing_specialist",
-    model=Gemini(model=MODEL, retry_options=RETRY_OPTIONS),
+    model=Gemini(model=MODEL, retry_options=RETRY_OPTIONS, client_kwargs=CLIENT_KWARGS),
     instruction="""
 You are an OSRM Routing and Navigation specialist.
 You use the `osrm_routing_mcp` tools to:
@@ -124,7 +128,7 @@ POLICIES_DATASTORE_FULL_NAME = os.getenv(
 
 policies_specialist = Agent(
     name="dept_of_snow_policies_subagent",
-    model=Gemini(model=MODEL, retry_options=RETRY_OPTIONS),
+    model=Gemini(model=MODEL, retry_options=RETRY_OPTIONS, client_kwargs=CLIENT_KWARGS),
     description="Answers questions about Department of Snow policies, procedures, priority levels, parking bans, sidewalk clearing, shift limits, property damage claims, and regulations using the private datastore.",
     instruction="""
 You are the Department of Snow Policies and Procedures specialist.
@@ -137,7 +141,7 @@ If the grounded documents do not contain the answer, state that you could not fi
 # 4. Sub-Agent: Weather and Current Conditions Specialist (Google Search)
 weather_search_specialist = Agent(
     name="weather_search_subagent",
-    model=Gemini(model=MODEL, retry_options=RETRY_OPTIONS),
+    model=Gemini(model=MODEL, retry_options=RETRY_OPTIONS, client_kwargs=CLIENT_KWARGS),
     description="Answers questions about current weather conditions, winter storm forecasts, snowfall totals, road weather advisories, and temperature reports using live Google Search.",
     instruction="""
 You are the Department of Snow Weather and Current Conditions specialist.
@@ -147,31 +151,8 @@ Always cite what you found clearly and succinctly, summarizing the key weather m
     tools=[google_search],
 )
 
-# 5. Root Agent Instructions (Simple vs Detailed Modes)
-SIMPLE_INSTRUCTION = """
-You are an intelligent snow plow operations, winter routing, policy, and weather assistant for the Department of Snow.
-You coordinate between four specialist sub-agents:
-1. `snow_plow_specialist`: Answers questions about whether cities have snow plows available, lists all cities with snow plows, and provides city coordinates.
-2. `osrm_routing_specialist`: Calculates driving routes, distances, travel durations, and turn-by-turn directions between geographical coordinates.
-3. `dept_of_snow_policies_subagent`: Answers questions about Department of Snow policies, procedures, snow plow priority levels, parking bans, shift limits, sidewalk regulations, chemical de-icing guidelines, property damage claims, and operational standards.
-4. `weather_search_subagent`: Answers questions about real-time weather forecasts, current temperatures, winter storm warnings, blizzard advisories, road weather conditions, and snowfall accumulation using live Google Search.
-
-Routing Guidelines:
-- If the user asks whether a city has snow plows available (e.g., "Are snow plows available in Anchorage?" or "Do you have plows in Juneau?"):
-  - Delegate to `snow_plow_specialist`.
-- If the user asks for a list of cities with snow plows available:
-  - Delegate to `snow_plow_specialist`.
-- If the user asks for routes/distances between coordinates:
-  - Delegate to `osrm_routing_specialist`.
-- If the user asks about traveling or routing between cities with snow plows (e.g. "What is the driving distance from Anchorage to Fairbanks, and are snow plows available in both?"):
-  - First, use `snow_plow_specialist` to verify if snow plows are available and retrieve their coordinates.
-  - Second, pass the coordinates to `osrm_routing_specialist` to calculate the driving route, distance, and duration.
-  - Synthesize a clear, helpful, and friendly response.
-- If the user asks about policies, procedures, rules, regulations, priority levels, storm activation levels, sidewalk clearing rules, winter parking restrictions, driver shift limits, de-icing chemicals, or damage claims:
-  - Delegate to `dept_of_snow_policies_subagent`.
-- If the user asks about current weather conditions, storm forecasts, temperatures, blizzard warnings, winter travel advisories, or live meteorological conditions:
-  - Delegate to `weather_search_subagent`.
-"""
+# 5. Root Agent Instructions (Terse Simple vs Comprehensive Detailed Modes)
+SIMPLE_INSTRUCTION = """You are the Department of Snow assistant. Answer questions about plows, routes, policies, and weather using your tools."""
 
 DETAILED_INSTRUCTION = """
 You are the primary coordinator and expert operations assistant for the municipal Department of Snow.
@@ -217,7 +198,7 @@ ACTIVE_ROOT_INSTRUCTION = (
 # 6. Root Agent: Coordinates and routes user queries
 root_agent = Agent(
     name="dept_of_snow",
-    model=Gemini(model=MODEL, retry_options=RETRY_OPTIONS),
+    model=Gemini(model=MODEL, retry_options=RETRY_OPTIONS, client_kwargs=CLIENT_KWARGS),
     instruction=ACTIVE_ROOT_INSTRUCTION,
     tools=[
         AgentTool(agent=snow_plow_specialist),

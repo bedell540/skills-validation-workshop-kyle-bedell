@@ -233,54 +233,64 @@ agents-cli playground
 ## Prompt Modes & Evaluation Workflow
 
 The agent supports two prompt modes controlled by the `PROMPT_STYLE` environment variable:
-- `PROMPT_STYLE=simple` (Baseline): Concise coordinator instructions without explicit negative constraints.
-- `PROMPT_STYLE=detailed` (Improved): Strict routing rules, sequential multi-hop coordination, policy grounding constraints, and explicit "What not to do" negative guidance.
+- `PROMPT_STYLE=simple` (Baseline): Extremely terse, minimal instructions ("Answer questions about plows, routes, policies, and weather using your tools") providing a baseline without routing constraints.
+- `PROMPT_STYLE=detailed` (Improved): Rigorous coordinator instructions with explicit specialist delegation, sequential multi-hop orchestration (verifying plows first, then calculating routes), grounded policy constraints, and strict negative rules ("What not to do") designed to score significantly higher during evaluation.
 
-Follow the evaluation loop below to benchmark and compare agent accuracy between prompt modes.
+### Datasets Available for Evaluation
+- **Storm-Response Test Dataset** (`tests/eval/datasets/storm-response-dataset.json`): 15 comprehensive evaluation cases covering severe blizzard response, storm activation levels, hospital emergency corridors, brine pre-treatment, bridge freeze prevention, driver fatigue limits, inter-city routing between Anchorage and Fairbanks, and live weather advisories.
+- **Basic Dataset** (`tests/eval/datasets/basic-dataset.json`): 10 standard functional test cases.
 
-### 1. Baseline Evaluation (`PROMPT_STYLE=simple`)
+---
 
-Generate evaluation traces and grade against the evaluation dataset:
+### Running Agent Evaluation with the Storm-Response Test Dataset
+
+#### 1. Baseline Evaluation (`PROMPT_STYLE=simple`)
+
+Generate evaluation traces and grade against the storm-response dataset:
 ```bash
 cd challenge-6-dept-of-snow/dept-of-snow
 
 export PROMPT_STYLE=simple
 
-# Step 1: Generate response traces
+# Step 1: Generate baseline response traces (limit concurrency to avoid 429 quota rate limits)
 agents-cli eval generate \
-  --dataset tests/eval/datasets/basic-dataset.json \
+  --dataset tests/eval/datasets/storm-response-dataset.json \
+  --concurrency 1 \
   --output artifacts/traces_simple
 
-# Step 2: Grade the generated traces
+# Step 2: Grade the baseline traces (throttle qps to respect Gemini API limits)
 agents-cli eval grade \
   --traces artifacts/traces_simple \
   --config tests/eval/eval_config.yaml \
+  --qps 1.0 \
   --output artifacts/grade_results_simple
 ```
 
-### 2. Improved Evaluation (`PROMPT_STYLE=detailed`)
+#### 2. Improved Evaluation (`PROMPT_STYLE=detailed`)
 
-Re-evaluate the agent using detailed instructions:
+Re-evaluate the agent using the detailed instructions:
 ```bash
 cd challenge-6-dept-of-snow/dept-of-snow
 
 export PROMPT_STYLE=detailed
 
-# Step 1: Generate response traces
+# Step 1: Generate improved response traces (limit concurrency to avoid 429 quota rate limits)
 agents-cli eval generate \
-  --dataset tests/eval/datasets/basic-dataset.json \
+  --dataset tests/eval/datasets/storm-response-dataset.json \
+  --concurrency 1 \
   --output artifacts/traces_detailed
 
-# Step 2: Grade the generated traces
+# Step 2: Grade the improved traces (throttle qps to respect Gemini API limits)
 agents-cli eval grade \
   --traces artifacts/traces_detailed \
   --config tests/eval/eval_config.yaml \
+  --qps 1.0 \
   --output artifacts/grade_results_detailed
 ```
 
-### 3. Compare Evaluation Results
+#### 3. Compare Evaluation Results
 
-Compare the baseline and improved evaluation grade outputs:
+Compare the baseline and improved evaluation grade outputs to measure gains:
 ```bash
 agents-cli eval compare \
   artifacts/grade_results_simple/results_<timestamp>.json \

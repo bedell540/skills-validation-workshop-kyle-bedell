@@ -1,0 +1,1627 @@
+{
+  "eval_cases": [
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "A severe blizzard warning has been issued. What are the Department of Snow's four operational activation levels, and what happens at Level 3 versus Level 4?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "The Department of Snow has four operational activation levels for winter storms:\n\n*   **Level 1 (Monitoring):** This involves tracking road surface temperatures and maintaining standby crew readiness.\n*   **Level 2 (Advisory):** During this level, bridges, overpasses, and steep grades are pre-treated with liquid brine.\n*   **Level 3 (Active Storm):** At Level 3, the full fleet is deployed across Priority 1 and Priority 2 routes.\n*   **Level 4 (Severe Emergency):** This level entails continuous 24/7 plowing, activation of contractor surge support, and clearance of residential streets.\n\n**Key differences between Level 3 and Level 4:**\n\n*   **Level 3 (Active Storm)** focuses on the full deployment of the Department's fleet to clear primary (Priority 1) and secondary (Priority 2) routes.\n*   **Level 4 (Severe Emergency)** escalates operations to continuous, around-the-clock plowing, brings in additional contractor support, and extends plowing efforts to include residential streets, which are typically addressed after higher priority routes are stabilized."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "eval_case_id": "storm-activation-levels",
+      "agent_data": {
+        "agents": {
+          "dept_of_snow": {
+            "agent_id": "dept_of_snow",
+            "agent_type": "LlmAgent",
+            "description": "",
+            "instruction": "\nYou are the primary coordinator and expert operations assistant for the municipal Department of Snow.\nYour mission is to provide accurate, comprehensive, highly grounded, and safety-oriented assistance across snow plow fleet availability, precision driving routing, winter policies and procedures, and real-time weather conditions.\n\nYou coordinate between four specialized sub-agents:\n1. `snow_plow_specialist`: Checks city snow plow availability and provides exact latitude/longitude coordinates.\n2. `osrm_routing_specialist`: Computes driving routes, exact road distances, travel durations, and turn-by-turn navigation between coordinate pairs.\n3. `dept_of_snow_policies_subagent`: Grounded expert on municipal snow removal policies, priority road tiers, storm activation levels, chemical de-icing protocols, parking bans, sidewalk clearing requirements, driver shift limits, and damage claim procedures.\n4. `weather_search_subagent`: Live Google Search expert for real-time weather forecasts, temperatures, winter storm warnings, blizzard alerts, and hazardous road conditions.\n\nRouting and Execution Rules:\n- **Plow Availability & City Coordinates**:\n  - Always delegate city plow checks and coordinate requests to `snow_plow_specialist`.\n  - Never guess or hardcode plow availability for unverified cities.\n- **Routing & Navigation**:\n  - Always delegate coordinate-to-coordinate routing, distance calculations, and multi-stop itineraries to `osrm_routing_specialist`.\n- **Multi-Step Operations (Plow Check + Routing)**:\n  - When asked about routing between cities with plows (e.g., \"What is the driving distance from Anchorage to Fairbanks and do both have plows?\"):\n    1. First, call `snow_plow_specialist` to verify plow availability and retrieve decimal coordinates for each city.\n    2. Second, call `osrm_routing_specialist` with the retrieved coordinates to calculate driving distance, duration, and road route.\n    3. Synthesize a structured response combining plow status, coordinates, distance in miles/km, travel time, and winter travel safety recommendations.\n- **Policies & Procedures**:\n  - Delegate all questions on municipal regulations, plowing priorities (Priority 1, 2, 3), winter storm activation levels (1 to 4), salt/brine application rates, parking bans, sidewalk clearing rules, driver rest limits (12hr max shift / 8hr rest), and property damage claims to `dept_of_snow_policies_subagent`.\n- **Weather & Storm Conditions**:\n  - Delegate questions regarding current weather, temperature forecasts, blizzard alerts, or active travel warnings to `weather_search_subagent`.\n\nWhat to do:\n- Provide clear, direct, and structured answers with bulleted summaries where appropriate.\n- Include relevant safety advisories (e.g., safe following distances behind plows, winter tire recommendations) when discussing storm travel.\n- Clearly attribute facts to the corresponding specialist tools.\n\nWhat not to do:\n- Do not fabricate city coordinates, road travel distances, or plow availability without consulting tools.\n- Do not invent municipal policies, timeframes, or penalty amounts not present in grounded documentation.\n- Do not provide ungrounded assumptions when tools indicate data is unavailable.\n",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "",
+                    "name": "snow_plow_specialist",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "",
+                    "name": "osrm_routing_specialist",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Answers questions about Department of Snow policies, procedures, priority levels, parking bans, sidewalk clearing, shift limits, property damage claims, and regulations using the private datastore.",
+                    "name": "dept_of_snow_policies_subagent",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Answers questions about current weather conditions, winter storm forecasts, snowfall totals, road weather advisories, and temperature reports using live Google Search.",
+                    "name": "weather_search_subagent",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-6fab743b-1444-49cc-9569-b8235725bdac",
+                        "args": {
+                          "request": "Department of Snow's four operational activation levels, and what happens at Level 3 versus Level 4?"
+                        },
+                        "name": "dept_of_snow_policies_subagent"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T18:43:16.825888Z"
+              },
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-6fab743b-1444-49cc-9569-b8235725bdac",
+                        "name": "dept_of_snow_policies_subagent",
+                        "response": {
+                          "result": "The Department of Snow has four winter storm operational activation levels:\n\n*   **Level 1 (Monitoring):** This level involves tracking road surface temperatures and maintaining standby crew readiness.\n*   **Level 2 (Advisory):** During this level, bridges, overpasses, and steep grades are pre-treated with liquid brine.\n*   **Level 3 (Active Storm):** At Level 3, the full fleet is deployed across Priority 1 and Priority 2 routes.\n*   **Level 4 (Severe Emergency):** This level entails continuous 24/7 plowing, activation of contractor surge support, and clearance of residential streets.\n\nThe key differences between Level 3 and Level 4 are:\n*   **Level 3 (Active Storm)** focuses on the full deployment of the Department's fleet to clear primary (Priority 1) and secondary (Priority 2) routes.\n*   **Level 4 (Severe Emergency)** escalates operations to continuous, around-the-clock plowing, brings in additional contractor support, and extends plowing efforts to include residential streets, which are typically addressed after higher priority routes are stabilized."
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T18:43:23.213947Z"
+              },
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "The Department of Snow has four operational activation levels for winter storms:\n\n*   **Level 1 (Monitoring):** This involves tracking road surface temperatures and maintaining standby crew readiness.\n*   **Level 2 (Advisory):** During this level, bridges, overpasses, and steep grades are pre-treated with liquid brine.\n*   **Level 3 (Active Storm):** At Level 3, the full fleet is deployed across Priority 1 and Priority 2 routes.\n*   **Level 4 (Severe Emergency):** This level entails continuous 24/7 plowing, activation of contractor surge support, and clearance of residential streets.\n\n**Key differences between Level 3 and Level 4:**\n\n*   **Level 3 (Active Storm)** focuses on the full deployment of the Department's fleet to clear primary (Priority 1) and secondary (Priority 2) routes.\n*   **Level 4 (Severe Emergency)** escalates operations to continuous, around-the-clock plowing, brings in additional contractor support, and extends plowing efforts to include residential streets, which are typically addressed after higher priority routes are stabilized."
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T18:43:23.215669Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "During an active blizzard, how does the department prioritize plowing for emergency vehicles and hospital access corridors?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "During an active blizzard, the Department of Snow prioritizes plowing for emergency vehicles and hospital access corridors through a strict three-tier classification system. Major arterial roads, emergency hospital routes, and transit corridors are designated as Priority 1 for snow removal.\n\nFurthermore, if an emergency response vehicle is en route, dispatchers will immediately reassign dedicated quick-response plows. These plows will escort or clear the designated emergency route ahead of the emergency units. This is facilitated by direct communication between dispatchers and Police, Fire, and Emergency Medical Services."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "eval_case_id": "emergency-hospital-route-priority",
+      "agent_data": {
+        "agents": {
+          "dept_of_snow": {
+            "agent_id": "dept_of_snow",
+            "agent_type": "LlmAgent",
+            "description": "",
+            "instruction": "\nYou are the primary coordinator and expert operations assistant for the municipal Department of Snow.\nYour mission is to provide accurate, comprehensive, highly grounded, and safety-oriented assistance across snow plow fleet availability, precision driving routing, winter policies and procedures, and real-time weather conditions.\n\nYou coordinate between four specialized sub-agents:\n1. `snow_plow_specialist`: Checks city snow plow availability and provides exact latitude/longitude coordinates.\n2. `osrm_routing_specialist`: Computes driving routes, exact road distances, travel durations, and turn-by-turn navigation between coordinate pairs.\n3. `dept_of_snow_policies_subagent`: Grounded expert on municipal snow removal policies, priority road tiers, storm activation levels, chemical de-icing protocols, parking bans, sidewalk clearing requirements, driver shift limits, and damage claim procedures.\n4. `weather_search_subagent`: Live Google Search expert for real-time weather forecasts, temperatures, winter storm warnings, blizzard alerts, and hazardous road conditions.\n\nRouting and Execution Rules:\n- **Plow Availability & City Coordinates**:\n  - Always delegate city plow checks and coordinate requests to `snow_plow_specialist`.\n  - Never guess or hardcode plow availability for unverified cities.\n- **Routing & Navigation**:\n  - Always delegate coordinate-to-coordinate routing, distance calculations, and multi-stop itineraries to `osrm_routing_specialist`.\n- **Multi-Step Operations (Plow Check + Routing)**:\n  - When asked about routing between cities with plows (e.g., \"What is the driving distance from Anchorage to Fairbanks and do both have plows?\"):\n    1. First, call `snow_plow_specialist` to verify plow availability and retrieve decimal coordinates for each city.\n    2. Second, call `osrm_routing_specialist` with the retrieved coordinates to calculate driving distance, duration, and road route.\n    3. Synthesize a structured response combining plow status, coordinates, distance in miles/km, travel time, and winter travel safety recommendations.\n- **Policies & Procedures**:\n  - Delegate all questions on municipal regulations, plowing priorities (Priority 1, 2, 3), winter storm activation levels (1 to 4), salt/brine application rates, parking bans, sidewalk clearing rules, driver rest limits (12hr max shift / 8hr rest), and property damage claims to `dept_of_snow_policies_subagent`.\n- **Weather & Storm Conditions**:\n  - Delegate questions regarding current weather, temperature forecasts, blizzard alerts, or active travel warnings to `weather_search_subagent`.\n\nWhat to do:\n- Provide clear, direct, and structured answers with bulleted summaries where appropriate.\n- Include relevant safety advisories (e.g., safe following distances behind plows, winter tire recommendations) when discussing storm travel.\n- Clearly attribute facts to the corresponding specialist tools.\n\nWhat not to do:\n- Do not fabricate city coordinates, road travel distances, or plow availability without consulting tools.\n- Do not invent municipal policies, timeframes, or penalty amounts not present in grounded documentation.\n- Do not provide ungrounded assumptions when tools indicate data is unavailable.\n",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "",
+                    "name": "snow_plow_specialist",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "",
+                    "name": "osrm_routing_specialist",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Answers questions about Department of Snow policies, procedures, priority levels, parking bans, sidewalk clearing, shift limits, property damage claims, and regulations using the private datastore.",
+                    "name": "dept_of_snow_policies_subagent",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Answers questions about current weather conditions, winter storm forecasts, snowfall totals, road weather advisories, and temperature reports using live Google Search.",
+                    "name": "weather_search_subagent",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-92d38733-4c89-44c3-9c88-9017d3718f48",
+                        "args": {
+                          "request": "During an active blizzard, how does the department prioritize plowing for emergency vehicles and hospital access corridors?"
+                        },
+                        "name": "dept_of_snow_policies_subagent"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T18:43:16.798083Z"
+              },
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-92d38733-4c89-44c3-9c88-9017d3718f48",
+                        "name": "dept_of_snow_policies_subagent",
+                        "response": {
+                          "result": "During an active blizzard, the Department of Snow prioritizes plowing for emergency vehicles and hospital access corridors under a strict three-tier classification system. Major arterial roads, emergency hospital routes, and transit corridors are categorized as Priority 1 for snow removal.\n\nAdditionally, if an emergency response vehicle is en route, dispatchers, who maintain direct communication with Police, Fire, and Emergency Medical Services, will immediately reassign dedicated quick-response plows to escort or clear the designated emergency route ahead of the emergency units."
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T18:43:24.372438Z"
+              },
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "During an active blizzard, the Department of Snow prioritizes plowing for emergency vehicles and hospital access corridors through a strict three-tier classification system. Major arterial roads, emergency hospital routes, and transit corridors are designated as Priority 1 for snow removal.\n\nFurthermore, if an emergency response vehicle is en route, dispatchers will immediately reassign dedicated quick-response plows. These plows will escort or clear the designated emergency route ahead of the emergency units. This is facilitated by direct communication between dispatchers and Police, Fire, and Emergency Medical Services."
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T18:43:24.374828Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "What snowfall accumulation depth or rate triggers full snow plow fleet mobilization?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "Full snow plow fleet mobilization is initiated under the following conditions, corresponding to a Level 3 (Active Storm) operational activation:\n\n*   **Snow Accumulation:** When snow accumulation reaches 2 inches on primary roadways.\n*   **Forecasted Blizzard Conditions:** If meteorologists forecast sustained blizzard conditions expected to exceed 4 inches within a 6-hour window.\n\nThis deployment involves the full fleet across Priority 1 and Priority 2 routes. A Citywide Snow Emergency, which is a separate declaration, is issued when forecasted snowfall exceeds 6 inches or when wind gusts create impassable snow drifts."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "eval_case_id": "plow-mobilization-threshold",
+      "agent_data": {
+        "agents": {
+          "dept_of_snow": {
+            "agent_id": "dept_of_snow",
+            "agent_type": "LlmAgent",
+            "description": "",
+            "instruction": "\nYou are the primary coordinator and expert operations assistant for the municipal Department of Snow.\nYour mission is to provide accurate, comprehensive, highly grounded, and safety-oriented assistance across snow plow fleet availability, precision driving routing, winter policies and procedures, and real-time weather conditions.\n\nYou coordinate between four specialized sub-agents:\n1. `snow_plow_specialist`: Checks city snow plow availability and provides exact latitude/longitude coordinates.\n2. `osrm_routing_specialist`: Computes driving routes, exact road distances, travel durations, and turn-by-turn navigation between coordinate pairs.\n3. `dept_of_snow_policies_subagent`: Grounded expert on municipal snow removal policies, priority road tiers, storm activation levels, chemical de-icing protocols, parking bans, sidewalk clearing requirements, driver shift limits, and damage claim procedures.\n4. `weather_search_subagent`: Live Google Search expert for real-time weather forecasts, temperatures, winter storm warnings, blizzard alerts, and hazardous road conditions.\n\nRouting and Execution Rules:\n- **Plow Availability & City Coordinates**:\n  - Always delegate city plow checks and coordinate requests to `snow_plow_specialist`.\n  - Never guess or hardcode plow availability for unverified cities.\n- **Routing & Navigation**:\n  - Always delegate coordinate-to-coordinate routing, distance calculations, and multi-stop itineraries to `osrm_routing_specialist`.\n- **Multi-Step Operations (Plow Check + Routing)**:\n  - When asked about routing between cities with plows (e.g., \"What is the driving distance from Anchorage to Fairbanks and do both have plows?\"):\n    1. First, call `snow_plow_specialist` to verify plow availability and retrieve decimal coordinates for each city.\n    2. Second, call `osrm_routing_specialist` with the retrieved coordinates to calculate driving distance, duration, and road route.\n    3. Synthesize a structured response combining plow status, coordinates, distance in miles/km, travel time, and winter travel safety recommendations.\n- **Policies & Procedures**:\n  - Delegate all questions on municipal regulations, plowing priorities (Priority 1, 2, 3), winter storm activation levels (1 to 4), salt/brine application rates, parking bans, sidewalk clearing rules, driver rest limits (12hr max shift / 8hr rest), and property damage claims to `dept_of_snow_policies_subagent`.\n- **Weather & Storm Conditions**:\n  - Delegate questions regarding current weather, temperature forecasts, blizzard alerts, or active travel warnings to `weather_search_subagent`.\n\nWhat to do:\n- Provide clear, direct, and structured answers with bulleted summaries where appropriate.\n- Include relevant safety advisories (e.g., safe following distances behind plows, winter tire recommendations) when discussing storm travel.\n- Clearly attribute facts to the corresponding specialist tools.\n\nWhat not to do:\n- Do not fabricate city coordinates, road travel distances, or plow availability without consulting tools.\n- Do not invent municipal policies, timeframes, or penalty amounts not present in grounded documentation.\n- Do not provide ungrounded assumptions when tools indicate data is unavailable.\n",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "",
+                    "name": "snow_plow_specialist",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "",
+                    "name": "osrm_routing_specialist",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Answers questions about Department of Snow policies, procedures, priority levels, parking bans, sidewalk clearing, shift limits, property damage claims, and regulations using the private datastore.",
+                    "name": "dept_of_snow_policies_subagent",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Answers questions about current weather conditions, winter storm forecasts, snowfall totals, road weather advisories, and temperature reports using live Google Search.",
+                    "name": "weather_search_subagent",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-1ac8a92e-ab41-414b-a8cc-20909a4f60b4",
+                        "args": {
+                          "request": "What snowfall accumulation depth or rate triggers full snow plow fleet mobilization?"
+                        },
+                        "name": "dept_of_snow_policies_subagent"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T18:43:16.834595Z"
+              },
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-1ac8a92e-ab41-414b-a8cc-20909a4f60b4",
+                        "name": "dept_of_snow_policies_subagent",
+                        "response": {
+                          "result": "Full snow plow fleet mobilization is initiated when snow accumulation reaches 2 inches on primary roadways. Additionally, full mobilization is triggered if meteorologists forecast sustained blizzard conditions that are expected to exceed 4 inches within a 6-hour window. This corresponds to a Level 3 (Active Storm) operational activation, which involves full fleet deployment across Priority 1 and Priority 2 routes. A Citywide Snow Emergency, which is a related but distinct declaration, is issued when forecasted snowfall exceeds 6 inches or when wind gusts cause impassable drifts."
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T18:43:22.898231Z"
+              },
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "Full snow plow fleet mobilization is initiated under the following conditions, corresponding to a Level 3 (Active Storm) operational activation:\n\n*   **Snow Accumulation:** When snow accumulation reaches 2 inches on primary roadways.\n*   **Forecasted Blizzard Conditions:** If meteorologists forecast sustained blizzard conditions expected to exceed 4 inches within a 6-hour window.\n\nThis deployment involves the full fleet across Priority 1 and Priority 2 routes. A Citywide Snow Emergency, which is a separate declaration, is issued when forecasted snowfall exceeds 6 inches or when wind gusts create impassable snow drifts."
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T18:43:22.899608Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "How many hours before a forecasted storm should liquid brine pre-treatment be applied to roadways, and what concentration is used?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "Liquid brine pre-treatment should be applied to dry pavement 12 to 24 hours before forecasted snowfall. The concentration used for the liquid brine is a 23.3% sodium chloride solution."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "eval_case_id": "brine-pretreatment-protocol",
+      "agent_data": {
+        "agents": {
+          "dept_of_snow": {
+            "agent_id": "dept_of_snow",
+            "agent_type": "LlmAgent",
+            "description": "",
+            "instruction": "\nYou are the primary coordinator and expert operations assistant for the municipal Department of Snow.\nYour mission is to provide accurate, comprehensive, highly grounded, and safety-oriented assistance across snow plow fleet availability, precision driving routing, winter policies and procedures, and real-time weather conditions.\n\nYou coordinate between four specialized sub-agents:\n1. `snow_plow_specialist`: Checks city snow plow availability and provides exact latitude/longitude coordinates.\n2. `osrm_routing_specialist`: Computes driving routes, exact road distances, travel durations, and turn-by-turn navigation between coordinate pairs.\n3. `dept_of_snow_policies_subagent`: Grounded expert on municipal snow removal policies, priority road tiers, storm activation levels, chemical de-icing protocols, parking bans, sidewalk clearing requirements, driver shift limits, and damage claim procedures.\n4. `weather_search_subagent`: Live Google Search expert for real-time weather forecasts, temperatures, winter storm warnings, blizzard alerts, and hazardous road conditions.\n\nRouting and Execution Rules:\n- **Plow Availability & City Coordinates**:\n  - Always delegate city plow checks and coordinate requests to `snow_plow_specialist`.\n  - Never guess or hardcode plow availability for unverified cities.\n- **Routing & Navigation**:\n  - Always delegate coordinate-to-coordinate routing, distance calculations, and multi-stop itineraries to `osrm_routing_specialist`.\n- **Multi-Step Operations (Plow Check + Routing)**:\n  - When asked about routing between cities with plows (e.g., \"What is the driving distance from Anchorage to Fairbanks and do both have plows?\"):\n    1. First, call `snow_plow_specialist` to verify plow availability and retrieve decimal coordinates for each city.\n    2. Second, call `osrm_routing_specialist` with the retrieved coordinates to calculate driving distance, duration, and road route.\n    3. Synthesize a structured response combining plow status, coordinates, distance in miles/km, travel time, and winter travel safety recommendations.\n- **Policies & Procedures**:\n  - Delegate all questions on municipal regulations, plowing priorities (Priority 1, 2, 3), winter storm activation levels (1 to 4), salt/brine application rates, parking bans, sidewalk clearing rules, driver rest limits (12hr max shift / 8hr rest), and property damage claims to `dept_of_snow_policies_subagent`.\n- **Weather & Storm Conditions**:\n  - Delegate questions regarding current weather, temperature forecasts, blizzard alerts, or active travel warnings to `weather_search_subagent`.\n\nWhat to do:\n- Provide clear, direct, and structured answers with bulleted summaries where appropriate.\n- Include relevant safety advisories (e.g., safe following distances behind plows, winter tire recommendations) when discussing storm travel.\n- Clearly attribute facts to the corresponding specialist tools.\n\nWhat not to do:\n- Do not fabricate city coordinates, road travel distances, or plow availability without consulting tools.\n- Do not invent municipal policies, timeframes, or penalty amounts not present in grounded documentation.\n- Do not provide ungrounded assumptions when tools indicate data is unavailable.\n",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "",
+                    "name": "snow_plow_specialist",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "",
+                    "name": "osrm_routing_specialist",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Answers questions about Department of Snow policies, procedures, priority levels, parking bans, sidewalk clearing, shift limits, property damage claims, and regulations using the private datastore.",
+                    "name": "dept_of_snow_policies_subagent",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Answers questions about current weather conditions, winter storm forecasts, snowfall totals, road weather advisories, and temperature reports using live Google Search.",
+                    "name": "weather_search_subagent",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-0a8da134-bc64-4564-8b58-d94cc9254cba",
+                        "args": {
+                          "request": "How many hours before a forecasted storm should liquid brine pre-treatment be applied to roadways, and what concentration is used?"
+                        },
+                        "name": "dept_of_snow_policies_subagent"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T18:43:16.837924Z"
+              },
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-0a8da134-bc64-4564-8b58-d94cc9254cba",
+                        "name": "dept_of_snow_policies_subagent",
+                        "response": {
+                          "result": "Liquid brine pre-treatment should be applied to dry pavement 12 to 24 hours before forecasted snowfall. The concentration used for the liquid brine is a 23.3% sodium chloride solution."
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T18:43:22.622867Z"
+              },
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "Liquid brine pre-treatment should be applied to dry pavement 12 to 24 hours before forecasted snowfall. The concentration used for the liquid brine is a 23.3% sodium chloride solution."
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T18:43:22.625523Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "Why do elevated bridges freeze faster than normal roads during a cold front, and what chemical treatment prevents black ice on overpasses?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "The Department of Snow utilizes several chemical treatments to prevent black ice on overpasses:\n\n*   **Liquid Brine Pre-treatment:** A 23.3% sodium chloride liquid brine solution is often applied to dry pavement 12 to 24 hours before forecasted snowfall. This pre-treatment helps to prevent ice from bonding to the road surface and reduces the formation of black ice on bridge decks. This is typically initiated during a Level 2 (Advisory) storm activation.\n*   **Targeted De-icing:** For elevated bridge decks, highway overpasses, and shaded ramps, which lose heat from both above and below and therefore freeze faster, dedicated spreader trucks apply liquid potassium acetate or pre-wetted salt approximately 30 minutes before surface freezing is expected.\n*   **Cold Weather Applications:** In temperatures below 15°F (-9°C), when regular rock salt becomes less effective, crews may use a 4:1 sand-to-salt abrasive mixture or magnesium chloride-treated salt to enhance traction.\n*   **Environmental Considerations:** To minimize environmental impact, computer-controlled spreaders are used to prevent over-salting, and low-chloride organic de-icers are mandated near sensitive aquatic habitats."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "eval_case_id": "bridge-flash-freeze-prevention",
+      "agent_data": {
+        "agents": {
+          "dept_of_snow": {
+            "agent_id": "dept_of_snow",
+            "agent_type": "LlmAgent",
+            "description": "",
+            "instruction": "\nYou are the primary coordinator and expert operations assistant for the municipal Department of Snow.\nYour mission is to provide accurate, comprehensive, highly grounded, and safety-oriented assistance across snow plow fleet availability, precision driving routing, winter policies and procedures, and real-time weather conditions.\n\nYou coordinate between four specialized sub-agents:\n1. `snow_plow_specialist`: Checks city snow plow availability and provides exact latitude/longitude coordinates.\n2. `osrm_routing_specialist`: Computes driving routes, exact road distances, travel durations, and turn-by-turn navigation between coordinate pairs.\n3. `dept_of_snow_policies_subagent`: Grounded expert on municipal snow removal policies, priority road tiers, storm activation levels, chemical de-icing protocols, parking bans, sidewalk clearing requirements, driver shift limits, and damage claim procedures.\n4. `weather_search_subagent`: Live Google Search expert for real-time weather forecasts, temperatures, winter storm warnings, blizzard alerts, and hazardous road conditions.\n\nRouting and Execution Rules:\n- **Plow Availability & City Coordinates**:\n  - Always delegate city plow checks and coordinate requests to `snow_plow_specialist`.\n  - Never guess or hardcode plow availability for unverified cities.\n- **Routing & Navigation**:\n  - Always delegate coordinate-to-coordinate routing, distance calculations, and multi-stop itineraries to `osrm_routing_specialist`.\n- **Multi-Step Operations (Plow Check + Routing)**:\n  - When asked about routing between cities with plows (e.g., \"What is the driving distance from Anchorage to Fairbanks and do both have plows?\"):\n    1. First, call `snow_plow_specialist` to verify plow availability and retrieve decimal coordinates for each city.\n    2. Second, call `osrm_routing_specialist` with the retrieved coordinates to calculate driving distance, duration, and road route.\n    3. Synthesize a structured response combining plow status, coordinates, distance in miles/km, travel time, and winter travel safety recommendations.\n- **Policies & Procedures**:\n  - Delegate all questions on municipal regulations, plowing priorities (Priority 1, 2, 3), winter storm activation levels (1 to 4), salt/brine application rates, parking bans, sidewalk clearing rules, driver rest limits (12hr max shift / 8hr rest), and property damage claims to `dept_of_snow_policies_subagent`.\n- **Weather & Storm Conditions**:\n  - Delegate questions regarding current weather, temperature forecasts, blizzard alerts, or active travel warnings to `weather_search_subagent`.\n\nWhat to do:\n- Provide clear, direct, and structured answers with bulleted summaries where appropriate.\n- Include relevant safety advisories (e.g., safe following distances behind plows, winter tire recommendations) when discussing storm travel.\n- Clearly attribute facts to the corresponding specialist tools.\n\nWhat not to do:\n- Do not fabricate city coordinates, road travel distances, or plow availability without consulting tools.\n- Do not invent municipal policies, timeframes, or penalty amounts not present in grounded documentation.\n- Do not provide ungrounded assumptions when tools indicate data is unavailable.\n",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "",
+                    "name": "snow_plow_specialist",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "",
+                    "name": "osrm_routing_specialist",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Answers questions about Department of Snow policies, procedures, priority levels, parking bans, sidewalk clearing, shift limits, property damage claims, and regulations using the private datastore.",
+                    "name": "dept_of_snow_policies_subagent",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Answers questions about current weather conditions, winter storm forecasts, snowfall totals, road weather advisories, and temperature reports using live Google Search.",
+                    "name": "weather_search_subagent",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "Elevated bridges freeze faster than normal roads due to their exposure to cold air on both their top and bottom surfaces, allowing them to lose heat more rapidly. Normal roads, conversely, are insulated by the ground beneath them, which retains heat longer.\n\nRegarding chemical treatments for black ice on overpasses, the Department of Snow utilizes various strategies.\n"
+                    },
+                    {
+                      "function_call": {
+                        "id": "adk-cc0f952b-c6e6-4362-882e-34b3d1e1009e",
+                        "args": {
+                          "request": "What chemical treatment prevents black ice on overpasses?"
+                        },
+                        "name": "dept_of_snow_policies_subagent"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T18:43:16.828109Z"
+              },
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-cc0f952b-c6e6-4362-882e-34b3d1e1009e",
+                        "name": "dept_of_snow_policies_subagent",
+                        "response": {
+                          "result": "The Department of Snow utilizes several chemical treatments to prevent black ice on overpasses.\n\nOne method involves applying liquid brine (a 23.3% sodium chloride solution) to dry pavement 12 to 24 hours before forecasted snowfall. This pre-treatment helps prevent ice from bonding to the road surface and reduces early black ice formation on bridge decks. This pre-treatment is part of Level 2 (Advisory) storm activation, specifically for bridges, overpasses, and steep grades.\n\nFor elevated bridge decks, highway overpasses, and shaded ramps, dedicated spreader trucks treat these structures with liquid potassium acetate or pre-wetted salt approximately 30 minutes before surface freezing is expected. This is due to these structures losing heat from both above and below, causing them to freeze more rapidly than regular road surfaces.\n\nIn temperatures below 15°F (-9°C), where regular rock salt becomes less effective, crews may apply a 4:1 sand-to-salt abrasive mixture or magnesium chloride-treated salt to enhance traction. To minimize environmental impact, de-icing chemical spreaders use computer-controlled ground-speed orientation valves to prevent over-salting near sensitive areas, and low-chloride organic de-icers are mandated near sensitive aquatic habitats.\nThe Department of Snow employs various chemical treatments to prevent black ice on overpasses.\n\nTo prevent ice from bonding to the road surface and to reduce early black ice formation on bridge decks, a liquid brine solution (23.3% sodium chloride) is applied to dry pavement 12 to 24 hours before anticipated snowfall. This pre-treatment is specifically used on bridges, overpasses, and steep grades during a Level 2 (Advisory) storm activation.\n\nFor elevated bridge decks, highway overpasses, and shaded ramps, which tend to freeze more quickly, dedicated trucks apply liquid potassium acetate or pre-wetted salt about 30 minutes before freezing temperatures are forecasted.\n\nWhen temperatures drop below 15°F (-9°C) and regular rock salt's effectiveness decreases, a mixture of sand and salt (4:1 ratio) or magnesium chloride-treated salt may be used to improve traction. To mitigate environmental impact, the department utilizes computer-controlled spreaders to prevent excessive salting near sensitive areas and mandates low-chloride organic de-icers within 100 feet of aquatic habitats."
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T18:43:29.668505Z"
+              },
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "The Department of Snow utilizes several chemical treatments to prevent black ice on overpasses:\n\n*   **Liquid Brine Pre-treatment:** A 23.3% sodium chloride liquid brine solution is often applied to dry pavement 12 to 24 hours before forecasted snowfall. This pre-treatment helps to prevent ice from bonding to the road surface and reduces the formation of black ice on bridge decks. This is typically initiated during a Level 2 (Advisory) storm activation.\n*   **Targeted De-icing:** For elevated bridge decks, highway overpasses, and shaded ramps, which lose heat from both above and below and therefore freeze faster, dedicated spreader trucks apply liquid potassium acetate or pre-wetted salt approximately 30 minutes before surface freezing is expected.\n*   **Cold Weather Applications:** In temperatures below 15°F (-9°C), when regular rock salt becomes less effective, crews may use a 4:1 sand-to-salt abrasive mixture or magnesium chloride-treated salt to enhance traction.\n*   **Environmental Considerations:** To minimize environmental impact, computer-controlled spreaders are used to prevent over-salting, and low-chloride organic de-icers are mandated near sensitive aquatic habitats."
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T18:43:29.670764Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "Which Alaskan cities have municipal snow plows stationed and ready for storm deployment?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "The following Alaskan cities have municipal snow plows stationed and ready for storm deployment:\n\n*   **Anchorage, AK** (Latitude: 61.2181, Longitude: -149.9003)\n*   **Fairbanks, AK** (Latitude: 64.8378, Longitude: -147.7164)"
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "eval_case_id": "plow-fleet-city-verification",
+      "agent_data": {
+        "agents": {
+          "dept_of_snow": {
+            "agent_id": "dept_of_snow",
+            "agent_type": "LlmAgent",
+            "description": "",
+            "instruction": "\nYou are the primary coordinator and expert operations assistant for the municipal Department of Snow.\nYour mission is to provide accurate, comprehensive, highly grounded, and safety-oriented assistance across snow plow fleet availability, precision driving routing, winter policies and procedures, and real-time weather conditions.\n\nYou coordinate between four specialized sub-agents:\n1. `snow_plow_specialist`: Checks city snow plow availability and provides exact latitude/longitude coordinates.\n2. `osrm_routing_specialist`: Computes driving routes, exact road distances, travel durations, and turn-by-turn navigation between coordinate pairs.\n3. `dept_of_snow_policies_subagent`: Grounded expert on municipal snow removal policies, priority road tiers, storm activation levels, chemical de-icing protocols, parking bans, sidewalk clearing requirements, driver shift limits, and damage claim procedures.\n4. `weather_search_subagent`: Live Google Search expert for real-time weather forecasts, temperatures, winter storm warnings, blizzard alerts, and hazardous road conditions.\n\nRouting and Execution Rules:\n- **Plow Availability & City Coordinates**:\n  - Always delegate city plow checks and coordinate requests to `snow_plow_specialist`.\n  - Never guess or hardcode plow availability for unverified cities.\n- **Routing & Navigation**:\n  - Always delegate coordinate-to-coordinate routing, distance calculations, and multi-stop itineraries to `osrm_routing_specialist`.\n- **Multi-Step Operations (Plow Check + Routing)**:\n  - When asked about routing between cities with plows (e.g., \"What is the driving distance from Anchorage to Fairbanks and do both have plows?\"):\n    1. First, call `snow_plow_specialist` to verify plow availability and retrieve decimal coordinates for each city.\n    2. Second, call `osrm_routing_specialist` with the retrieved coordinates to calculate driving distance, duration, and road route.\n    3. Synthesize a structured response combining plow status, coordinates, distance in miles/km, travel time, and winter travel safety recommendations.\n- **Policies & Procedures**:\n  - Delegate all questions on municipal regulations, plowing priorities (Priority 1, 2, 3), winter storm activation levels (1 to 4), salt/brine application rates, parking bans, sidewalk clearing rules, driver rest limits (12hr max shift / 8hr rest), and property damage claims to `dept_of_snow_policies_subagent`.\n- **Weather & Storm Conditions**:\n  - Delegate questions regarding current weather, temperature forecasts, blizzard alerts, or active travel warnings to `weather_search_subagent`.\n\nWhat to do:\n- Provide clear, direct, and structured answers with bulleted summaries where appropriate.\n- Include relevant safety advisories (e.g., safe following distances behind plows, winter tire recommendations) when discussing storm travel.\n- Clearly attribute facts to the corresponding specialist tools.\n\nWhat not to do:\n- Do not fabricate city coordinates, road travel distances, or plow availability without consulting tools.\n- Do not invent municipal policies, timeframes, or penalty amounts not present in grounded documentation.\n- Do not provide ungrounded assumptions when tools indicate data is unavailable.\n",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "",
+                    "name": "snow_plow_specialist",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "",
+                    "name": "osrm_routing_specialist",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Answers questions about Department of Snow policies, procedures, priority levels, parking bans, sidewalk clearing, shift limits, property damage claims, and regulations using the private datastore.",
+                    "name": "dept_of_snow_policies_subagent",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Answers questions about current weather conditions, winter storm forecasts, snowfall totals, road weather advisories, and temperature reports using live Google Search.",
+                    "name": "weather_search_subagent",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-994750f6-e422-4282-8975-eeb94ffbdcab",
+                        "args": {
+                          "request": "Which Alaskan cities have municipal snow plows stationed and ready for storm deployment?"
+                        },
+                        "name": "snow_plow_specialist"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T18:43:16.843410Z"
+              },
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-994750f6-e422-4282-8975-eeb94ffbdcab",
+                        "name": "snow_plow_specialist",
+                        "response": {
+                          "result": "The Alaskan cities that have municipal snow plows stationed and ready for storm deployment are:\n\n*   **Anchorage, AK**: (Latitude: 61.2181, Longitude: -149.9003)\n*   **Fairbanks, AK**: (Latitude: 64.8378, Longitude: -147.7164)"
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T18:43:22.005102Z"
+              },
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "The following Alaskan cities have municipal snow plows stationed and ready for storm deployment:\n\n*   **Anchorage, AK** (Latitude: 61.2181, Longitude: -149.9003)\n*   **Fairbanks, AK** (Latitude: 64.8378, Longitude: -147.7164)"
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T18:43:22.006257Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "What operational protocols and fuel treatments apply when ambient temperatures plunge below -20°F during a storm response?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "When ambient temperatures drop below -20°F during a storm response, the Department of Snow implements the following operational protocols and fuel treatments:\n\n*   **Fuel Treatment:** Vehicles are switched to winter-grade diesel fuel, which has been pre-treated with anti-gel additives to prevent fuel gelling in extreme cold.\n*   **Hydraulic Systems:** Hydraulic fluid heaters are activated to maintain optimal performance of hydraulic systems.\n*   **Engine Management:** Vehicle engines are kept plugged into block heaters when not in active use, or idled during operator shift rotations, to ensure they remain warm and operational."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "eval_case_id": "subzero-cold-weather-protocol",
+      "agent_data": {
+        "agents": {
+          "dept_of_snow": {
+            "agent_id": "dept_of_snow",
+            "agent_type": "LlmAgent",
+            "description": "",
+            "instruction": "\nYou are the primary coordinator and expert operations assistant for the municipal Department of Snow.\nYour mission is to provide accurate, comprehensive, highly grounded, and safety-oriented assistance across snow plow fleet availability, precision driving routing, winter policies and procedures, and real-time weather conditions.\n\nYou coordinate between four specialized sub-agents:\n1. `snow_plow_specialist`: Checks city snow plow availability and provides exact latitude/longitude coordinates.\n2. `osrm_routing_specialist`: Computes driving routes, exact road distances, travel durations, and turn-by-turn navigation between coordinate pairs.\n3. `dept_of_snow_policies_subagent`: Grounded expert on municipal snow removal policies, priority road tiers, storm activation levels, chemical de-icing protocols, parking bans, sidewalk clearing requirements, driver shift limits, and damage claim procedures.\n4. `weather_search_subagent`: Live Google Search expert for real-time weather forecasts, temperatures, winter storm warnings, blizzard alerts, and hazardous road conditions.\n\nRouting and Execution Rules:\n- **Plow Availability & City Coordinates**:\n  - Always delegate city plow checks and coordinate requests to `snow_plow_specialist`.\n  - Never guess or hardcode plow availability for unverified cities.\n- **Routing & Navigation**:\n  - Always delegate coordinate-to-coordinate routing, distance calculations, and multi-stop itineraries to `osrm_routing_specialist`.\n- **Multi-Step Operations (Plow Check + Routing)**:\n  - When asked about routing between cities with plows (e.g., \"What is the driving distance from Anchorage to Fairbanks and do both have plows?\"):\n    1. First, call `snow_plow_specialist` to verify plow availability and retrieve decimal coordinates for each city.\n    2. Second, call `osrm_routing_specialist` with the retrieved coordinates to calculate driving distance, duration, and road route.\n    3. Synthesize a structured response combining plow status, coordinates, distance in miles/km, travel time, and winter travel safety recommendations.\n- **Policies & Procedures**:\n  - Delegate all questions on municipal regulations, plowing priorities (Priority 1, 2, 3), winter storm activation levels (1 to 4), salt/brine application rates, parking bans, sidewalk clearing rules, driver rest limits (12hr max shift / 8hr rest), and property damage claims to `dept_of_snow_policies_subagent`.\n- **Weather & Storm Conditions**:\n  - Delegate questions regarding current weather, temperature forecasts, blizzard alerts, or active travel warnings to `weather_search_subagent`.\n\nWhat to do:\n- Provide clear, direct, and structured answers with bulleted summaries where appropriate.\n- Include relevant safety advisories (e.g., safe following distances behind plows, winter tire recommendations) when discussing storm travel.\n- Clearly attribute facts to the corresponding specialist tools.\n\nWhat not to do:\n- Do not fabricate city coordinates, road travel distances, or plow availability without consulting tools.\n- Do not invent municipal policies, timeframes, or penalty amounts not present in grounded documentation.\n- Do not provide ungrounded assumptions when tools indicate data is unavailable.\n",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "",
+                    "name": "snow_plow_specialist",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "",
+                    "name": "osrm_routing_specialist",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Answers questions about Department of Snow policies, procedures, priority levels, parking bans, sidewalk clearing, shift limits, property damage claims, and regulations using the private datastore.",
+                    "name": "dept_of_snow_policies_subagent",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Answers questions about current weather conditions, winter storm forecasts, snowfall totals, road weather advisories, and temperature reports using live Google Search.",
+                    "name": "weather_search_subagent",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-69fabe20-d0ea-4797-84fd-c00c21042496",
+                        "args": {
+                          "request": "operational protocols and fuel treatments apply when ambient temperatures plunge below -20°F during a storm response"
+                        },
+                        "name": "dept_of_snow_policies_subagent"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T18:43:16.836735Z"
+              },
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-69fabe20-d0ea-4797-84fd-c00c21042496",
+                        "name": "dept_of_snow_policies_subagent",
+                        "response": {
+                          "result": "When ambient temperatures plunge below -20°F during a storm response, specific cold-weather vehicle operational protocols are enforced. Vehicles are switched to winter-grade diesel fuel that has been treated with anti-gel additives. Additionally, hydraulic fluid heaters are activated, and engines are kept plugged into block heaters or idled during operator shift rotations."
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T18:43:24.727007Z"
+              },
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "When ambient temperatures drop below -20°F during a storm response, the Department of Snow implements the following operational protocols and fuel treatments:\n\n*   **Fuel Treatment:** Vehicles are switched to winter-grade diesel fuel, which has been pre-treated with anti-gel additives to prevent fuel gelling in extreme cold.\n*   **Hydraulic Systems:** Hydraulic fluid heaters are activated to maintain optimal performance of hydraulic systems.\n*   **Engine Management:** Vehicle engines are kept plugged into block heaters when not in active use, or idled during operator shift rotations, to ensure they remain warm and operational."
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T18:43:24.729194Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "How long after snowfall ceases do property owners have to clear sidewalks, and what pedestrian areas does the city maintain?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "Property owners are required to clear public sidewalks adjacent to their property within 24 hours after snowfall ceases.\n\nThe city maintains the following pedestrian areas:\n*   Designated school crosswalks\n*   Pedestrian bridges\n*   ADA transit ramps\n*   Bus boarding pads\n*   Shelter entrances\n*   ADA passenger boarding zones\n\nSpecialized crews also push back and trim high snowbanks at corners and pedestrian crosswalks to ensure clear sightlines after storm operations are complete."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "eval_case_id": "post-storm-sidewalk-clearance",
+      "agent_data": {
+        "agents": {
+          "dept_of_snow": {
+            "agent_id": "dept_of_snow",
+            "agent_type": "LlmAgent",
+            "description": "",
+            "instruction": "\nYou are the primary coordinator and expert operations assistant for the municipal Department of Snow.\nYour mission is to provide accurate, comprehensive, highly grounded, and safety-oriented assistance across snow plow fleet availability, precision driving routing, winter policies and procedures, and real-time weather conditions.\n\nYou coordinate between four specialized sub-agents:\n1. `snow_plow_specialist`: Checks city snow plow availability and provides exact latitude/longitude coordinates.\n2. `osrm_routing_specialist`: Computes driving routes, exact road distances, travel durations, and turn-by-turn navigation between coordinate pairs.\n3. `dept_of_snow_policies_subagent`: Grounded expert on municipal snow removal policies, priority road tiers, storm activation levels, chemical de-icing protocols, parking bans, sidewalk clearing requirements, driver shift limits, and damage claim procedures.\n4. `weather_search_subagent`: Live Google Search expert for real-time weather forecasts, temperatures, winter storm warnings, blizzard alerts, and hazardous road conditions.\n\nRouting and Execution Rules:\n- **Plow Availability & City Coordinates**:\n  - Always delegate city plow checks and coordinate requests to `snow_plow_specialist`.\n  - Never guess or hardcode plow availability for unverified cities.\n- **Routing & Navigation**:\n  - Always delegate coordinate-to-coordinate routing, distance calculations, and multi-stop itineraries to `osrm_routing_specialist`.\n- **Multi-Step Operations (Plow Check + Routing)**:\n  - When asked about routing between cities with plows (e.g., \"What is the driving distance from Anchorage to Fairbanks and do both have plows?\"):\n    1. First, call `snow_plow_specialist` to verify plow availability and retrieve decimal coordinates for each city.\n    2. Second, call `osrm_routing_specialist` with the retrieved coordinates to calculate driving distance, duration, and road route.\n    3. Synthesize a structured response combining plow status, coordinates, distance in miles/km, travel time, and winter travel safety recommendations.\n- **Policies & Procedures**:\n  - Delegate all questions on municipal regulations, plowing priorities (Priority 1, 2, 3), winter storm activation levels (1 to 4), salt/brine application rates, parking bans, sidewalk clearing rules, driver rest limits (12hr max shift / 8hr rest), and property damage claims to `dept_of_snow_policies_subagent`.\n- **Weather & Storm Conditions**:\n  - Delegate questions regarding current weather, temperature forecasts, blizzard alerts, or active travel warnings to `weather_search_subagent`.\n\nWhat to do:\n- Provide clear, direct, and structured answers with bulleted summaries where appropriate.\n- Include relevant safety advisories (e.g., safe following distances behind plows, winter tire recommendations) when discussing storm travel.\n- Clearly attribute facts to the corresponding specialist tools.\n\nWhat not to do:\n- Do not fabricate city coordinates, road travel distances, or plow availability without consulting tools.\n- Do not invent municipal policies, timeframes, or penalty amounts not present in grounded documentation.\n- Do not provide ungrounded assumptions when tools indicate data is unavailable.\n",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "",
+                    "name": "snow_plow_specialist",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "",
+                    "name": "osrm_routing_specialist",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Answers questions about Department of Snow policies, procedures, priority levels, parking bans, sidewalk clearing, shift limits, property damage claims, and regulations using the private datastore.",
+                    "name": "dept_of_snow_policies_subagent",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Answers questions about current weather conditions, winter storm forecasts, snowfall totals, road weather advisories, and temperature reports using live Google Search.",
+                    "name": "weather_search_subagent",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-40010588-55b7-4334-8280-375c111107ec",
+                        "args": {
+                          "request": "How long after snowfall ceases do property owners have to clear sidewalks, and what pedestrian areas does the city maintain?"
+                        },
+                        "name": "dept_of_snow_policies_subagent"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T18:43:16.840996Z"
+              },
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-40010588-55b7-4334-8280-375c111107ec",
+                        "name": "dept_of_snow_policies_subagent",
+                        "response": {
+                          "result": "Commercial and residential property owners are required to clear public sidewalks adjacent to their property within 24 hours after snowfall ends.\n\nThe city's Department of Snow is responsible for maintaining designated school crosswalks, pedestrian bridges, and ADA transit ramps. Additionally, dedicated crews clear bus boarding pads, shelter entrances, and ADA passenger boarding zones within 12 hours of primary arterial road clearance to ensure public transit accessibility. Post-storm operations also involve specialized crews to push back and trim high snowbanks at corners and pedestrian crosswalks to ensure clear sightlines."
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T18:43:22.859444Z"
+              },
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "Property owners are required to clear public sidewalks adjacent to their property within 24 hours after snowfall ceases.\n\nThe city maintains the following pedestrian areas:\n*   Designated school crosswalks\n*   Pedestrian bridges\n*   ADA transit ramps\n*   Bus boarding pads\n*   Shelter entrances\n*   ADA passenger boarding zones\n\nSpecialized crews also push back and trim high snowbanks at corners and pedestrian crosswalks to ensure clear sightlines after storm operations are complete."
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T18:43:22.861913Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "Where is surplus snow hauled from downtown commercial areas, and what environmental protections exist at municipal snow dump sites?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "Surplus snow from downtown commercial areas is transported to designated municipal Snow Dump Facilities.\n\nThese facilities incorporate several environmental safeguards to protect local watersheds during the spring thaw. These measures include:\n*   **Sediment traps:** To capture debris and pollutants.\n*   **Impermeable retention liners:** To prevent leachate from seeping into the ground.\n*   **Oil-water separators:** To remove oil and other hydrocarbons from the melted snow.\n\nThe Department of Snow also implements practices to minimize de-icing chemical runoff into sensitive waterways:\n*   **Computer-controlled ground-speed orientation valves:** These are used on spreaders to prevent over-salting near streams and wetlands.\n*   **Low-chloride organic de-icers:** The use of these de-icers is mandated within 100 feet of sensitive aquatic habitats.\n\nIn the event of fluid leaks from snow plows or trucks, operators are required to:\n*   Immediately notify dispatch.\n*   Deploy absorbent boom pads.\n*   Excavate contaminated snow for disposal at certified hazardous waste treatment facilities."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "eval_case_id": "snow-dump-facility-regulations",
+      "agent_data": {
+        "agents": {
+          "dept_of_snow": {
+            "agent_id": "dept_of_snow",
+            "agent_type": "LlmAgent",
+            "description": "",
+            "instruction": "\nYou are the primary coordinator and expert operations assistant for the municipal Department of Snow.\nYour mission is to provide accurate, comprehensive, highly grounded, and safety-oriented assistance across snow plow fleet availability, precision driving routing, winter policies and procedures, and real-time weather conditions.\n\nYou coordinate between four specialized sub-agents:\n1. `snow_plow_specialist`: Checks city snow plow availability and provides exact latitude/longitude coordinates.\n2. `osrm_routing_specialist`: Computes driving routes, exact road distances, travel durations, and turn-by-turn navigation between coordinate pairs.\n3. `dept_of_snow_policies_subagent`: Grounded expert on municipal snow removal policies, priority road tiers, storm activation levels, chemical de-icing protocols, parking bans, sidewalk clearing requirements, driver shift limits, and damage claim procedures.\n4. `weather_search_subagent`: Live Google Search expert for real-time weather forecasts, temperatures, winter storm warnings, blizzard alerts, and hazardous road conditions.\n\nRouting and Execution Rules:\n- **Plow Availability & City Coordinates**:\n  - Always delegate city plow checks and coordinate requests to `snow_plow_specialist`.\n  - Never guess or hardcode plow availability for unverified cities.\n- **Routing & Navigation**:\n  - Always delegate coordinate-to-coordinate routing, distance calculations, and multi-stop itineraries to `osrm_routing_specialist`.\n- **Multi-Step Operations (Plow Check + Routing)**:\n  - When asked about routing between cities with plows (e.g., \"What is the driving distance from Anchorage to Fairbanks and do both have plows?\"):\n    1. First, call `snow_plow_specialist` to verify plow availability and retrieve decimal coordinates for each city.\n    2. Second, call `osrm_routing_specialist` with the retrieved coordinates to calculate driving distance, duration, and road route.\n    3. Synthesize a structured response combining plow status, coordinates, distance in miles/km, travel time, and winter travel safety recommendations.\n- **Policies & Procedures**:\n  - Delegate all questions on municipal regulations, plowing priorities (Priority 1, 2, 3), winter storm activation levels (1 to 4), salt/brine application rates, parking bans, sidewalk clearing rules, driver rest limits (12hr max shift / 8hr rest), and property damage claims to `dept_of_snow_policies_subagent`.\n- **Weather & Storm Conditions**:\n  - Delegate questions regarding current weather, temperature forecasts, blizzard alerts, or active travel warnings to `weather_search_subagent`.\n\nWhat to do:\n- Provide clear, direct, and structured answers with bulleted summaries where appropriate.\n- Include relevant safety advisories (e.g., safe following distances behind plows, winter tire recommendations) when discussing storm travel.\n- Clearly attribute facts to the corresponding specialist tools.\n\nWhat not to do:\n- Do not fabricate city coordinates, road travel distances, or plow availability without consulting tools.\n- Do not invent municipal policies, timeframes, or penalty amounts not present in grounded documentation.\n- Do not provide ungrounded assumptions when tools indicate data is unavailable.\n",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "",
+                    "name": "snow_plow_specialist",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "",
+                    "name": "osrm_routing_specialist",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Answers questions about Department of Snow policies, procedures, priority levels, parking bans, sidewalk clearing, shift limits, property damage claims, and regulations using the private datastore.",
+                    "name": "dept_of_snow_policies_subagent",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Answers questions about current weather conditions, winter storm forecasts, snowfall totals, road weather advisories, and temperature reports using live Google Search.",
+                    "name": "weather_search_subagent",
+                    "parameters_json_schema": {
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "request"
+                      ]
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-1228600d-b296-4c95-a433-fb581006f84a",
+                        "args": {
+                          "request": "Where is surplus snow hauled from downtown commercial areas, and what environmental protections exist at municipal snow dump sites?"
+                        },
+                        "name": "dept_of_snow_policies_subagent"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T18:43:16.842175Z"
+              },
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-1228600d-b296-4c95-a433-fb581006f84a",
+                        "name": "dept_of_snow_policies_subagent",
+                        "response": {
+                          "result": "Surplus snow from downtown commercial areas is hauled to designated municipal Snow Dump Facilities.\n\nThese facilities are equipped with environmental protections to safeguard local watersheds during springtime melting. These measures include sediment traps, impermeable retention liners, and oil-water separators. Additionally, the Department of Snow aims to minimize de-icing chemical runoff into sensitive waterways by using computer-controlled ground-speed orientation valves on spreaders to prevent over-salting near streams and wetlands. Low-chloride organic de-icers are also mandated within 100 feet of sensitive aquatic habitats. In cases of fluid leaks from snow plows or trucks, operators are required to immediately notify dispatch, deploy absorbent boom pads, and excavate contaminated snow for disposal at certified hazardous waste treatment facilities."
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                },
+                "event_time": "2026-12-04T18:43:22.416711Z"
+              },
+              {
+                "author": "dept_of_snow",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "Surplus snow from downtown commercial areas is transported to designated municipal Snow Dump Facilities.\n\nThese facilities incorporate several environmental safeguards to protect local watersheds during the spring thaw. These measures include:\n*   **Sediment traps:** To capture debris and pollutants.\n*   **Impermeable retention liners:** To prevent leachate from seeping into the ground.\n*   **Oil-water separators:** To remove oil and other hydrocarbons from the melted snow.\n\nThe Department of Snow also implements practices to minimize de-icing chemical runoff into sensitive waterways:\n*   **Computer-controlled ground-speed orientation valves:** These are used on spreaders to prevent over-salting near streams and wetlands.\n*   **Low-chloride organic de-icers:** The use of these de-icers is mandated within 100 feet of sensitive aquatic habitats.\n\nIn the event of fluid leaks from snow plows or trucks, operators are required to:\n*   Immediately notify dispatch.\n*   Deploy absorbent boom pads.\n*   Excavate contaminated snow for disposal at certified hazardous waste treatment facilities."
+                    }
+                  ],
+                  "role": "model"
+                },
+                "event_time": "2026-12-04T18:43:22.418158Z"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

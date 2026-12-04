@@ -220,37 +220,45 @@ agents-cli playground
 
 ---
 
-## Evaluation Workflow (Simple vs Detailed Modes)
+## Evaluation Workflow (Storm-Response Test Dataset)
 
 The agent supports two prompt modes configured via `PROMPT_STYLE`:
-- `PROMPT_STYLE=simple` (Baseline): Concise coordinator prompt.
-- `PROMPT_STYLE=detailed` (Improved): Strict routing constraints, sequential multi-hop execution, and negative rules ("What not to do").
+- `PROMPT_STYLE=simple` (Baseline): Terse instructions providing minimal guidance.
+- `PROMPT_STYLE=detailed` (Improved): Comprehensive routing constraints, sequential multi-hop execution, grounding rules, and negative guidance ("What not to do").
 
-### 1. Run Baseline Evaluation
+### 1. Run Baseline Evaluation with Storm-Response Dataset
 ```bash
 export PROMPT_STYLE=simple
 
+# Limit concurrency to 1 to stay within Vertex AI RPM quotas
 agents-cli eval generate \
-  --dataset tests/eval/datasets/basic-dataset.json \
+  --dataset tests/eval/datasets/storm-response-dataset.json \
+  --concurrency 1 \
   --output artifacts/traces_simple
 
+# Throttle judge metric computations per second (qps)
 agents-cli eval grade \
   --traces artifacts/traces_simple \
   --config tests/eval/eval_config.yaml \
+  --qps 1.0 \
   --output artifacts/grade_results_simple
 ```
 
-### 2. Run Improved Evaluation
+### 2. Run Improved Evaluation with Storm-Response Dataset
 ```bash
 export PROMPT_STYLE=detailed
 
+# Limit concurrency to 1 to stay within Vertex AI RPM quotas
 agents-cli eval generate \
-  --dataset tests/eval/datasets/basic-dataset.json \
+  --dataset tests/eval/datasets/storm-response-dataset.json \
+  --concurrency 1 \
   --output artifacts/traces_detailed
 
+# Throttle judge metric computations per second (qps)
 agents-cli eval grade \
   --traces artifacts/traces_detailed \
   --config tests/eval/eval_config.yaml \
+  --qps 1.0 \
   --output artifacts/grade_results_detailed
 ```
 

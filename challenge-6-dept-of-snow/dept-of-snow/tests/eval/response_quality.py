@@ -1,5 +1,6 @@
 """Local LLM-as-judge for `custom_response_quality` (see eval_config.yaml)."""
 
+import os
 import threading
 
 from google import genai
@@ -50,13 +51,23 @@ def evaluate(instance):
         prompt += f"Expected Answer (ground truth): {reference}\n"
     prompt += f"Full Agent Trace: {instance.get('agent_data', '')}\n"
 
+    eval_model = os.environ.get("EVAL_MODEL", os.environ.get("AGENT_MODEL", "gemini-2.5-flash"))
+    retry_options = types.HttpRetryOptions(
+        attempts=5,
+        initial_delay=2.0,
+        max_delay=60.0,
+        exp_base=2.0,
+        jitter=0.5,
+        http_status_codes=[429, 500, 502, 503, 504],
+    )
     response = _client().models.generate_content(
-        model="gemini-3.8-flash",
+        model=eval_model,
         contents=prompt,
         config=types.GenerateContentConfig(
             temperature=0,  # deterministic grading
             response_mime_type="application/json",
             response_schema=_Verdict,  # guaranteed schema-valid JSON
+            http_options=types.HttpOptions(retry_options=retry_options),
         ),
     )
     verdict = response.parsed

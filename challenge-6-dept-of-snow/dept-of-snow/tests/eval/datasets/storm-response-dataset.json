@@ -1,0 +1,109 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "storm-activation-levels",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "A severe blizzard warning has been issued. What are the Department of Snow's four operational activation levels, and what happens at Level 3 versus Level 4?"}]
+      }
+    },
+    {
+      "eval_case_id": "emergency-hospital-route-priority",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "During an active blizzard, how does the department prioritize plowing for emergency vehicles and hospital access corridors?"}]
+      }
+    },
+    {
+      "eval_case_id": "plow-mobilization-threshold",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "What snowfall accumulation depth or rate triggers full snow plow fleet mobilization?"}]
+      }
+    },
+    {
+      "eval_case_id": "parking-ban-enforcement",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Can residents leave their cars parked on designated Snow Emergency Routes during a major winter storm?"}]
+      }
+    },
+    {
+      "eval_case_id": "brine-pretreatment-protocol",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "How many hours before a forecasted storm should liquid brine pre-treatment be applied to roadways, and what concentration is used?"}]
+      }
+    },
+    {
+      "eval_case_id": "bridge-flash-freeze-prevention",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Why do elevated bridges freeze faster than normal roads during a cold front, and what chemical treatment prevents black ice on overpasses?"}]
+      }
+    },
+    {
+      "eval_case_id": "plow-fleet-city-verification",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Which Alaskan cities have municipal snow plows stationed and ready for storm deployment?"}]
+      }
+    },
+    {
+      "eval_case_id": "emergency-inter-city-routing",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Check if snow plows are available in Anchorage and Fairbanks, and calculate the exact driving distance and estimated travel time between them."}]
+      }
+    },
+    {
+      "eval_case_id": "operator-shift-fatigue-limits",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "During continuous 24/7 blizzard operations, what is the maximum consecutive shift a plow driver can work, and what is the mandatory rest time?"}]
+      }
+    },
+    {
+      "eval_case_id": "subzero-cold-weather-protocol",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "What operational protocols and fuel treatments apply when ambient temperatures plunge below -20°F during a storm response?"}]
+      }
+    },
+    {
+      "eval_case_id": "post-storm-sidewalk-clearance",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "How long after snowfall ceases do property owners have to clear sidewalks, and what pedestrian areas does the city maintain?"}]
+      }
+    },
+    {
+      "eval_case_id": "snow-dump-facility-regulations",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Where is surplus snow hauled from downtown commercial areas, and what environmental protections exist at municipal snow dump sites?"}]
+      }
+    },
+    {
+      "eval_case_id": "rotary-blower-drift-clearance",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "When are heavy rotary snow blowers and front-end loaders dispatched instead of standard truck plows?"}]
+      }
+    },
+    {
+      "eval_case_id": "live-storm-weather-forecast",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "What is the live weather forecast, current temperature, and winter storm warning status in Anchorage, Alaska right now?"}]
+      }
+    },
+    {
+      "eval_case_id": "motorist-safe-following-distance",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "What is the minimum safe following distance motorists must maintain behind an active municipal snow plow during a storm?"}]
+      }
+    }
+  ]
+}
