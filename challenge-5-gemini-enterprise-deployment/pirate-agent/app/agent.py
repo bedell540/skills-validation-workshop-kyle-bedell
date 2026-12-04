@@ -15,7 +15,7 @@ if not os.environ.get("GOOGLE_CLOUD_PROJECT"):
 os.environ.setdefault("GOOGLE_CLOUD_LOCATION", "global")
 os.environ.setdefault("GOOGLE_GENAI_USE_VERTEXAI", "True")
 
-MODEL = os.getenv("CHALLENGE5_MODEL", "gemini-4-hydrogen")
+MODEL = os.getenv("CHALLENGE5_MODEL", "gemini-2.5-flash")
 
 root_agent = LlmAgent(
     name="pirate_agent",
