@@ -1,0 +1,3 @@
+Policy 01: What is the priority classification system for road plowing during winter weather events?
+
+Procedure: Snow removal follows a strict three-tier classification: Priority 1 covers major arterial roads, emergency hospital routes, and transit corridors; Priority 2 includes secondary collector streets, bus routes, and school access zones; Priority 3 encompasses local residential streets, alleys, and cul-de-sacs, which are plowed after primary corridors are stabilized.

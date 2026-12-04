@@ -1,0 +1,3 @@
+Policy 28: What environmental spill response protocol applies if a snow plow or truck leaks fluids on snow?
+
+Procedure: If hydraulic fluid, fuel, or coolant leaks onto snow or ice, operators must immediately notify dispatch, deploy absorbent boom pads, and excavate contaminated snow for disposal at certified hazardous waste treatment facilities.

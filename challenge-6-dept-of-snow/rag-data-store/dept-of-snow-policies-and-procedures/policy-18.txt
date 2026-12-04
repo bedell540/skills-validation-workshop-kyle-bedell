@@ -1,0 +1,3 @@
+Policy 18: What cold-weather vehicle operational protocols apply when temperatures drop below -20°F?
+
+Procedure: In extreme sub-zero weather, vehicles are switched to winter-grade diesel fuel treated with anti-gel additives, hydraulic fluid heaters are activated, and engines remain plugged into block heaters or idled during operator shift rotations.

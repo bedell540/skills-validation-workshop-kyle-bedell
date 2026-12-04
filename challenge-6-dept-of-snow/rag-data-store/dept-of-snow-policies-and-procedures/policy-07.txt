@@ -1,0 +1,3 @@
+Policy 07: What daily pre-trip vehicle and equipment inspections must plow drivers perform?
+
+Procedure: Before departing the maintenance depot, operators must inspect hydraulic hoses, plow cutting edges, spreader calibration, beacon lights, windshield defrosters, tire pressure, and radio communication systems, logging all findings in the pre-trip safety log.

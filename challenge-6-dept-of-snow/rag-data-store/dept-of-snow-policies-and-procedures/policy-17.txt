@@ -1,0 +1,3 @@
+Policy 17: How does the Department of Snow optimize fuel efficiency and multi-stop plow routing?
+
+Procedure: Routing algorithms compute closed-loop circuit itineraries that minimize non-plowing deadhead travel miles, balance turn-around loops, and position refueling stops at regional auxiliary depots to maintain continuous plowing coverage.

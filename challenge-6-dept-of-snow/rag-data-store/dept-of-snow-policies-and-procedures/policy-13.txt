@@ -1,0 +1,3 @@
+Policy 13: How are road surface temperature and black ice conditions monitored across highway corridors?
+
+Procedure: The department utilizes Road Weather Information System (RWIS) stations equipped with embedded pavement sensors and vehicle-mounted infrared thermal cameras to detect rapid surface freezing and guide targeted de-icer applications.

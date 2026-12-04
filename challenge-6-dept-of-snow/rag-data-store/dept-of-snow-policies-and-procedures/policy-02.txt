@@ -1,0 +1,3 @@
+Policy 02: What snowfall accumulation thresholds trigger active snow plow deployment?
+
+Procedure: Routine anti-icing operations begin at the onset of freezing precipitation. Full snow plow mobilization is initiated when snow accumulation reaches 2 inches on primary roadways or when meteorologists forecast sustained blizzard conditions exceeding 4 inches within a 6-hour window.

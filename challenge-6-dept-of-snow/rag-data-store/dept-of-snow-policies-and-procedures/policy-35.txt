@@ -1,0 +1,3 @@
+Policy 35: How do plow operators maintain communications in mountainous or remote cellular dead zones?
+
+Procedure: All vehicles are equipped with dual-band VHF municipal emergency radios and satellite emergency beacons to maintain voice contact with regional dispatch when operating beyond standard cellular coverage areas.

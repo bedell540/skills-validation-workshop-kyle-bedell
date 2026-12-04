@@ -1,0 +1,3 @@
+Policy 14: How does the Department of Snow integrate OSRM routing and GPS Automated Vehicle Location (AVL)?
+
+Procedure: All fleet units are equipped with GPS AVL transponders linked to the OSRM routing engine. This allows central dispatch to optimize multi-stop plow circuits, monitor lane coverage in real time, and dynamically reroute plows to high-congestion or blocked corridors.

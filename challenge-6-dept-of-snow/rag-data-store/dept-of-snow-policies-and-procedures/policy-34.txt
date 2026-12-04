@@ -1,0 +1,3 @@
+Policy 34: What are the maximum authorized vehicle speeds for snow plows during live clearing operations?
+
+Procedure: Snow plows must not exceed 25 mph during active street plowing operations and 15 mph in residential neighborhoods or school zones. Highway tandem plowing operations maintain a controlled speed of 30 to 35 mph.
