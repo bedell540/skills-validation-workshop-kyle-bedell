@@ -114,7 +114,7 @@ POLICIES_DATASTORE_FULL_NAME = os.getenv(
     "POLICIES_DATASTORE_FULL_NAME",
     os.getenv(
         "DISCOVERY_ENGINE_DATASTORE_FULL_NAME",
-        f"projects/{project_id}/locations/global/collections/default_collection/dataStores/dept-of-snow-policies-and-procedures",
+        f"projects/{project_id}/locations/global/collections/default_collection/dataStores/dept-of-snow-policies_1796404481491",
     ),
 )
 
