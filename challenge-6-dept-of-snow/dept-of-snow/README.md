@@ -168,7 +168,8 @@ GOOGLE_GENAI_USE_VERTEXAI=true
 GOOGLE_CLOUD_PROJECT="qwiklabs-gcp-03-7011e763f448"
 GOOGLE_CLOUD_LOCATION="global"
 AGENT_MODEL="gemini-2.5-flash"
-POLICIES_DATASTORE_FULL_NAME="projects/qwiklabs-gcp-03-7011e763f448/locations/global/collections/default_collection/dataStores/dept-of-snow-policies"
+PROMPT_STYLE="simple" # Options: "simple" (baseline) or "detailed" (improved grounding)
+POLICIES_DATASTORE_FULL_NAME="projects/qwiklabs-gcp-03-7011e763f448/locations/global/collections/default_collection/dataStores/dept-of-snow-policies_1796404481491"
 DISCOVERY_ENGINE_DATASTORE_FULL_NAME="projects/qwiklabs-gcp-03-7011e763f448/locations/global/collections/default_collection/dataStores/dept-of-snow-policies"
 ```
 
@@ -216,6 +217,49 @@ agents-cli playground
 | **Property Damage Claims**  | _"How do residents file a claim for mailbox damage caused by a snow plow?"_           | `dept_of_snow_policies_subagent` |
 | **Current Weather Conditions** | _"What is the current weather forecast and temperature in Anchorage today?"_        | `weather_search_subagent`        |
 | **Winter Storm Advisories**  | _"Are there any active winter storm warnings or blizzard alerts in Fairbanks?"_       | `weather_search_subagent`        |
+
+---
+
+## Evaluation Workflow (Simple vs Detailed Modes)
+
+The agent supports two prompt modes configured via `PROMPT_STYLE`:
+- `PROMPT_STYLE=simple` (Baseline): Concise coordinator prompt.
+- `PROMPT_STYLE=detailed` (Improved): Strict routing constraints, sequential multi-hop execution, and negative rules ("What not to do").
+
+### 1. Run Baseline Evaluation
+```bash
+export PROMPT_STYLE=simple
+
+agents-cli eval generate \
+  --dataset tests/eval/datasets/basic-dataset.json \
+  --output artifacts/traces_simple
+
+agents-cli eval grade \
+  --traces artifacts/traces_simple \
+  --config tests/eval/eval_config.yaml \
+  --output artifacts/grade_results_simple
+```
+
+### 2. Run Improved Evaluation
+```bash
+export PROMPT_STYLE=detailed
+
+agents-cli eval generate \
+  --dataset tests/eval/datasets/basic-dataset.json \
+  --output artifacts/traces_detailed
+
+agents-cli eval grade \
+  --traces artifacts/traces_detailed \
+  --config tests/eval/eval_config.yaml \
+  --output artifacts/grade_results_detailed
+```
+
+### 3. Compare Grade Results
+```bash
+agents-cli eval compare \
+  artifacts/grade_results_simple/results_<timestamp>.json \
+  artifacts/grade_results_detailed/results_<timestamp>.json
+```
 
 ---
 

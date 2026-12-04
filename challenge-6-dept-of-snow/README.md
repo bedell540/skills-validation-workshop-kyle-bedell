@@ -189,7 +189,8 @@ GOOGLE_GENAI_USE_VERTEXAI=true
 GOOGLE_CLOUD_PROJECT="<YOUR_PROJECT_ID>"
 GOOGLE_CLOUD_LOCATION="global"
 AGENT_MODEL="gemini-2.5-flash"
-POLICIES_DATASTORE_FULL_NAME="projects/<YOUR_PROJECT_ID>/locations/global/collections/default_collection/dataStores/dept-of-snow-policies"
+PROMPT_STYLE="simple" # Options: "simple" (baseline) or "detailed" (improved grounding)
+POLICIES_DATASTORE_FULL_NAME="projects/<YOUR_PROJECT_ID>/locations/global/collections/default_collection/dataStores/dept-of-snow-policies_1796404481491"
 ```
 
 ---
@@ -226,3 +227,96 @@ agents-cli playground
 | **Driver Shift Limits** | *"What are the maximum work hours and mandatory rest periods for snow plow drivers?"* | `dept_of_snow_policies_subagent` |
 | **Current Weather Conditions** | *"What is the current weather forecast and temperature in Anchorage, Alaska today?"* | `weather_search_subagent` |
 | **Winter Storm Warnings** | *"Are there any active winter storm or blizzard warnings in Fairbanks right now?"* | `weather_search_subagent` |
+
+---
+
+## Prompt Modes & Evaluation Workflow
+
+The agent supports two prompt modes controlled by the `PROMPT_STYLE` environment variable:
+- `PROMPT_STYLE=simple` (Baseline): Concise coordinator instructions without explicit negative constraints.
+- `PROMPT_STYLE=detailed` (Improved): Strict routing rules, sequential multi-hop coordination, policy grounding constraints, and explicit "What not to do" negative guidance.
+
+Follow the evaluation loop below to benchmark and compare agent accuracy between prompt modes.
+
+### 1. Baseline Evaluation (`PROMPT_STYLE=simple`)
+
+Generate evaluation traces and grade against the evaluation dataset:
+```bash
+cd challenge-6-dept-of-snow/dept-of-snow
+
+export PROMPT_STYLE=simple
+
+# Step 1: Generate response traces
+agents-cli eval generate \
+  --dataset tests/eval/datasets/basic-dataset.json \
+  --output artifacts/traces_simple
+
+# Step 2: Grade the generated traces
+agents-cli eval grade \
+  --traces artifacts/traces_simple \
+  --config tests/eval/eval_config.yaml \
+  --output artifacts/grade_results_simple
+```
+
+### 2. Improved Evaluation (`PROMPT_STYLE=detailed`)
+
+Re-evaluate the agent using detailed instructions:
+```bash
+cd challenge-6-dept-of-snow/dept-of-snow
+
+export PROMPT_STYLE=detailed
+
+# Step 1: Generate response traces
+agents-cli eval generate \
+  --dataset tests/eval/datasets/basic-dataset.json \
+  --output artifacts/traces_detailed
+
+# Step 2: Grade the generated traces
+agents-cli eval grade \
+  --traces artifacts/traces_detailed \
+  --config tests/eval/eval_config.yaml \
+  --output artifacts/grade_results_detailed
+```
+
+### 3. Compare Evaluation Results
+
+Compare the baseline and improved evaluation grade outputs:
+```bash
+agents-cli eval compare \
+  artifacts/grade_results_simple/results_<timestamp>.json \
+  artifacts/grade_results_detailed/results_<timestamp>.json
+```
+
+---
+
+## Cloud Console Evaluation (Optional)
+
+To submit evaluation runs to Google Cloud Vertex AI Evaluation Experiments:
+
+1. Set cloud evaluation variables:
+   ```bash
+   export GOOGLE_CLOUD_PROJECT="$(gcloud config get-value project)"
+   export EVAL_REGION="global"
+   export EVAL_BUCKET="gs://${BUCKET_NAME}/evaluations"
+   ```
+
+2. Submit evaluation run:
+   ```bash
+   export PROMPT_STYLE=detailed
+
+   agents-cli eval submit \
+     --dataset tests/eval/datasets/basic-dataset.json \
+     --config tests/eval/eval_config.yaml \
+     --dest "$EVAL_BUCKET" \
+     --project "$GOOGLE_CLOUD_PROJECT" \
+     --region "$EVAL_REGION"
+   ```
+
+3. Fetch cloud evaluation results:
+   ```bash
+   agents-cli eval results \
+     --run-id "projects/${GOOGLE_CLOUD_PROJECT}/locations/global/evaluationRuns/<RUN_ID>" \
+     --output artifacts/cloud_results \
+     --project "$GOOGLE_CLOUD_PROJECT" \
+     --region "$EVAL_REGION"
+   ```

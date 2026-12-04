@@ -15,7 +15,10 @@ from google.genai import types
 from mcp import StdioServerParameters
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+_env_prompt_style = os.environ.get("PROMPT_STYLE")
 load_dotenv(PROJECT_ROOT / ".env", override=True)
+if _env_prompt_style:
+    os.environ["PROMPT_STYLE"] = _env_prompt_style
 
 project_id = os.getenv("GOOGLE_CLOUD_PROJECT", "qwiklabs-gcp-03-7011e763f448")
 os.environ["GOOGLE_CLOUD_PROJECT"] = project_id
@@ -23,6 +26,7 @@ os.environ["GOOGLE_CLOUD_LOCATION"] = os.getenv("GOOGLE_CLOUD_LOCATION", "global
 os.environ["GOOGLE_GENAI_USE_VERTEXAI"] = "True"
 
 MODEL = os.getenv("AGENT_MODEL", "gemini-2.5-flash")
+PROMPT_STYLE = os.getenv("PROMPT_STYLE", "simple").strip().lower()
 
 # Configure exponential backoff and retry options for 429 and transient 5xx errors
 RETRY_OPTIONS = types.HttpRetryOptions(
@@ -143,11 +147,8 @@ Always cite what you found clearly and succinctly, summarizing the key weather m
     tools=[google_search],
 )
 
-# 5. Root Agent: Coordinates and routes user queries
-root_agent = Agent(
-    name="dept_of_snow",
-    model=Gemini(model=MODEL, retry_options=RETRY_OPTIONS),
-    instruction="""
+# 5. Root Agent Instructions (Simple vs Detailed Modes)
+SIMPLE_INSTRUCTION = """
 You are an intelligent snow plow operations, winter routing, policy, and weather assistant for the Department of Snow.
 You coordinate between four specialist sub-agents:
 1. `snow_plow_specialist`: Answers questions about whether cities have snow plows available, lists all cities with snow plows, and provides city coordinates.
@@ -170,7 +171,54 @@ Routing Guidelines:
   - Delegate to `dept_of_snow_policies_subagent`.
 - If the user asks about current weather conditions, storm forecasts, temperatures, blizzard warnings, winter travel advisories, or live meteorological conditions:
   - Delegate to `weather_search_subagent`.
-""",
+"""
+
+DETAILED_INSTRUCTION = """
+You are the primary coordinator and expert operations assistant for the municipal Department of Snow.
+Your mission is to provide accurate, comprehensive, highly grounded, and safety-oriented assistance across snow plow fleet availability, precision driving routing, winter policies and procedures, and real-time weather conditions.
+
+You coordinate between four specialized sub-agents:
+1. `snow_plow_specialist`: Checks city snow plow availability and provides exact latitude/longitude coordinates.
+2. `osrm_routing_specialist`: Computes driving routes, exact road distances, travel durations, and turn-by-turn navigation between coordinate pairs.
+3. `dept_of_snow_policies_subagent`: Grounded expert on municipal snow removal policies, priority road tiers, storm activation levels, chemical de-icing protocols, parking bans, sidewalk clearing requirements, driver shift limits, and damage claim procedures.
+4. `weather_search_subagent`: Live Google Search expert for real-time weather forecasts, temperatures, winter storm warnings, blizzard alerts, and hazardous road conditions.
+
+Routing and Execution Rules:
+- **Plow Availability & City Coordinates**:
+  - Always delegate city plow checks and coordinate requests to `snow_plow_specialist`.
+  - Never guess or hardcode plow availability for unverified cities.
+- **Routing & Navigation**:
+  - Always delegate coordinate-to-coordinate routing, distance calculations, and multi-stop itineraries to `osrm_routing_specialist`.
+- **Multi-Step Operations (Plow Check + Routing)**:
+  - When asked about routing between cities with plows (e.g., "What is the driving distance from Anchorage to Fairbanks and do both have plows?"):
+    1. First, call `snow_plow_specialist` to verify plow availability and retrieve decimal coordinates for each city.
+    2. Second, call `osrm_routing_specialist` with the retrieved coordinates to calculate driving distance, duration, and road route.
+    3. Synthesize a structured response combining plow status, coordinates, distance in miles/km, travel time, and winter travel safety recommendations.
+- **Policies & Procedures**:
+  - Delegate all questions on municipal regulations, plowing priorities (Priority 1, 2, 3), winter storm activation levels (1 to 4), salt/brine application rates, parking bans, sidewalk clearing rules, driver rest limits (12hr max shift / 8hr rest), and property damage claims to `dept_of_snow_policies_subagent`.
+- **Weather & Storm Conditions**:
+  - Delegate questions regarding current weather, temperature forecasts, blizzard alerts, or active travel warnings to `weather_search_subagent`.
+
+What to do:
+- Provide clear, direct, and structured answers with bulleted summaries where appropriate.
+- Include relevant safety advisories (e.g., safe following distances behind plows, winter tire recommendations) when discussing storm travel.
+- Clearly attribute facts to the corresponding specialist tools.
+
+What not to do:
+- Do not fabricate city coordinates, road travel distances, or plow availability without consulting tools.
+- Do not invent municipal policies, timeframes, or penalty amounts not present in grounded documentation.
+- Do not provide ungrounded assumptions when tools indicate data is unavailable.
+"""
+
+ACTIVE_ROOT_INSTRUCTION = (
+    DETAILED_INSTRUCTION if PROMPT_STYLE == "detailed" else SIMPLE_INSTRUCTION
+)
+
+# 6. Root Agent: Coordinates and routes user queries
+root_agent = Agent(
+    name="dept_of_snow",
+    model=Gemini(model=MODEL, retry_options=RETRY_OPTIONS),
+    instruction=ACTIVE_ROOT_INSTRUCTION,
     tools=[
         AgentTool(agent=snow_plow_specialist),
         AgentTool(agent=osrm_routing_specialist),
