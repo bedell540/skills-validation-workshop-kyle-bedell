@@ -9,6 +9,7 @@ An intelligent winter operations, snow plow routing, municipal policy, and live 
 The **Department of Snow** agent serves as a centralized operations coordinator for municipal winter storm management. It intelligently routes user requests across specialized sub-agents to handle equipment availability, turn-by-turn driving navigation, and policy inquiries.
 
 ### Key Capabilities
+
 - **Snow Plow Availability**: Checks whether snow plows and winter fleet units are available in specific municipalities (e.g., Anchorage, Fairbanks) and retrieves city coordinates.
 - **OSRM Routing & Navigation**: Calculates driving routes, travel durations, multi-stop itineraries, and distance matrices between coordinate pairs using Open Source Routing Machine (OSRM).
 - **Policies & Procedures RAG Grounding**: Answers questions regarding snow removal priority classifications, storm activation levels, chemical de-icing guidelines, parking restrictions, driver shift limits, sidewalk obligations, and damage claim procedures.
@@ -110,6 +111,7 @@ Follow these steps to upload the policies and procedures documents to Google Clo
 ### Step 1: Create a Cloud Storage Bucket and Upload Policy Documents
 
 1. Set your environment variables:
+
    ```bash
    export PROJECT_ID=$(gcloud config get-value project)
    export BUCKET_NAME="dept-of-snow-policies-${PROJECT_ID}"
@@ -118,6 +120,7 @@ Follow these steps to upload the policies and procedures documents to Google Clo
    ```
 
 2. Create the Cloud Storage bucket:
+
    ```bash
    gcloud storage buckets create "gs://${BUCKET_NAME}" --location="${REGION}" --uniform-bucket-level-access
    ```
@@ -149,6 +152,7 @@ Follow these steps to upload the policies and procedures documents to Google Clo
 #### Option B: Via REST / gcloud API
 
 1. Create the unstructured generic data store:
+
    ```bash
    TOKEN=$(gcloud auth application-default print-access-token)
 
@@ -184,6 +188,7 @@ Follow these steps to upload the policies and procedures documents to Google Clo
 ### Step 3: Configure Environment Variables
 
 In `challenge-6-dept-of-snow/dept-of-snow/.env`:
+
 ```bash
 GOOGLE_GENAI_USE_VERTEXAI=true
 GOOGLE_CLOUD_PROJECT="<YOUR_PROJECT_ID>"
@@ -198,6 +203,7 @@ POLICIES_DATASTORE_FULL_NAME="projects/<YOUR_PROJECT_ID>/locations/global/collec
 ## General Setup & Running the Agent
 
 ### 1. Install Dependencies
+
 ```bash
 cd challenge-6-dept-of-snow/dept-of-snow
 agents-cli install
@@ -206,37 +212,41 @@ uv sync
 ```
 
 ### 2. Run Test Suite
+
 ```bash
 uv run pytest tests/unit tests/integration
 ```
 
 ### 3. Launch Interactive Playground
+
 ```bash
 agents-cli playground
 ```
 
 ### 4. Sample Queries to Test
 
-| Query Type | Example Prompt | Routed Sub-Agent |
-| :--- | :--- | :--- |
-| **Equipment Availability** | *"Are snow plows available in Anchorage and Fairbanks?"* | `snow_plow_specialist` |
-| **Route & Distance** | *"What is the driving distance and route from latitude 61.2181, longitude -149.9003 to 64.8378, -147.7164?"* | `osrm_routing_specialist` |
-| **Multi-Agent Coordination** | *"Check if Anchorage and Fairbanks have snow plows, and calculate the driving route between them."* | Root coordinates `snow_plow_specialist` → `osrm_routing_specialist` |
-| **Policy Inquiries** | *"What is the priority system for snow plowing across municipal roads?"* | `dept_of_snow_policies_subagent` |
-| **Parking & Towing Rules** | *"What are the parking restrictions and towing rules during a declared snow emergency?"* | `dept_of_snow_policies_subagent` |
-| **Driver Shift Limits** | *"What are the maximum work hours and mandatory rest periods for snow plow drivers?"* | `dept_of_snow_policies_subagent` |
-| **Current Weather Conditions** | *"What is the current weather forecast and temperature in Anchorage, Alaska today?"* | `weather_search_subagent` |
-| **Winter Storm Warnings** | *"Are there any active winter storm or blizzard warnings in Fairbanks right now?"* | `weather_search_subagent` |
+| Query Type                     | Example Prompt                                                                                               | Routed Sub-Agent                                                    |
+| :----------------------------- | :----------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------ |
+| **Equipment Availability**     | _"Are snow plows available in Anchorage and Fairbanks?"_                                                     | `snow_plow_specialist`                                              |
+| **Route & Distance**           | _"What is the driving distance and route from latitude 61.2181, longitude -149.9003 to 64.8378, -147.7164?"_ | `osrm_routing_specialist`                                           |
+| **Multi-Agent Coordination**   | _"Check if Anchorage and Fairbanks have snow plows, and calculate the driving route between them."_          | Root coordinates `snow_plow_specialist` → `osrm_routing_specialist` |
+| **Policy Inquiries**           | _"What is the priority system for snow plowing across municipal roads?"_                                     | `dept_of_snow_policies_subagent`                                    |
+| **Parking & Towing Rules**     | _"What are the parking restrictions and towing rules during a declared snow emergency?"_                     | `dept_of_snow_policies_subagent`                                    |
+| **Driver Shift Limits**        | _"What are the maximum work hours and mandatory rest periods for snow plow drivers?"_                        | `dept_of_snow_policies_subagent`                                    |
+| **Current Weather Conditions** | _"What is the current weather forecast and temperature in Anchorage, Alaska today?"_                         | `weather_search_subagent`                                           |
+| **Winter Storm Warnings**      | _"Are there any active winter storm or blizzard warnings in Fairbanks right now?"_                           | `weather_search_subagent`                                           |
 
 ---
 
 ## Prompt Modes & Evaluation Workflow
 
 The agent supports two prompt modes controlled by the `PROMPT_STYLE` environment variable:
+
 - `PROMPT_STYLE=simple` (Baseline): Extremely terse, minimal instructions ("Answer questions about plows, routes, policies, and weather using your tools") providing a baseline without routing constraints.
 - `PROMPT_STYLE=detailed` (Improved): Rigorous coordinator instructions with explicit specialist delegation, sequential multi-hop orchestration (verifying plows first, then calculating routes), grounded policy constraints, and strict negative rules ("What not to do") designed to score significantly higher during evaluation.
 
 ### Datasets Available for Evaluation
+
 - **Storm-Response Test Dataset** (`tests/eval/datasets/storm-response-dataset.json`): 15 comprehensive evaluation cases covering severe blizzard response, storm activation levels, hospital emergency corridors, brine pre-treatment, bridge freeze prevention, driver fatigue limits, inter-city routing between Anchorage and Fairbanks, and live weather advisories.
 - **Basic Dataset** (`tests/eval/datasets/basic-dataset.json`): 10 standard functional test cases.
 
@@ -247,6 +257,7 @@ The agent supports two prompt modes controlled by the `PROMPT_STYLE` environment
 #### 1. Baseline Evaluation (`PROMPT_STYLE=simple`)
 
 Generate evaluation traces and grade against the storm-response dataset:
+
 ```bash
 cd challenge-6-dept-of-snow/dept-of-snow
 
@@ -269,6 +280,7 @@ agents-cli eval grade \
 #### 2. Improved Evaluation (`PROMPT_STYLE=detailed`)
 
 Re-evaluate the agent using the detailed instructions:
+
 ```bash
 cd challenge-6-dept-of-snow/dept-of-snow
 
@@ -291,6 +303,7 @@ agents-cli eval grade \
 #### 3. Compare Evaluation Results
 
 Compare the baseline and improved evaluation grade outputs to measure gains:
+
 ```bash
 agents-cli eval compare \
   artifacts/grade_results_simple/results_<timestamp>.json \
@@ -304,6 +317,7 @@ agents-cli eval compare \
 Follow these steps to deploy the Department of Snow agent to **Agent Runtime** (Gemini Enterprise Agent Platform) and register it in the Gemini Enterprise workspace (based on Challenge 5 workflow).
 
 ### Prerequisites
+
 - `uv` installed
 - `agents-cli` installed (`uv tool install google-agents-cli`)
 - `gcloud` installed and authenticated (`gcloud auth login` and `gcloud auth application-default login`)
@@ -326,6 +340,7 @@ agents-cli deploy --region us-central1 --no-confirm-project
 > **Note:** This command packages the agent, provisions/updates the Agent Runtime deployment on Google Cloud, and outputs `deployment_metadata.json`.
 >
 > If you wish to check the status of a pending deployment:
+>
 > ```bash
 > agents-cli deploy --status
 > ```
@@ -335,16 +350,18 @@ agents-cli deploy --region us-central1 --no-confirm-project
 ### Step 2: Register in Gemini Enterprise
 
 1. Identify or list your Gemini Enterprise App ID in the Cloud Console or CLI:
+
    ```bash
    agents-cli publish gemini-enterprise --list
    ```
+
    The App ID format is:
    `projects/<PROJECT_NUMBER>/locations/global/collections/default_collection/engines/<APP_ID>`
 
 2. Register the deployed agent:
    ```bash
    agents-cli publish gemini-enterprise \
-     --gemini-enterprise-app-id "projects/<PROJECT_NUMBER>/locations/global/collections/default_collection/engines/<APP_ID>" \
+     --gemini-enterprise-app-id "projects/97320160477/locations/global/collections/default_collection/engines/gemini-enterprise-17963982_1796398242436" \
      --display-name "Department of Snow Operations Agent" \
      --description "Municipal winter storm operations assistant with snow plow fleet tracking, OSRM driving navigation, grounded policy RAG search, and live weather conditions."
    ```
@@ -358,16 +375,17 @@ Because this is an Agent Runtime deployment, `agents-cli` auto-detects the deplo
 1. Open your **Gemini Enterprise workspace** in the Google Cloud Console or Gemini portal.
 2. Select the **Department of Snow Operations Agent** from your app launcher / agent list.
 3. Verify end-to-end functionality across all capabilities:
-   - **Plow Availability**: *"Are snow plows available in Anchorage and Fairbanks?"*
-   - **Routing & Travel**: *"Calculate the driving route and travel time from Anchorage to Fairbanks."*
-   - **Policy RAG**: *"What are the parking restrictions during a snow emergency?"*
-   - **Live Weather**: *"What is the current winter storm forecast and temperature in Fairbanks?"*
+   - **Plow Availability**: _"Are snow plows available in Anchorage and Fairbanks?"_
+   - **Routing & Travel**: _"Calculate the driving route and travel time from Anchorage to Fairbanks."_
+   - **Policy RAG**: _"What are the parking restrictions during a snow emergency?"_
+   - **Live Weather**: _"What is the current winter storm forecast and temperature in Fairbanks?"_
 
 ---
 
 ## Observability & CI/CD
 
 Built-in OpenTelemetry instrumentation exports traces and metrics to Cloud Trace, BigQuery, and Cloud Logging:
+
 - **Cloud Trace**: View end-to-end agent execution traces and tool call spans.
 - **Logs**: Inspect detailed event logs in Google Cloud Logging.
 - **CI/CD & Terraform**: To enhance your project with automated CI/CD pipelines and Terraform infrastructure:
