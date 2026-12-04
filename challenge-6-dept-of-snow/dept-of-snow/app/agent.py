@@ -43,21 +43,22 @@ CLIENT_KWARGS = {
     "http_options": types.HttpOptions(retry_options=RETRY_OPTIONS)
 }
 
-# Custom Snow Plows Available MCP server (local Python process).
-SNOW_PLOWS_MCP_COMMAND = os.getenv("SNOW_PLOWS_MCP_COMMAND", sys.executable)
+# Custom Snow Plows Available MCP server.
+# In deployed Agent Runtime environments, python3 and relative paths work seamlessly across container filesystems.
+SNOW_PLOWS_MCP_COMMAND = os.getenv("SNOW_PLOWS_MCP_COMMAND", "python3")
 SNOW_PLOWS_MCP_ARGS = shlex.split(
     os.getenv(
         "SNOW_PLOWS_MCP_ARGS",
-        str(PROJECT_ROOT / "snow_plows_available_mcp" / "server.py"),
+        "snow_plows_available_mcp/server.py",
     )
 )
 
-# Custom OSRM Routing MCP server (local Python process).
-OSRM_MCP_COMMAND = os.getenv("OSRM_MCP_COMMAND", sys.executable)
+# Custom OSRM Routing MCP server.
+OSRM_MCP_COMMAND = os.getenv("OSRM_MCP_COMMAND", "python3")
 OSRM_MCP_ARGS = shlex.split(
     os.getenv(
         "OSRM_MCP_ARGS",
-        str(PROJECT_ROOT / "osrm_routing_mcp" / "server.py"),
+        "osrm_routing_mcp/server.py",
     )
 )
 
