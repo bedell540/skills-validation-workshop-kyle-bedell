@@ -4,5 +4,16 @@
   "is_a2a": true,
   "language": "python",
   "agent_directory": "app",
-  "deployment_timestamp": "2026-12-04T21:25:36.501221+00:00"
+  "deployment_timestamp": "2026-12-04T21:25:36.501221+00:00",
+  "pending_operation": {
+    "owner_id": "61b001418fd64774bb8d348fe9a7538f",
+    "state": "running",
+    "operation_name": "projects/736317422944/locations/us-central1/reasoningEngines/6189581136675471360/operations/1051002922810212352",
+    "project": "qwiklabs-gcp-00-8f841f266aab",
+    "location": "us-central1",
+    "deployment_target": "agent_runtime",
+    "started_at": "2026-12-04T21:28:31.059238+00:00",
+    "owner_pid": 23811,
+    "owner_host": "FF00376"
+  }
 }

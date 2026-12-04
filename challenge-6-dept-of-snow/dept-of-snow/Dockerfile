@@ -22,6 +22,8 @@ WORKDIR /code
 COPY ./pyproject.toml ./README.md ./uv.lock* ./
 
 COPY ./app ./app
+COPY ./osrm_routing_mcp ./osrm_routing_mcp
+COPY ./snow_plows_available_mcp ./snow_plows_available_mcp
 
 RUN uv sync --frozen
 
