@@ -362,7 +362,7 @@ agents-cli deploy --region us-central1 --no-confirm-project
    ```bash
    agents-cli publish gemini-enterprise \
      --registration-type adk \
-     --gemini-enterprise-app-id "projects/736317422944/locations/global/collections/default_collection/engines/gemini-enterprise-snow" \
+     --gemini-enterprise-app-id "projects/736317422944/locations/global/collections/default_collection/engines/gemini-enterprise-17964186_1796418659714" \
      --display-name "Department of Snow Operations Agent" \
      --description "Municipal winter storm operations assistant that answers questions about snow plow fleet availability, OSRM driving routes and distances between cities, municipal snow removal policies, priority road classifications, parking bans, sidewalk clearing, shift limits, property damage claims, and live weather conditions." \
      --tool-description "Handles queries about municipal winter operations, snow plow availability in cities (Anchorage, Fairbanks), driving navigation and route distances between coordinates, snow removal policies, priority road tiers, parking restrictions, and current weather advisories."
